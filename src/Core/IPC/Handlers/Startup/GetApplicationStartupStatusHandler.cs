@@ -74,22 +74,18 @@ namespace comandasXml.IPC.Handlers.Startup
             }
         }
 
-        private static string ResolveNextScreen(
+        private static string? ResolveNextScreen(
             bool licenseValid,
             bool setupCompleted,
             bool databaseConfigured)
         {
             if (!licenseValid)
-            {
                 return "license";
-            }
 
             if (!setupCompleted || !databaseConfigured)
-            {
                 return "setupDatabase";
-            }
 
-            return "login";
+            return null; // tudo OK → tela principal (sem login)
         }
     }
 }

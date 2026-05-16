@@ -1,16 +1,3 @@
-/**
- * App.tsx - Ponto de entrada da aplicação MH Controladoras
- *
- * Fluxo de startup sem login:
- * 1. Welcome → Dependencies → getApplicationStartupStatus
- * 2. nextScreen = 'license'       → /license
- * 3. nextScreen = 'setupDatabase' → /setup
- * 4. nextScreen = null            → /controladoras (tela principal)
- *
- * Nota: App.tsx será refatorado na Fase 4 com ControladorasApp próprio.
- * Por ora redireciona para o LabConsolePage (acessado via /controladoras).
- */
-
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AppSettingsProvider, ConfigProvider, DatabaseProvider, LicenseProvider, SetupProvider, useDatabase, useLicense, useSetup } from './app/contexts';
@@ -24,7 +11,7 @@ import { LicenseNetworkErrorScreen } from './shared/components/LicenseNetworkErr
 const LicenseActivation = lazy(() => import('./features/license').then(m => ({ default: m.LicenseActivation })));
 const ResetPage = lazy(() => import('./features/setup').then(m => ({ default: m.ResetPage })));
 const SetupPage = lazy(() => import('./features/setup').then(m => ({ default: m.SetupPage })));
-const LabConsolePage = lazy(() => import('./modules/access-control/lab/pages/LabConsolePage').then(m => ({ default: m.LabConsolePage })));
+const ControladorasApp = lazy(() => import('./modules/access-control/ControladorasApp').then(m => ({ default: m.ControladorasApp })));
 
 function RequireDatabase({ children }: { children: React.ReactNode }) {
   const { isSetupCompleted, isLoading: isSetupLoading } = useSetup();
@@ -91,7 +78,7 @@ function AppRoutes() {
               <RequireLicense>
                 <RequireDatabase>
                   <ErrorBoundary>
-                    <LabConsolePage />
+                    <ControladorasApp />
                   </ErrorBoundary>
                 </RequireDatabase>
               </RequireLicense>
