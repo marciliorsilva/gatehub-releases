@@ -115,13 +115,6 @@ export function ControladoraDetails({
         </div>
       )}
 
-      {/* ── Breadcrumb ── */}
-      <div style={s.breadcrumb}>
-        <span style={s.breadcrumbPart}>Controladoras</span>
-        <span style={s.breadcrumbSep}>›</span>
-        <span style={s.breadcrumbCurrent}>{c.descricao}</span>
-      </div>
-
       {/* ── Header ── */}
       <div style={s.header}>
         <div style={s.headerLeft}>
@@ -164,16 +157,6 @@ export function ControladoraDetails({
             </button>
           )}
 
-          {/* Verificar placa */}
-          <button
-            style={{ ...s.btnOutline, ...((!isRunning || boardStatusLoading) ? s.btnDisabled : {}) }}
-            onClick={() => { handleCheckBoardStatus(); setActiveTab('diagnostico'); }}
-            disabled={!isRunning || boardStatusLoading}
-            title={!isRunning ? 'Conecte a controladora para verificar o estado' : 'Verificar estado da placa'}
-          >
-            {boardStatusLoading ? '...' : '🔍 Verificar placa'}
-          </button>
-
           {/* Editar */}
           <button
             style={{ ...s.btnOutline, ...(isRunning ? s.btnDisabled : {}) }}
@@ -212,16 +195,18 @@ export function ControladoraDetails({
         </div>
       </div>
 
-      {/* ── Summary strip ── */}
-      <div style={s.summaryStrip}>
-        <SummaryItem label="IP" value={c.ipAddress} mono />
-        <div style={s.summarySep} />
-        <SummaryItem label="Leitora" value={c.tipoLeitora} />
-        <div style={s.summarySep} />
-        <SummaryItem label="Acesso" value={c.tipoAcesso} />
-        <div style={s.summarySep} />
-        <SummaryItem label="Tempo relay" value={`${c.tempoRelay}s`} />
-      </div>
+      {/* ── Summary strip — oculto na aba Visão Geral (evita duplicidade) ── */}
+      {activeTab !== 'overview' && (
+        <div style={s.summaryStrip}>
+          <SummaryItem label="IP" value={c.ipAddress} mono />
+          <div style={s.summarySep} />
+          <SummaryItem label="Leitora" value={c.tipoLeitora} />
+          <div style={s.summarySep} />
+          <SummaryItem label="Acesso" value={c.tipoAcesso} />
+          <div style={s.summarySep} />
+          <SummaryItem label="Tempo relay" value={`${c.tempoRelay}s`} />
+        </div>
+      )}
 
       {/* ── Abas ── */}
       <div style={s.tabsWrapper}>
@@ -844,28 +829,6 @@ const s: Record<string, React.CSSProperties> = {
   modalBtnConfirm: {
     padding: '7px 20px', borderRadius: 7, border: '1px solid #dc2626',
     backgroundColor: '#dc2626', color: '#ffffff', fontSize: 13, fontWeight: 600, cursor: 'pointer',
-  },
-  // ── Breadcrumb ──
-  breadcrumb: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: 6,
-    padding: '10px 18px 6px',
-    flexShrink: 0,
-  },
-  breadcrumbPart: {
-    fontSize: 12,
-    color: '#94a3b8',
-    fontWeight: 500,
-  },
-  breadcrumbSep: {
-    fontSize: 12,
-    color: '#cbd5e1',
-  },
-  breadcrumbCurrent: {
-    fontSize: 12,
-    color: '#475569',
-    fontWeight: 600,
   },
   // ── Header ──
   header: {

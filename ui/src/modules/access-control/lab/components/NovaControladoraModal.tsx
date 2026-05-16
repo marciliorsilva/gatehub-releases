@@ -2,12 +2,13 @@ import { ControladoraForm } from './ControladoraForm';
 import type { Controladora } from '../types';
 
 interface Props {
-  initial?: Controladora;
-  onSubmit: (c: Controladora) => void;
-  onClose: () => void;
+  initial?:  Controladora;
+  error?:    string | null;
+  onSubmit:  (c: Controladora) => void;
+  onClose:   () => void;
 }
 
-export function NovaControladoraModal({ initial, onSubmit, onClose }: Props) {
+export function NovaControladoraModal({ initial, error, onSubmit, onClose }: Props) {
   const isEdit = !!initial;
 
   function handleBackdrop(e: React.MouseEvent<HTMLDivElement>) {
@@ -23,6 +24,14 @@ export function NovaControladoraModal({ initial, onSubmit, onClose }: Props) {
           </span>
           <button style={s.closeBtn} onClick={onClose} title="Fechar">✕</button>
         </div>
+
+        {/* Banner de erro exibido dentro do modal */}
+        {error && (
+          <div style={s.errorBanner}>
+            ⚠ {error}
+          </div>
+        )}
+
         <div style={s.body}>
           <ControladoraForm initial={initial} onSubmit={onSubmit} onCancel={onClose} />
         </div>
@@ -32,6 +41,16 @@ export function NovaControladoraModal({ initial, onSubmit, onClose }: Props) {
 }
 
 const s: Record<string, React.CSSProperties> = {
+  errorBanner: {
+    backgroundColor: '#fef2f2',
+    borderTop: '1px solid #fca5a5',
+    borderBottom: '1px solid #fca5a5',
+    padding: '10px 24px',
+    color: '#b91c1c',
+    fontSize: 12,
+    fontWeight: 500,
+    flexShrink: 0,
+  },
   overlay: {
     position: 'fixed',
     inset: 0,

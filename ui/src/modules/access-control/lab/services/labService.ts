@@ -170,4 +170,26 @@ export const labService = {
     );
     if (!r.success) throw new Error(r.error ?? 'Erro ao enviar comando de relé');
   },
+
+  // -------------------------------------------------------------------------
+  // Configurações da aplicação (AppSettings)
+  // -------------------------------------------------------------------------
+
+  async getAppSetting(key: string): Promise<{ key: string; value: string }> {
+    const r = await ipcService.send<{ key: string; value: string }>('get-app-setting', { key });
+    if (!r.success) throw new Error(r.error ?? `Erro ao obter configuração "${key}"`);
+    return r.data!;
+  },
+
+  async updateAppSetting(key: string, value: string): Promise<{ key: string; value: string; message: string }> {
+    const r = await ipcService.send<{ key: string; value: string; message: string }>('update-app-setting', { key, value });
+    if (!r.success) throw new Error(r.error ?? `Erro ao salvar configuração "${key}"`);
+    return r.data!;
+  },
+
+  async selectFolder(currentPath?: string): Promise<{ path: string }> {
+    const r = await ipcService.send<{ path: string }>('select-folder', currentPath ? { currentPath } : {});
+    if (!r.success) throw new Error(r.error ?? 'Seleção cancelada');
+    return r.data!;
+  },
 };

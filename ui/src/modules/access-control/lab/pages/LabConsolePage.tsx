@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
+import { Settings } from 'lucide-react';
 import { labService } from '../services/labService';
 import { NovaControladoraModal } from '../components/NovaControladoraModal';
+import { XmlConfigModal } from '../components/XmlConfigModal';
 import { ControladoraList } from '../components/ControladoraList';
 import { ControladoraDetails } from '../components/ControladoraDetails';
 import type { Controladora, ServerStatus } from '../types';
@@ -34,8 +36,12 @@ export function LabConsolePage() {
   const [sessionMessage,  setSessionMessage]  = useState<string | null>(null);
 
   // ── Modal de formulário ─────────────────────────────────────────────────────
-  const [formOpen,  setFormOpen]  = useState(false);
-  const [editingId, setEditingId] = useState<string | null>(null);
+  const [formOpen,   setFormOpen]   = useState(false);
+  const [editingId,  setEditingId]  = useState<string | null>(null);
+  const [formError,  setFormError]  = useState<string | null>(null);
+
+  // ── Modal de config XML ─────────────────────────────────────────────────────
+  const [xmlConfigOpen, setXmlConfigOpen] = useState(false);
 
   // ── Busca na sidebar ────────────────────────────────────────────────────────
   const [searchQuery, setSearchQuery] = useState('');
@@ -102,21 +108,25 @@ export function LabConsolePage() {
 
   // ── Handlers CRUD ───────────────────────────────────────────────────────────
   async function handleAddOrEdit(c: Controladora) {
+    setFormError(null);
     try {
       if (editingId) {
         await labService.updateControladora(c);
         setControladoras(prev => prev.map(x => x.id === editingId ? c : x));
+        setFormOpen(false);
+        setEditingId(null);
         setSessionMessage(`Controladora "${c.descricao}" atualizada.`);
         setTimeout(() => setSessionMessage(null), 4000);
       } else {
         const created = await labService.createControladora(c);
         setControladoras(prev => [...prev, created]);
         if (!selectedId) setSelectedId(created.id);
+        setFormOpen(false);
+        setEditingId(null);
       }
-      setFormOpen(false);
-      setEditingId(null);
     } catch (e) {
-      setSessionError(e instanceof Error ? e.message : String(e));
+      // Erro permanece no modal — não fecha
+      setFormError(e instanceof Error ? e.message : String(e));
     }
   }
 
@@ -197,25 +207,23 @@ export function LabConsolePage() {
         .new-ctrl-btn:hover { opacity: 0.88; }
         .search-input::placeholder { color: #475569; }
         .search-input:focus { border-color: rgba(246,196,0,0.5) !important; outline: none; }
+        .xml-config-btn:hover { background-color: rgba(255,255,255,0.08) !important; }
       `}</style>
 
       {/* Modal de formulário */}
       {formOpen && (
         <NovaControladoraModal
           initial={editingCtrl}
+          error={formError}
           onSubmit={handleAddOrEdit}
-          onClose={() => { setFormOpen(false); setEditingId(null); }}
+          onClose={() => { setFormOpen(false); setEditingId(null); setFormError(null); }}
         />
       )}
 
-      {/* ── Barra superior ── */}
-      <div style={s.topBar}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <span style={s.appLogo}>⚡</span>
-          <span style={s.appTitle}>MH Controladoras</span>
-        </div>
-        <span style={s.appVersion}>v1.0.1</span>
-      </div>
+      {/* Modal de configuração de pasta XML */}
+      {xmlConfigOpen && (
+        <XmlConfigModal onClose={() => setXmlConfigOpen(false)} />
+      )}
 
       {/* ── Layout: sidebar + main ── */}
       <div style={s.split}>
@@ -227,6 +235,14 @@ export function LabConsolePage() {
             {/* Seção */}
             <div style={s.sidebarSection}>
               <span style={s.sidebarLabel}>CONTROLADORAS</span>
+              <button
+                className="xml-config-btn"
+                style={s.xmlConfigBtn}
+                onClick={() => setXmlConfigOpen(true)}
+                title="Configurar pasta de arquivos XML"
+              >
+                <Settings size={14} color="#64748b" strokeWidth={1.8} />
+              </button>
             </div>
 
             {/* Busca */}
@@ -374,32 +390,6 @@ const s: Record<string, React.CSSProperties> = {
     fontFamily: 'system-ui, sans-serif',
     overflow: 'hidden',
   },
-  // ── Top bar ──
-  topBar: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: '0 20px',
-    height: 44,
-    backgroundColor: '#0c1729',
-    flexShrink: 0,
-    borderBottom: '1px solid rgba(255,255,255,0.06)',
-  },
-  appLogo: {
-    fontSize: 15,
-    opacity: 0.75,
-  },
-  appTitle: {
-    color: '#f1f5f9',
-    fontSize: 14,
-    fontWeight: 700,
-    letterSpacing: '-0.01em',
-  },
-  appVersion: {
-    color: '#64748b',
-    fontSize: 11,
-    fontFamily: 'monospace',
-  },
   // ── Split ──
   split: {
     display: 'flex',
@@ -421,7 +411,10 @@ const s: Record<string, React.CSSProperties> = {
     flexShrink: 0,
   },
   sidebarSection: {
-    padding: '16px 16px 8px',
+    padding: '14px 14px 8px',
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   sidebarLabel: {
     color: '#4b6075',
@@ -429,6 +422,17 @@ const s: Record<string, React.CSSProperties> = {
     fontWeight: 700,
     letterSpacing: '0.09em',
     textTransform: 'uppercase' as const,
+  },
+  xmlConfigBtn: {
+    background: 'none',
+    border: 'none',
+    borderRadius: 5,
+    padding: '3px 5px',
+    cursor: 'pointer',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    transition: 'background-color 0.15s',
   },
   searchWrapper: {
     padding: '0 12px 8px',
