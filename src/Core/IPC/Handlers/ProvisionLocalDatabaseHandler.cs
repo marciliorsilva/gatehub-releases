@@ -48,8 +48,7 @@ namespace comandasXml.IPC.Handlers
                                 name = dbInfo.DatabaseName,
                                 instance = dbInfo.ServerInstance,
                                 sizeMB = dbInfo.SizeMB,
-                                userCount = dbInfo.UserCount,
-                                comandaCount = dbInfo.ComandaCount
+                                controladoraCount = dbInfo.ControladoraCount
                             } : null
                         },
                         message.RequestId

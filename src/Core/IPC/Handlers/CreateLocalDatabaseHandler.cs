@@ -25,7 +25,7 @@ namespace comandasXml.IPC.Handlers
 
         public async Task<IPCResponse> HandleAsync(IPCMessage message)
         {
-            const string dbName = "MHAcessoDB";
+            const string dbName = "MHControladorasDB";
 
             try
             {
@@ -85,10 +85,10 @@ namespace comandasXml.IPC.Handlers
                     {
                         Console.WriteLine($"   📊 Banco: {dbInfo.DatabaseName}");
                         Console.WriteLine($"   📊 Tamanho: {dbInfo.SizeMB:F2} MB");
-                        Console.WriteLine($"   📊 Usuários: {dbInfo.UserCount}");
+                        Console.WriteLine($"   📊 Controladoras: {dbInfo.ControladoraCount}");
                         Console.WriteLine("===========================================\n");
 
-                        _logger.LogInfo($"[Database Creation] Banco: {dbInfo.DatabaseName}, Tamanho: {dbInfo.SizeMB:F2} MB, Usuários: {dbInfo.UserCount}");
+                        _logger.LogInfo($"[Database Creation] Banco: {dbInfo.DatabaseName}, Tamanho: {dbInfo.SizeMB:F2} MB, Controladoras: {dbInfo.ControladoraCount}");
                         _logger.LogDatabaseProvisionEnd(dbName, true, statusMessage);
 
                         return IPCResponse.CreateSuccess(
@@ -100,8 +100,7 @@ namespace comandasXml.IPC.Handlers
                                     name = dbInfo.DatabaseName,
                                     instance = dbInfo.ServerInstance,
                                     sizeMB = Math.Round(dbInfo.SizeMB, 2),
-                                    userCount = dbInfo.UserCount,
-                                    comandaCount = dbInfo.ComandaCount
+                                    controladoraCount = dbInfo.ControladoraCount
                                 }
                             },
                             message.RequestId
@@ -174,8 +173,7 @@ namespace comandasXml.IPC.Handlers
                                         name = dbInfo.DatabaseName,
                                         instance = dbInfo.ServerInstance,
                                         sizeMB = Math.Round(dbInfo.SizeMB, 2),
-                                        userCount = dbInfo.UserCount,
-                                        comandaCount = dbInfo.ComandaCount
+                                        controladoraCount = dbInfo.ControladoraCount
                                     }
                                 },
                                 message.RequestId

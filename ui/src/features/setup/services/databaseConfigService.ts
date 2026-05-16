@@ -34,7 +34,7 @@ export const databaseConfigService = {
           connectionString: configRaw.connectionString || configRaw.ConnectionString,
           server: configRaw.server || configRaw.Server || '',
           port: configRaw.port || configRaw.Port || '',
-          database: configRaw.database || configRaw.Database || 'MHAcessoDB',
+          database: configRaw.database || configRaw.Database || 'MHControladorasDB',
           username: configRaw.username || configRaw.Username || '',
           password: '', // Não retorna senha por segurança
           integratedSecurity: configRaw.integratedSecurity || configRaw.IntegratedSecurity || false
