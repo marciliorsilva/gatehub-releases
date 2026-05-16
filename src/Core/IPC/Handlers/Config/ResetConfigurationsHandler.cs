@@ -28,11 +28,9 @@ namespace comandasXml.IPC.Handlers.Config
 
                 if (stats != null)
                 {
-                    Console.WriteLine($"[ResetConfigurationsHandler] Estatsticas:");
+                    Console.WriteLine($"[ResetConfigurationsHandler] Estatísticas:");
                     Console.WriteLine($"  - Config: {stats.ConfigCount} itens");
                     Console.WriteLine($"  - AppSettings: {stats.AppSettingsCount} itens");
-                    Console.WriteLine($"  - Usurios: {stats.UsersCount} (mantidos)");
-                    Console.WriteLine($"  - Comandas: {stats.ComandasCount} (mantidas)");
                 }
 
                 // Executar reset

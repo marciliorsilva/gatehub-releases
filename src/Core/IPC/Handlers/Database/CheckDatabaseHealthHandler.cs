@@ -37,9 +37,7 @@ namespace comandasXml.IPC.Handlers.Database
                         isHealthy = result.IsHealthy,
                         message = result.Message,
                         technicalDetail = result.TechnicalDetail,
-                        missingTables = result.MissingTables,
-                        comandaUsoActiveUniqueIndexExists = result.ComandaUsoActiveUniqueIndexExists,
-                        duplicateActiveComandaUsos = result.DuplicateActiveComandaUsos
+                        missingTables = result.MissingTables
                     },
                     message.RequestId
                 );

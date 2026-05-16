@@ -136,16 +136,6 @@ namespace comandasXml.Services
                 using var countAppSettingsCmd = new SqlCommand(countAppSettingsSql, connection);
                 stats.AppSettingsCount = (int)await countAppSettingsCmd.ExecuteScalarAsync();
 
-                // Contar usuários (não será deletado)
-                string countUsersSql = "SELECT COUNT(*) FROM Users";
-                using var countUsersCmd = new SqlCommand(countUsersSql, connection);
-                stats.UsersCount = (int)await countUsersCmd.ExecuteScalarAsync();
-
-                // Contar comandas (não será deletado)
-                string countComandasSql = "SELECT COUNT(*) FROM comanda";
-                using var countComandasCmd = new SqlCommand(countComandasSql, connection);
-                stats.ComandasCount = (int)await countComandasCmd.ExecuteScalarAsync();
-
                 return stats;
             }
             catch (Exception ex)
@@ -251,7 +241,5 @@ namespace comandasXml.Services
     {
         public int ConfigCount { get; set; }
         public int AppSettingsCount { get; set; }
-        public int UsersCount { get; set; }
-        public int ComandasCount { get; set; }
     }
 }

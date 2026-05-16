@@ -51,17 +51,5 @@ namespace comandasXml.Models
 
         /// <summary>Tabelas faltando (preenchido apenas quando State == SchemaInvalid)</summary>
         public List<string>? MissingTables { get; set; }
-
-        /// <summary>True quando o indice unico de uso ativo da comanda existe.</summary>
-        public bool? ComandaUsoActiveUniqueIndexExists { get; set; }
-
-        /// <summary>Primeiras comandas com mais de um uso ativo, quando detectadas.</summary>
-        public List<ComandaUsoDuplicateInfo>? DuplicateActiveComandaUsos { get; set; }
-    }
-
-    public class ComandaUsoDuplicateInfo
-    {
-        public int ComandaId { get; set; }
-        public int Total { get; set; }
     }
 }

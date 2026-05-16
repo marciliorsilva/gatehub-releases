@@ -17,18 +17,10 @@ namespace comandasXml.Services
         /// </summary>
         private static readonly string[] RequiredTables =
         {
-            "Users",
             "Config",
             "AppSettings",
-            "comanda",
-            "comanda_uso",
-            "comanda_evento",
-            "cartao_fisico",
-            "mesa",
-            "qr_code",
-            "registro_perda",
-            "categoria_item",
-            "item"
+            "controladora_acesso",
+            "xml_eventos_log"
         };
 
         /// <summary>
@@ -137,33 +129,11 @@ namespace comandasXml.Services
                         };
                     }
 
-                    var indexExists = await CheckComandaUsoActiveUniqueIndexAsync(connection);
-                    var duplicateActiveUsages = await CheckDuplicateActiveComandaUsosAsync(connection);
-
-                    if (!indexExists || duplicateActiveUsages.Count > 0)
-                    {
-                        Console.WriteLine("[DatabaseHealthService] Camada 4 FALHOU: integridade de comanda_uso degradada.");
-                        return new DatabaseHealthResult
-                        {
-                            State = DatabaseHealthState.Degraded,
-                            Message = duplicateActiveUsages.Count > 0
-                                ? "Banco possui comandas com mais de um uso ativo. Corrija antes de operar em múltiplas máquinas."
-                                : "Índice único de uso ativo da comanda não encontrado. Execute as migrações antes de operar em múltiplas máquinas.",
-                            TechnicalDetail = duplicateActiveUsages.Count > 0
-                                ? $"Duplicidades em comanda_uso: {duplicateActiveUsages.Count} caso(s) retornado(s)"
-                                : "Índice UX_ComandaUso_AtivoUnico ausente",
-                            ComandaUsoActiveUniqueIndexExists = indexExists,
-                            DuplicateActiveComandaUsos = duplicateActiveUsages
-                        };
-                    }
-
                     Console.WriteLine("[DatabaseHealthService] Verificação concluída: banco saudável.");
                     return new DatabaseHealthResult
                     {
                         State = DatabaseHealthState.Healthy,
-                        Message = "Banco de dados disponível e íntegro.",
-                        ComandaUsoActiveUniqueIndexExists = indexExists,
-                        DuplicateActiveComandaUsos = duplicateActiveUsages
+                        Message = "Banco de dados disponível e íntegro."
                     };
                 }
                 catch (Exception ex)
@@ -180,45 +150,6 @@ namespace comandasXml.Services
         }
 
         // ── Helpers ────────────────────────────────────────────────────────────────
-
-        private static async Task<bool> CheckComandaUsoActiveUniqueIndexAsync(SqlConnection connection)
-        {
-            using var cmd = connection.CreateCommand();
-            cmd.CommandText = @"
-                SELECT COUNT(1)
-                FROM sys.indexes
-                WHERE name = 'UX_ComandaUso_AtivoUnico'
-                  AND object_id = OBJECT_ID('comanda_uso')";
-
-            var result = await cmd.ExecuteScalarAsync();
-            return Convert.ToInt32(result) > 0;
-        }
-
-        private static async Task<List<ComandaUsoDuplicateInfo>> CheckDuplicateActiveComandaUsosAsync(SqlConnection connection)
-        {
-            var duplicates = new List<ComandaUsoDuplicateInfo>();
-
-            using var cmd = connection.CreateCommand();
-            cmd.CommandText = @"
-                SELECT TOP (20) comanda_id, COUNT(*) AS total
-                FROM comanda_uso
-                WHERE data_saida IS NULL
-                GROUP BY comanda_id
-                HAVING COUNT(*) > 1
-                ORDER BY total DESC, comanda_id";
-
-            using var reader = await cmd.ExecuteReaderAsync();
-            while (await reader.ReadAsync())
-            {
-                duplicates.Add(new ComandaUsoDuplicateInfo
-                {
-                    ComandaId = reader.GetInt32(0),
-                    Total = reader.GetInt32(1)
-                });
-            }
-
-            return duplicates;
-        }
 
         private static DatabaseHealthResult ClassifySqlException(SqlException ex)
         {

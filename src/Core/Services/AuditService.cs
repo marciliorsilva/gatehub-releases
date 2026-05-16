@@ -14,7 +14,7 @@ namespace comandasXml.Services
         {
             _logDirectory = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "MHAcesso",
+                "MHControladoras",
                 "Logs",
                 "Audit"
             );
