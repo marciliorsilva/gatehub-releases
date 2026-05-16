@@ -1,6 +1,6 @@
 using comandasXml.Services.AccessControl.Lab;
 
-namespace MHAcesso.Unit.Tests.AccessControl;
+namespace MHControladoras.Unit.Tests.AccessControl;
 
 /// <summary>
 /// Testes unitários para TurnstileSessionManager.

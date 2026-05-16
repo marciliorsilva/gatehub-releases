@@ -1,6 +1,6 @@
 using comandasXml.Services;
 
-namespace MHAcesso.Unit.Tests.Updates;
+namespace MHControladoras.Unit.Tests.Updates;
 
 /// <summary>
 /// Testes unitários para AppUpdateOptions.GetRepositoryUrl().

@@ -1,8 +1,8 @@
 using System.Text;
 using comandasXml.Services.AccessControl.Lab;
-using MHAcesso.Unit.Tests.Helpers;
+using MHControladoras.Unit.Tests.Helpers;
 
-namespace MHAcesso.Unit.Tests.XmlParser;
+namespace MHControladoras.Unit.Tests.XmlParser;
 
 /// <summary>
 /// Testes unitários para XmlEventParser.ParseFile.

@@ -1,6 +1,6 @@
 using comandasXml.Services;
 
-namespace MHAcesso.Unit.Tests.Updates;
+namespace MHControladoras.Unit.Tests.Updates;
 
 /// <summary>
 /// Testes para AppUpdateNoticeState e lógica de deadline/prazo.

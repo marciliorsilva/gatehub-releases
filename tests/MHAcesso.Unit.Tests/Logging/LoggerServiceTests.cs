@@ -1,6 +1,6 @@
 using comandasXml.Services;
 
-namespace MHAcesso.Unit.Tests.Logging;
+namespace MHControladoras.Unit.Tests.Logging;
 
 /// <summary>
 /// Testes unitários para LoggerService.

@@ -1,4 +1,4 @@
-namespace MHAcesso.Unit.Tests.Helpers;
+namespace MHControladoras.Unit.Tests.Helpers;
 
 /// <summary>
 /// Cria uma pasta temporária exclusiva por instância de teste e a remove ao final.

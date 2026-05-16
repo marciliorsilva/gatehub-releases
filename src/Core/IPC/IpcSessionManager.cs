@@ -101,59 +101,9 @@ namespace comandasXml.IPC
 
         // ---- Configuração de roles por action ----
 
-        // Actions que não exigem sessão (startup, licença, setup, login, health básico)
-        private static readonly HashSet<string> _publicActions = new(StringComparer.OrdinalIgnoreCase)
-        {
-            IPCActions.PING,
-            IPCActions.GET_STATUS,
-            IPCActions.GET_APPLICATION_STARTUP_STATUS,
-            IPCActions.CHECK_LICENSE,
-            IPCActions.ACTIVATE_LICENSE,
-            IPCActions.LOGIN,
-            IPCActions.LOGOUT,
-            IPCActions.CHECK_LOCALDB,
-            IPCActions.INSTALL_LOCALDB,
-            IPCActions.INSTALL_LOCALDB_INTERACTIVE,
-            IPCActions.CREATE_LOCAL_DATABASE,
-            IPCActions.PROVISION_LOCAL_DATABASE,
-            IPCActions.TEST_NETWORK_CONNECTION,
-            IPCActions.CREATE_NETWORK_DATABASE,
-            IPCActions.CHECK_STARTUP_DEPENDENCIES,
-            IPCActions.ENSURE_STARTUP_DEPENDENCIES,
-            // frontend log
-            "frontendLog",
-            // health
-            "checkDatabaseHealth",
-            "getDatabaseHealthStatus",
-        };
+        // MH Controladoras não tem autenticação — todas as actions são públicas
+        private static bool IsPublicAction(string action) => true;
 
-        // Actions restritas a ADMIN ou ADMIN_MASTER
-        private static readonly HashSet<string> _adminOnlyActions = new(StringComparer.OrdinalIgnoreCase)
-        {
-            IPCActions.CREATE_USER,
-            IPCActions.LIST_USERS,
-            IPCActions.TOGGLE_USER_STATUS,
-            IPCActions.UPDATE_USER,
-            IPCActions.DELETE_USER,
-            IPCActions.RESET_USER_PASSWORD,
-            IPCActions.GET_SYSTEM_LOGS,
-            IPCActions.CLEAR_SYSTEM_LOGS,
-            IPCActions.START_REALTIME,
-            IPCActions.STOP_REALTIME,
-            IPCActions.CHECK_APP_UPDATE,
-            IPCActions.DOWNLOAD_APP_UPDATE,
-            IPCActions.APPLY_APP_UPDATE,
-            IPCActions.GET_DIAGNOSTIC_INFO,
-        };
-
-        private static bool IsPublicAction(string action) => _publicActions.Contains(action);
-
-        private static bool IsRoleAllowed(string role, string action)
-        {
-            if (role == Constants.UserRoles.ADMIN_MASTER) return true;
-            if (role == Constants.UserRoles.ADMIN && _adminOnlyActions.Contains(action)) return true;
-            if (!_adminOnlyActions.Contains(action)) return true; // qualquer autenticado pode usar actions operacionais
-            return false;
-        }
+        private static bool IsRoleAllowed(string role, string action) => true;
     }
 }

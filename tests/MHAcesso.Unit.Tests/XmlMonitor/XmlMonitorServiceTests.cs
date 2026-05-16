@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Text;
 using comandasXml.Services.AccessControl.Lab;
 
-namespace MHAcesso.Unit.Tests.XmlMonitor;
+namespace MHControladoras.Unit.Tests.XmlMonitor;
 
 /// <summary>
 /// Testes unitários para XmlMonitorService.

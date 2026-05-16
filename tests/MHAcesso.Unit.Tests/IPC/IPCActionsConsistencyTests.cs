@@ -2,7 +2,7 @@ using System.Reflection;
 using comandasXml.IPC.Handlers;
 using comandasXml.IPC;
 
-namespace MHAcesso.Unit.Tests.IPC;
+namespace MHControladoras.Unit.Tests.IPC;
 
 /// <summary>
 /// Testes de consistência entre IPCActions e handlers IPC registrados.
@@ -16,21 +16,14 @@ namespace MHAcesso.Unit.Tests.IPC;
 /// Handlers conhecidamente sem action em IPCActions (intencionais):
 ///   - Handlers de AccessControl usam actions com prefixo "ac-" definidas inline
 ///
-/// Actions conhecidamente sem handler (documentadas em CLAUDE.md):
-///   - "logout", "deleteUser", "iniciarMonitoramento", "pararMonitoramento"
+/// Actions conhecidamente sem handler: nenhuma — todas as constantes têm handler registrado.
 /// </summary>
 public class IPCActionsConsistencyTests
 {
     private static readonly Assembly AppAssembly = typeof(IIPCHandler).Assembly;
 
-    // Actions intencionalmente sem handler registrado (documentadas em CLAUDE.md)
-    private static readonly HashSet<string> KnownUnimplementedActions =
-    [
-        "logout",
-        "deleteUser",
-        "iniciarMonitoramento",
-        "pararMonitoramento"
-    ];
+    // Todas as constantes em IPCActions têm handler registrado neste projeto
+    private static readonly HashSet<string> KnownUnimplementedActions = [];
 
     [Fact]
     public void IPCActions_TodasAsConstantes_SaoStringsNaoVazias()
