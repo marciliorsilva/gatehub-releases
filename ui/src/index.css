@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+@theme {
+  /* Primary colors (MH Acesso Yellow) */
+  --color-primary-50: #fefce8;
+  --color-primary-100: #fef9c3;
+  --color-primary-200: #fef08a;
+  --color-primary-300: #fde047;
+  --color-primary-400: #facc15;
+  --color-primary-500: #facc15;
+  --color-primary-600: #eab308;
+  --color-primary-700: #ca8a04;
+  --color-primary-800: #a16207;
+  --color-primary-900: #713f12;
+  --color-primary-950: #422006;
+
+  /* Success colors (Green) */
+  --color-success-50: #f0fdf4;
+  --color-success-100: #dcfce7;
+  --color-success-200: #bbf7d0;
+  --color-success-300: #86efac;
+  --color-success-400: #4ade80;
+  --color-success-500: #22c55e;
+  --color-success-600: #16a34a;
+  --color-success-700: #15803d;
+  --color-success-800: #166534;
+  --color-success-900: #14532d;
+  --color-success-950: #052e16;
+
+  /* Error colors (Red) */
+  --color-error-50: #fef2f2;
+  --color-error-100: #fee2e2;
+  --color-error-200: #fecaca;
+  --color-error-300: #fca5a5;
+  --color-error-400: #f87171;
+  --color-error-500: #ef4444;
+  --color-error-600: #dc2626;
+  --color-error-700: #b91c1c;
+  --color-error-800: #991b1b;
+  --color-error-900: #7f1d1d;
+  --color-error-950: #450a0a;
+
+  /* Warning colors (Amber) */
+  --color-warning-50: #fffbeb;
+  --color-warning-100: #fef3c7;
+  --color-warning-200: #fde68a;
+  --color-warning-300: #fcd34d;
+  --color-warning-400: #fbbf24;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+  --color-warning-700: #b45309;
+  --color-warning-800: #92400e;
+  --color-warning-900: #78350f;
+  --color-warning-950: #451a03;
+
+  /* Brand navy and neutral colors */
+  --color-dark-50: #f8fafc;
+  --color-dark-100: #f1f5f9;
+  --color-dark-200: #e2e8f0;
+  --color-dark-300: #cbd5e1;
+  --color-dark-400: #94a3b8;
+  --color-dark-500: #64748b;
+  --color-dark-600: #475569;
+  --color-dark-700: #334155;
+  --color-dark-800: #1e293b;
+  --color-dark-900: #0f172a;
+  --color-dark-950: #020617;
+
+  /* Animations */
+  --animate-fade-in: fade-in 0.5s ease-out;
+  --animate-scale-in: scale-in 0.3s ease-out;
+}
+
+@keyframes fade-in {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  0% { opacity: 0; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes border-spin {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -440; }
+}
+
+.animate-border-spin {
+  animation: border-spin 2s linear infinite;
+}
+
+@keyframes spin-slow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 1.5s linear infinite;
+}
+
+@keyframes loading-bar {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(0%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-loading-bar {
+  animation: loading-bar 1.5s ease-in-out infinite;
+}
+
+:root {
+  --mh-yellow: #facc15;
+  --mh-yellow-hover: #eab308;
+  --mh-navy: #1e293b;
+  --mh-navy-deep: #0f172a;
+  --mh-text-primary: #ffffff;
+  --mh-text-secondary: #cbd5e1;
+  --mh-surface: #f8fafc;
+  --mh-surface-alt: #f1f5f9;
+  --mh-border: #e2e8f0;
+  --mh-overlay: rgba(15, 23, 42, 0.42);
+
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: #334155;
+  background: var(--mh-surface);
+}
+
+#root {
+  width: 100%;
+  height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Brand utility helpers for legacy Tailwind class combinations used across screens. */
+.bg-primary-500.text-white,
+.bg-primary-600.text-white,
+.from-primary-500.to-primary-600.text-white {
+  color: #111111;
+}
+
+.bg-black\/50,
+.bg-black\/30,
+.bg-black.bg-opacity-50 {
+  background-color: var(--mh-overlay);
+}
+
+.bg-gray-900 {
+  background-color: var(--mh-navy-deep);
+}
+
+.bg-gray-800 {
+  background-color: var(--mh-navy);
+}
+
+.text-gray-900 {
+  color: var(--mh-navy-deep);
+}
+
+.border-gray-900,
+.border-t-gray-900 {
+  border-color: var(--mh-navy-deep);
+}
+
+body.compact-ui {
+  font-size: 15px;
+}
+
+body.compact-ui .dashboard-content {
+  padding: 1rem;
+  gap: 1rem;
+}
+
+body.compact-ui .dashboard-content .dashboard-section-title {
+  margin-bottom: 0.75rem;
+}
+
+body.compact-ui .metric-card,
+body.compact-ui .chart-card,
+body.compact-ui .heatmap-card {
+  padding: 1rem;
+}
+
+body.compact-ui .metric-card-title {
+  font-size: 0.8125rem;
+  margin-bottom: 0.375rem;
+}
+
+body.compact-ui .metric-card-value {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+body.compact-ui .metric-card-icon {
+  width: 3rem;
+  height: 3rem;
+}
+
+body.compact-ui .dashboard-toolbar-button,
+body.compact-ui .dashboard-filter,
+body.compact-ui .compact-select {
+  font-size: 0.8125rem;
+}
+
+body.compact-ui .dashboard-toolbar-button {
+  padding: 0.5rem 0.875rem;
+}
+
+body.compact-ui .terminal-sidebar {
+  width: 15.5rem;
+}
+
+body.compact-ui .terminal-sidebar-section {
+  padding: 0.75rem;
+}
+
+body.compact-ui .terminal-sidebar-title {
+  font-size: 1rem;
+}
+
+body.compact-ui .terminal-sidebar-scroll {
+  padding: 0.75rem;
+}
+
+body.compact-ui .terminal-main-content {
+  padding: 1rem;
+}
+
+body.compact-ui .terminal-card {
+  padding: 1rem;
+}
+
+body.compact-ui .terminal-card-title {
+  font-size: 1.125rem;
+}
+
+body.compact-ui .terminal-card-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+body.compact-ui .terminal-action-button {
+  padding: 0.875rem 1.25rem;
+}
+
+.visible-scrollbar {
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+
+.visible-scrollbar::-webkit-scrollbar {
+  width: 10px;
+}
+
+.visible-scrollbar::-webkit-scrollbar-track {
+  background: #e5e7eb;
+  border-radius: 9999px;
+}
+
+.visible-scrollbar::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 9999px;
+  border: 2px solid #e5e7eb;
+}
+
+.visible-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}

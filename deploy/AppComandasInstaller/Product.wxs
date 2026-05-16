@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ============================================================================
+     MH Controladoras
+     Instalador MSI - WiX Toolset v3
+
+     Descrição: Instalador profissional para sistema de controle de catracas/controladoras
+     Plataforma: Windows x64
+     Framework: .NET 8
+     ============================================================================ -->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi"
+     xmlns:util="http://schemas.microsoft.com/wix/UtilExtension">
+
+  <!-- ========================================================================
+       PRODUTO PRINCIPAL
+       ======================================================================== -->
+  <Product Id="*"
+           Name="MH Controladoras"
+           Language="1046"
+           Version="1.0.0.0"
+           Manufacturer="MH ACESSO"
+           UpgradeCode="c9401564-6081-4c2e-95b7-3559656e7d4d">
+
+    <!-- ====================================================================
+         CONFIGURAÇÕES DO PACOTE MSI
+         
+         - InstallerVersion: 500 = Windows Installer 5.0 (Windows 7+)
+         - Compressed: yes = Todos os arquivos dentro do MSI
+         - InstallScope: perMachine = Instalação para todos os usuários
+         - Platform: x64 = Apenas sistemas 64-bit
+         - Description: Descrição que aparece nas propriedades do arquivo
+         ==================================================================== -->
+    <Package InstallerVersion="500" 
+             Compressed="yes" 
+             InstallScope="perMachine"
+             Platform="x64"
+             Description="Sistema de Controle de Catracas/Controladoras"
+             Comments="Instalador profissional para MH Controladoras - v1.0.0"
+             Manufacturer="MH ACESSO"
+             Keywords="Controladoras, Catracas, SEC, MH ACESSO" />
+
+    <!-- ====================================================================
+         MAJOR UPGRADE
+         
+         Permite atualizar instalações antigas automaticamente:
+         - DowngradeErrorMessage: Mensagem se tentar instalar versão antiga
+         - AllowSameVersionUpgrades: Permite reinstalar mesma versão
+         - Schedule: afterInstallInitialize = Remove versão antiga antes
+         ==================================================================== -->
+    <MajorUpgrade
+      DowngradeErrorMessage="Uma versão mais recente do MH Controladoras já está instalada. Por favor, desinstale a versão atual antes de instalar esta versão."
+      AllowSameVersionUpgrades="yes"
+      Schedule="afterInstallInitialize" />
+
+    <!-- ====================================================================
+         MEDIA TEMPLATE
+         
+         Define como os arquivos são empacotados:
+         - EmbedCab: yes = Todos os arquivos dentro do MSI (não cria .cab separado)
+         - CompressionLevel: high = Máxima compressão
+         - MaximumUncompressedMediaSize: 2 = Limite de 2 MB por arquivo
+         ==================================================================== -->
+    <MediaTemplate EmbedCab="yes" 
+                   CompressionLevel="high"
+                   MaximumUncompressedMediaSize="2" />
+
+    <!-- ====================================================================
+         ÍCONE DO APLICATIVO
+         
+         Define o ícone que aparece em:
+         - Adicionar/Remover Programas
+         - Propriedades do MSI
+         ==================================================================== -->
+    <Icon Id="AppIcon" SourceFile="SourceFiles\Icons\app-icon.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+
+    <!-- ====================================================================
+         PROPRIEDADES DO PAINEL DE CONTROLE
+
+         Informações que aparecem em "Adicionar/Remover Programas":
+         - ARPURLINFOABOUT: Site do produto
+         - ARPCOMMENTS: Comentários sobre o produto
+         ==================================================================== -->
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/marciliorsilva/mhacesso-comandas-ui" />
+    <Property Id="ARPCOMMENTS" Value="Sistema de Controle de Comandas para estabelecimentos" />
+
+    <!-- ====================================================================
+         CONDIÇÕES DE INSTALAÇÃO
+         
+         Validações que devem passar antes de instalar:
+         - Installed: Permite se já estiver instalado (upgrade)
+         - VersionNT >= 603: Windows 10+ (6.3 = Windows 8.1, >=603 = 10+)
+         - VersionNT64: Apenas sistemas 64-bit
+         ==================================================================== -->
+    <Condition Message="Este aplicativo requer Windows 10 ou superior (64-bit).">
+      <![CDATA[Installed OR (VersionNT >= 603 AND VersionNT64)]]>
+    </Condition>
+
+    <!-- ====================================================================
+         FEATURE PRINCIPAL
+         
+         Define o que será instalado:
+         - Level="1": Sempre instalado
+         - Display="expand": Mostra sub-features expandido
+         - ConfigurableDirectory: Permite usuário escolher pasta
+         ==================================================================== -->
+    <Feature Id="ProductFeature" 
+             Title="MH Controladoras - Sistema Completo"
+             Level="1" 
+             Description="Sistema completo de gerenciamento de comandas incluindo aplicação principal, frontend e configurações."
+             Display="expand"
+             ConfigurableDirectory="INSTALLFOLDER">
+
+      <!-- Componentes principais da aplicação -->
+      <ComponentGroupRef Id="AppFilesGroup" />
+      <ComponentGroupRef Id="AppRegistry" />
+      <ComponentGroupRef Id="SetupConfiguratorFiles" />
+      
+      <!-- Atalhos no sistema (definidos em AppComponents.wxs) -->
+      <ComponentRef Id="ApplicationShortcut" />
+    </Feature>
+
+    <!-- Sub-Feature opcional para atalho no desktop -->
+    <Feature Id="DesktopShortcutFeature"
+             Title="Atalho na Área de Trabalho"
+             Level="1"
+             Description="Cria um atalho na área de trabalho para acesso rápido ao MH Controladoras.">
+      <ComponentRef Id="ApplicationShortcutDesktop" />
+    </Feature>
+
+    <!-- ====================================================================
+         INTERFACE DO USUÁRIO (UI)
+         
+         Define o tipo de interface do instalador:
+         - WixUI_InstallDir: Permite escolher pasta de instalação
+         - WIXUI_INSTALLDIR: Propriedade que recebe a pasta escolhida
+         ==================================================================== -->
+    <UIRef Id="WixUI_InstallDir" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+
+    <!-- ====================================================================
+         CUSTOMIZAÇÃO VISUAL
+         
+         Arquivos visuais do instalador:
+         - LicenseRtf: Contrato de licença (obrigatório)
+         ==================================================================== -->
+    <WixVariable Id="WixUILicenseRtf" Value="SourceFiles\License\License.rtf" />
+
+  </Product>
+
+  <!-- ==========================================================================
+       ESTRUTURA DE DIRETÓRIOS
+       
+       Define onde os arquivos serão instalados no sistema:
+       - TARGETDIR: Raiz do sistema (C:\)
+       - ProgramFiles64Folder: C:\Program Files\ (64-bit)
+       - INSTALLFOLDER: C:\Program Files\MH Controladoras\
+       ========================================================================== -->
+  <Fragment>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      
+      <!-- Program Files (64-bit) -->
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLFOLDER" Name="MH Controladoras">
+          
+          <!-- Subpasta para o frontend (React) -->
+          <Directory Id="UIFolder" Name="ui">
+            <Directory Id="UIDistFolder" Name="dist">
+              <Directory Id="UIAssetsFolder" Name="assets" />
+            </Directory>
+          </Directory>
+          
+        </Directory>
+      </Directory>
+
+      <!-- Menu Iniciar -->
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ApplicationProgramsFolder" Name="MH Controladoras" />
+      </Directory>
+
+      <!-- Área de Trabalho -->
+      <Directory Id="DesktopFolder" Name="Desktop" />
+      
+    </Directory>
+  </Fragment>
+
+</Wix>

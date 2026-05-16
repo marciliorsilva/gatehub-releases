@@ -1,0 +1,42 @@
+2026-05-15 01:15:27.330 [ERR] [8] [AppUpdateService.CheckForUpdatesAsync] [AppUpdate] Erro ao checar atualização.
+System.InvalidOperationException: No VelopackLocator has been set. Either call VelopackApp.Build() or provide IVelopackLocator as a method parameter.
+   at Velopack.Locators.VelopackLocator.get_Current()
+   at Velopack.UpdateManager..ctor(IUpdateSource source, UpdateOptions options, IVelopackLocator locator)
+   at comandasXml.Services.AppUpdateService.CreateUpdateManager() in C:\Users\marci\OneDrive\Documentos\projetoTelasMordenas\projetoTelasMordenas\src\Core\Services\AppUpdateService.cs:line 255
+   at comandasXml.Services.AppUpdateService.CheckForUpdatesAsync(CancellationToken cancellationToken) in C:\Users\marci\OneDrive\Documentos\projetoTelasMordenas\projetoTelasMordenas\src\Core\Services\AppUpdateService.cs:line 88
+2026-05-15 01:15:27.363 [ERR] [34] [AppUpdateService.CheckForUpdatesAsync] [AppUpdate] Erro ao checar atualização.
+System.InvalidOperationException: No VelopackLocator has been set. Either call VelopackApp.Build() or provide IVelopackLocator as a method parameter.
+   at Velopack.Locators.VelopackLocator.get_Current()
+   at Velopack.UpdateManager..ctor(IUpdateSource source, UpdateOptions options, IVelopackLocator locator)
+   at comandasXml.Services.AppUpdateService.CreateUpdateManager() in C:\Users\marci\OneDrive\Documentos\projetoTelasMordenas\projetoTelasMordenas\src\Core\Services\AppUpdateService.cs:line 255
+   at comandasXml.Services.AppUpdateService.CheckForUpdatesAsync(CancellationToken cancellationToken) in C:\Users\marci\OneDrive\Documentos\projetoTelasMordenas\projetoTelasMordenas\src\Core\Services\AppUpdateService.cs:line 88
+2026-05-15 01:15:27.365 [ERR] [21] [Frontend.BloqueioComandas] mensagem de teste 
+2026-05-15 01:15:27.372 [FTL] [21] [UNHANDLED] Source: Program.Main
+System.Exception: erro não tratado
+2026-05-15 01:15:27.377 [ERR] [21] [LoggerServiceTests.Error_MensagemSimples_NaoLancaExcecao] teste erro
+2026-05-15 01:15:27.391 [ERR] [21] [LoggerServiceTests.Initialize_DiretorioLogInvalido_CaiFallbackParaConsole] após init
+2026-05-15 01:15:27.403 [ERR] [21] [Frontend.DetalheComanda] erro no frontend at Component.render
+  at App
+2026-05-15 01:15:27.408 [ERR] [21] [LoggerServiceTests.Error_ComException_NaoLancaExcecao] mensagem de erro
+System.InvalidOperationException: teste
+2026-05-15 01:17:13.100 [ERR] [11] [AppUpdateService.CheckForUpdatesAsync] [AppUpdate] Erro ao checar atualização.
+System.InvalidOperationException: No VelopackLocator has been set. Either call VelopackApp.Build() or provide IVelopackLocator as a method parameter.
+   at Velopack.Locators.VelopackLocator.get_Current()
+   at Velopack.UpdateManager..ctor(IUpdateSource source, UpdateOptions options, IVelopackLocator locator)
+   at comandasXml.Services.AppUpdateService.CreateUpdateManager() in C:\Users\marci\OneDrive\Documentos\projetoTelasMordenas\projetoTelasMordenas\src\Core\Services\AppUpdateService.cs:line 255
+   at comandasXml.Services.AppUpdateService.CheckForUpdatesAsync(CancellationToken cancellationToken) in C:\Users\marci\OneDrive\Documentos\projetoTelasMordenas\projetoTelasMordenas\src\Core\Services\AppUpdateService.cs:line 88
+2026-05-15 01:17:13.129 [ERR] [34] [AppUpdateService.CheckForUpdatesAsync] [AppUpdate] Erro ao checar atualização.
+System.InvalidOperationException: No VelopackLocator has been set. Either call VelopackApp.Build() or provide IVelopackLocator as a method parameter.
+   at Velopack.Locators.VelopackLocator.get_Current()
+   at Velopack.UpdateManager..ctor(IUpdateSource source, UpdateOptions options, IVelopackLocator locator)
+   at comandasXml.Services.AppUpdateService.CreateUpdateManager() in C:\Users\marci\OneDrive\Documentos\projetoTelasMordenas\projetoTelasMordenas\src\Core\Services\AppUpdateService.cs:line 255
+   at comandasXml.Services.AppUpdateService.CheckForUpdatesAsync(CancellationToken cancellationToken) in C:\Users\marci\OneDrive\Documentos\projetoTelasMordenas\projetoTelasMordenas\src\Core\Services\AppUpdateService.cs:line 88
+2026-05-15 01:17:13.130 [ERR] [26] [Frontend.BloqueioComandas] mensagem de teste 
+2026-05-15 01:17:13.135 [FTL] [26] [UNHANDLED] Source: Program.Main
+System.Exception: erro não tratado
+2026-05-15 01:17:13.140 [ERR] [26] [LoggerServiceTests.Error_MensagemSimples_NaoLancaExcecao] teste erro
+2026-05-15 01:17:13.153 [ERR] [26] [LoggerServiceTests.Initialize_DiretorioLogInvalido_CaiFallbackParaConsole] após init
+2026-05-15 01:17:13.165 [ERR] [26] [Frontend.DetalheComanda] erro no frontend at Component.render
+  at App
+2026-05-15 01:17:13.171 [ERR] [26] [LoggerServiceTests.Error_ComException_NaoLancaExcecao] mensagem de erro
+System.InvalidOperationException: teste

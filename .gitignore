@@ -1,0 +1,150 @@
+# .NET
+bin/
+obj/
+
+# Publicações / binários compilados
+publish/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Frontend build
+ui/dist/
+ui/.vite/
+ui/dist-ssr/
+*.local
+
+# Editor directories and files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS files
+Thumbs.db
+Desktop.ini
+
+# WebView2 cache
+**/WebView2Data/
+
+# Logs
+*.log
+logs/
+
+# Test coverage
+coverage/
+*.lcov
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Package files
+*.nupkg
+*.snupkg
+*.zip
+*.tar.gz
+
+# Visual Studio profiler
+*.psess
+*.vsp
+*.vspx
+*.sap
+
+# ReSharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# Rider
+.idea/
+*.sln.iml
+
+# User-specific files
+appsettings.json
+!appsettings.example.json
+
+# Local scripts and documentation (development only)
+scripts/
+!scripts/
+scripts/*
+!scripts/build-velopack.ps1
+!scripts/publish-velopack-github.ps1
+!scripts/hash-artifacts.ps1
+
+docs/
+!docs/
+docs/*
+!docs/deploy/
+docs/deploy/*
+!docs/deploy/online-updates.md
+!docs/deploy/github-actions-velopack.md
+!docs/deploy/dependencies-bootstrap.md
+!docs/deploy/release-checklist.md
+!docs/03-technical/
+docs/03-technical/*
+!docs/03-technical/deploy-versionamento.md
+!docs/03-technical/melhorias-possiveis.md
+!docs/03-technical/realtime-server.md
+.claude/
+ANALISE_*.md
+
+# ─── Instaladores e artefatos gerados (NÃO subir no repositório) ─────────────
+# Artefatos consolidados
+artifacts/
+
+# Pastas operacionais locais
+xmls-comandas/
+SourceFiles/
+
+# Binários finais gerados na raiz
+*.msi
+*.exe
+
+# Saídas do deploy reorganizado
+deploy/AppComandasInstaller/bin/
+deploy/AppComandasInstaller/obj/
+deploy/AppComandasInstaller/SourceFiles/App/
+deploy/AppComandasBootstrapper/bin/
+deploy/AppComandasBootstrapper/obj/
+deploy/AppComandasBootstrapper/Packages/*.msi
+deploy/AppComandasBootstrapper/Packages/*.exe
+deploy/AppComandasBootstrapperUI/bin/
+deploy/AppComandasBootstrapperUI/obj/
+deploy/SetupConfigurator/bin/
+deploy/SetupConfigurator/obj/
+
+# WiX intermediates
+*.wixobj
+*.wixpdb

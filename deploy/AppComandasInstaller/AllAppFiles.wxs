@@ -1,0 +1,2003 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+    <Fragment>
+        <DirectoryRef Id="INSTALLFOLDER">
+            <Component Id="cmp2D5D0706F016AA20825C868A7DBC7634" Guid="{308F52DC-650F-4F6E-8AD5-944CDF904BAB}">
+                <File Id="fil73D9EEE9E6F72A2A485AFB3F749860B9" KeyPath="yes" Source="$(var.AppSourceDir)\Accessibility.dll" />
+            </Component>
+            <Component Id="cmp7CB5C4598F0E4808F3C3BDC5B2D29580" Guid="{B08B3AEA-4A27-4008-B399-1C10F4B26A00}">
+                <File Id="filF249CA3B507EA80B95292B891BC5A5AB" KeyPath="yes" Source="$(var.AppSourceDir)\appsettings.example.json" />
+            </Component>
+            <Component Id="cmp4FD0997C338542D825893A7B99BCB1EF" Guid="{89F18003-C016-47DA-B272-F8746293D334}">
+                <File Id="fil10B00363CA29492EFFC20B1401323297" KeyPath="yes" Source="$(var.AppSourceDir)\clretwrc.dll" />
+            </Component>
+            <Component Id="cmpE00477B415329286FE148147DBBB8D97" Guid="{7FDB47DC-CECD-4A81-8164-1E9EA5271B69}">
+                <File Id="fil84FE94F0A89A7D7BA84ECB1A4FC69BCD" KeyPath="yes" Source="$(var.AppSourceDir)\clrgc.dll" />
+            </Component>
+            <Component Id="cmp170DFF239B610B0ACA2229119DEA678E" Guid="{0E5DAB07-8F64-41E6-96E5-C0A6DF2E81F5}">
+                <File Id="filE90347B97ED4AE7124A57EB903AE43EE" KeyPath="yes" Source="$(var.AppSourceDir)\clrjit.dll" />
+            </Component>
+            <Component Id="cmp4608A1A7574EB183B0775602A5B64BDD" Guid="{0DAA8581-9060-4625-8938-F08680775F69}">
+                <File Id="filDD4759E1D9DFA96100E77B3154517333" KeyPath="yes" Source="$(var.AppSourceDir)\comandasXml.deps.json" />
+            </Component>
+            <Component Id="cmp365038975CF7ECD389FA3E754ECBC182" Guid="{CD8F7177-3E27-4BA4-998B-7EB6F2AB3E3F}">
+                <File Id="filEF93743C4A96290183A7D07EAB80C8CD" KeyPath="yes" Source="$(var.AppSourceDir)\comandasXml.dll" />
+            </Component>
+            <Component Id="cmp95771AE14D2E59BF0389B12D0CF9A952" Guid="{03F9FA9D-82BF-4AA3-A50A-F566CC3CAFD7}">
+                <File Id="filB9C2D0EBEE44872BB6913607D74F97EE" KeyPath="yes" Source="$(var.AppSourceDir)\comandasXml.exe" />
+            </Component>
+            <Component Id="cmp170C3E39633B38312FCC8040A359C527" Guid="{2F4CA262-49FE-43BA-A4CD-58E4EFCE7753}">
+                <File Id="fil3697C34977B77B1AB6A2FBF9965500B0" KeyPath="yes" Source="$(var.AppSourceDir)\comandasXml.pdb" />
+            </Component>
+            <Component Id="cmp634EA194D09C6AE7A4E227C1151D3AB0" Guid="{204F0D00-36B2-4713-854E-EA9A06BFF869}">
+                <File Id="fil2EE637910A442D469B78158C5456A914" KeyPath="yes" Source="$(var.AppSourceDir)\comandasXml.runtimeconfig.json" />
+            </Component>
+            <Component Id="cmp1FAC008E6AA14459AD5390EB28F23EFE" Guid="{E04BB46F-E827-48ED-8A26-7FCC78846755}">
+                <File Id="filDCDD15F7F6F6F4476AD67EA901580BA2" KeyPath="yes" Source="$(var.AppSourceDir)\coreclr.dll" />
+            </Component>
+            <Component Id="cmpCDA382E0F76D6A7D9FE703F14C8A2D62" Guid="{12E8FB7E-3963-4DA1-A445-75648B0CEF3E}">
+                <File Id="fil17370DD7EB0B0C8EB025251C4EA51D2D" KeyPath="yes" Source="$(var.AppSourceDir)\createdump.exe" />
+            </Component>
+            <Component Id="cmp63C170ACC5D9139D96E32073358D1BE1" Guid="{B6215E91-12E7-4470-BD07-E28DA55A7662}">
+                <File Id="fil736C19A57049C32DF1C124E3518A0144" KeyPath="yes" Source="$(var.AppSourceDir)\D3DCompiler_47_cor3.dll" />
+            </Component>
+            <Component Id="cmpC8D84524EA3808AF29E9A098AF886DF5" Guid="{BCEC8C5E-047E-4AE8-A34C-70A5104218A9}">
+                <File Id="fil34408C899878BB81924DD927327B1FD0" KeyPath="yes" Source="$(var.AppSourceDir)\DirectWriteForwarder.dll" />
+            </Component>
+            <Component Id="cmpD51C7DCAA0760E3A269231CFA7A989BF" Guid="{D55CD006-F2DA-43A3-B743-886050E5DEED}">
+                <File Id="fil85A6359F27FC15BF6766873998D82972" KeyPath="yes" Source="$(var.AppSourceDir)\hostfxr.dll" />
+            </Component>
+            <Component Id="cmp2257790539B8870843640B5857727F5B" Guid="{8D7B4ADE-AC2A-444C-B0FA-0F4EC4EA94E4}">
+                <File Id="filA82C6852012979D774CE6FA0C9E849DD" KeyPath="yes" Source="$(var.AppSourceDir)\hostpolicy.dll" />
+            </Component>
+            <Component Id="cmpC9CE6FD0F9E9DFB943DBB4F09D32F05A" Guid="{4CC37E32-3B8D-437F-B50E-99B9196EF4E6}">
+                <File Id="fil4AA0A6933C86860B14DECBAECD718A4D" KeyPath="yes" Source="$(var.AppSourceDir)\Microsoft.CSharp.dll" />
+            </Component>
+            <Component Id="cmp4B6065E0A17CF05299642017B84D7228" Guid="{66EF6DEA-1D41-4334-A110-C0995BEAB645}">
+                <File Id="fil6ED4FB0A9DFCCEAB87945F3165986368" KeyPath="yes" Source="$(var.AppSourceDir)\Microsoft.DiaSymReader.Native.amd64.dll" />
+            </Component>
+            <Component Id="cmp8EC381C8860EA0402AE3BBCE36881CD6" Guid="{E05030E1-4125-4419-A0CE-B73F4E7AA733}">
+                <File Id="filF2302FC5DBE10906C7F8B47074159FBC" KeyPath="yes" Source="$(var.AppSourceDir)\Microsoft.VisualBasic.Core.dll" />
+            </Component>
+            <Component Id="cmp31C9A362EFEB77E9A39782026B90E97C" Guid="{3F0B4B4D-0B51-4381-A73C-8B1C8B2474F1}">
+                <File Id="filA562EB74A7C370A466F650D6C6CF3B1D" KeyPath="yes" Source="$(var.AppSourceDir)\Microsoft.VisualBasic.dll" />
+            </Component>
+            <Component Id="cmp2545264809647B4FC042387DD385A3D8" Guid="{C1DA2B85-5855-48E7-960E-82969D08FBEE}">
+                <File Id="fil9923A315E638F35BE7920121542CA1DE" KeyPath="yes" Source="$(var.AppSourceDir)\Microsoft.VisualBasic.Forms.dll" />
+            </Component>
+            <Component Id="cmp57D856C08E480EBC080FF86FAEB1DDA3" Guid="{E5043EC8-9BC4-485D-A265-E9DC3AC0696D}">
+                <File Id="fil75A9AC5DE23858DE4AD4EE64AEAE4B4A" KeyPath="yes" Source="$(var.AppSourceDir)\Microsoft.Web.WebView2.Core.dll" />
+            </Component>
+            <Component Id="cmpA9C0A5064C7652736B794F30EB0F0482" Guid="{E17963D7-FEE9-4CEE-BD83-36097A161828}">
+                <File Id="filFAFCF00A105B7F2D9F8CF5F97A7F969E" KeyPath="yes" Source="$(var.AppSourceDir)\Microsoft.Web.WebView2.Core.xml" />
+            </Component>
+            <Component Id="cmp39AA4117FE66423F7F7B55B38D21DDEB" Guid="{65F5F7CA-11B1-47C7-A827-E2E9453A624F}">
+                <File Id="fil1FD222D755CE0EA2DA473BD88AB86236" KeyPath="yes" Source="$(var.AppSourceDir)\Microsoft.Web.WebView2.WinForms.dll" />
+            </Component>
+            <Component Id="cmpD629F351794BCD7B907DBFED11EC5D28" Guid="{3B9E7C1C-2475-4E38-A2C9-964EDA911E8F}">
+                <File Id="fil5E3CE67A32792E1F61B9FF6523BF8962" KeyPath="yes" Source="$(var.AppSourceDir)\Microsoft.Web.WebView2.WinForms.xml" />
+            </Component>
+            <Component Id="cmp52904F0CB40D279B8F2C7E92B0EFE70C" Guid="{EC95687D-2EBB-4034-9150-16C1158422C2}">
+                <File Id="fil5CCB07B1FCCECF7CA118B8F160F410A7" KeyPath="yes" Source="$(var.AppSourceDir)\Microsoft.Web.WebView2.Wpf.dll" />
+            </Component>
+            <Component Id="cmp0C051A17C01ED8AB5F70EF67C876BF4A" Guid="{FCADD477-3B18-4A37-A396-0079127F50E0}">
+                <File Id="filF31FDF0BFC806D040F41E6C9DD682172" KeyPath="yes" Source="$(var.AppSourceDir)\Microsoft.Web.WebView2.Wpf.xml" />
+            </Component>
+            <Component Id="cmpC089979D7EDD0520871FCF59E4512F6A" Guid="{A335F500-FB5F-47F2-87C5-C522E6B94DFC}">
+                <File Id="fil69885EF287CDAEE15C09BE435AEC1160" KeyPath="yes" Source="$(var.AppSourceDir)\Microsoft.Win32.Primitives.dll" />
+            </Component>
+            <Component Id="cmp0D68E449059BB44DFA1E9415801CF702" Guid="{93E771C0-6E57-4D38-A04D-9FA6C7FB9B0C}">
+                <File Id="filA7028E5A374213CF811EC7B2945C4842" KeyPath="yes" Source="$(var.AppSourceDir)\Microsoft.Win32.Registry.AccessControl.dll" />
+            </Component>
+            <Component Id="cmp3E4F3E4686A9B425B5812E5171CCDEEF" Guid="{A94C0F93-0A59-4B92-A0A4-741DF401CEED}">
+                <File Id="fil24DC60A8CFEFE326A0444D71C66806C1" KeyPath="yes" Source="$(var.AppSourceDir)\Microsoft.Win32.Registry.dll" />
+            </Component>
+            <Component Id="cmp16861E24C897764CA922EC062BA74EC9" Guid="{35928AD8-C353-47DC-AA68-F5924125E36B}">
+                <File Id="filD8E300ACBEFE74B5C24D4D06DCE96AAC" KeyPath="yes" Source="$(var.AppSourceDir)\Microsoft.Win32.SystemEvents.dll" />
+            </Component>
+            <Component Id="cmpE35DDB3C925C83E74C7DAAE6FEA6C156" Guid="{F69551C6-EE5A-4821-8A3B-92D33D50ED7F}">
+                <File Id="filEAEAE1CB9E8AC1FF00B05453ABEE2ADF" KeyPath="yes" Source="$(var.AppSourceDir)\mscordaccore.dll" />
+            </Component>
+            <Component Id="cmp5EFD30D18199F8EBB3A70655003C2811" Guid="{BD641A86-18B3-465B-81DE-3D4F5296127A}">
+                <File Id="fil0221C9F21887A7D27DB1E12E204540CD" KeyPath="yes" Source="$(var.AppSourceDir)\mscordaccore_amd64_amd64_8.0.2526.11203.dll" />
+            </Component>
+            <Component Id="cmpA5ABEAD31F33B1E5825EC6F159ABFB0F" Guid="{4977C8E4-372E-4359-9393-26F7F853B75D}">
+                <File Id="fil1A6B0EBD5A5BF8DD0582A2665D3492F1" KeyPath="yes" Source="$(var.AppSourceDir)\mscordbi.dll" />
+            </Component>
+            <Component Id="cmp5D6845991403E371A015DF7EBDF71F13" Guid="{0D207D3F-82A6-4A3A-8D09-B4B0F07B9A45}">
+                <File Id="fil19173CC3BDE452DE5D884F05D5F6F8A1" KeyPath="yes" Source="$(var.AppSourceDir)\mscorlib.dll" />
+            </Component>
+            <Component Id="cmp57B8361D25AD503DC733F4039E5A38B0" Guid="{D1DEE240-F162-4469-B462-261947B0AF9A}">
+                <File Id="fil85A18A68043DF7CE61683156FF7F660F" KeyPath="yes" Source="$(var.AppSourceDir)\mscorrc.dll" />
+            </Component>
+            <Component Id="cmp4D4C3BE9ABFC90296616E0CBBDDB0013" Guid="{F7AC6563-5D5E-46E9-8651-950114C37FB6}">
+                <File Id="fil23AE7B405DA578A4C934CFEA31A22516" KeyPath="yes" Source="$(var.AppSourceDir)\msquic.dll" />
+            </Component>
+            <Component Id="cmp2D22C362F8F0B3B68D8A335DB9874738" Guid="{863278AF-D7DF-405C-8B51-ED24280B3F1E}">
+                <File Id="fil0C7258C62EED04D203F333E1383578C2" KeyPath="yes" Source="$(var.AppSourceDir)\netstandard.dll" />
+            </Component>
+            <Component Id="cmp2331B7D07912805FDD8E30EBA7274C0A" Guid="{7D9E7F20-292C-4537-8135-549B4B5DA8A8}">
+                <File Id="filB92FECC285EC4A1BFF4B39CA02F221E4" KeyPath="yes" Source="$(var.AppSourceDir)\PenImc_cor3.dll" />
+            </Component>
+            <Component Id="cmp6C5C75A1EB25A58B7EE5C14FF8B883BE" Guid="{0D136F9C-5AB2-4F5D-ABB3-F0E422863DEC}">
+                <File Id="filD684C094C8A6183C2408E728E8FC6CE3" KeyPath="yes" Source="$(var.AppSourceDir)\PresentationCore.dll" />
+            </Component>
+            <Component Id="cmp5A677DC63451E2A03AA3CF111F3755D7" Guid="{9712439E-E475-4858-9368-9F9C9D83CE62}">
+                <File Id="filB939B5C63FA55282C482981CBC86E200" KeyPath="yes" Source="$(var.AppSourceDir)\PresentationFramework-SystemCore.dll" />
+            </Component>
+            <Component Id="cmpC8AB12219BD59966EF75C3F9A49693E8" Guid="{23F2EF6F-0B19-4622-A59B-909C6398CA96}">
+                <File Id="fil049C6D7359BE221F7A8666AB5D957652" KeyPath="yes" Source="$(var.AppSourceDir)\PresentationFramework-SystemData.dll" />
+            </Component>
+            <Component Id="cmp8424A1D10D000CC5393D351824712747" Guid="{EE790E21-5B5D-42F0-82BC-11D28BB315A5}">
+                <File Id="fil4A0E2289EAD07E64D91FFA6FF62AA4D8" KeyPath="yes" Source="$(var.AppSourceDir)\PresentationFramework-SystemDrawing.dll" />
+            </Component>
+            <Component Id="cmpB20C1C8085E3262E6F9047BFF35650FB" Guid="{B1DC4306-358B-4C24-987A-551245B55A2B}">
+                <File Id="fil907510623FFC4D4BE6BF1013E77A815B" KeyPath="yes" Source="$(var.AppSourceDir)\PresentationFramework-SystemXml.dll" />
+            </Component>
+            <Component Id="cmpB8EC6350231D3163DF3846C1341D2943" Guid="{2DD352FA-A97C-4EC8-B6EE-67A5CF125480}">
+                <File Id="fil4A0253F8E83E7B4A7C1110165D8FD38F" KeyPath="yes" Source="$(var.AppSourceDir)\PresentationFramework-SystemXmlLinq.dll" />
+            </Component>
+            <Component Id="cmpFCB429770A4785176BCD93FB5439164B" Guid="{BED01082-A08C-4CF5-B136-A989BE7F358E}">
+                <File Id="filE6C28460F252B8F29E170004F93D699B" KeyPath="yes" Source="$(var.AppSourceDir)\PresentationFramework.Aero.dll" />
+            </Component>
+            <Component Id="cmpA87A4DD223F27627CF392437583BE820" Guid="{3C89FFB9-9F32-4494-BC3D-F9C0B4330F98}">
+                <File Id="filC25D44122DF8EF817242B07047FCB2B3" KeyPath="yes" Source="$(var.AppSourceDir)\PresentationFramework.Aero2.dll" />
+            </Component>
+            <Component Id="cmp6C5D1A622B2F754CA995D75A3008C6C4" Guid="{02AA7EFC-FA35-4B0A-8DD0-8CCB11623B67}">
+                <File Id="filCFB448F07F150ED5F358710D66D36FD7" KeyPath="yes" Source="$(var.AppSourceDir)\PresentationFramework.AeroLite.dll" />
+            </Component>
+            <Component Id="cmp9F58C57B47357E9EEBD150E82797701E" Guid="{FFF33870-317C-4560-85F5-BDEBA09B088E}">
+                <File Id="fil2FCF4D566407ABED38F7EE1A0F6DC265" KeyPath="yes" Source="$(var.AppSourceDir)\PresentationFramework.Classic.dll" />
+            </Component>
+            <Component Id="cmp102DF4543D616708AFFB03FE0D33E9FD" Guid="{339B541F-908F-4FF8-B973-22A9D0F9D2F9}">
+                <File Id="fil84BBB454BCC145BD4204710D36C78139" KeyPath="yes" Source="$(var.AppSourceDir)\PresentationFramework.dll" />
+            </Component>
+            <Component Id="cmpD35700D8C571FEF1A77808FF569CC454" Guid="{93D77A3D-72DB-4FBC-B1AF-264E12CE6F3F}">
+                <File Id="fil3AE04728E2949964FED0B9E6C64DC7B3" KeyPath="yes" Source="$(var.AppSourceDir)\PresentationFramework.Luna.dll" />
+            </Component>
+            <Component Id="cmp81D7D2F46BB8DF704BA72617D1E600EF" Guid="{4EA73317-936D-444B-9B22-903CBD034529}">
+                <File Id="filD9CA1D4E542A78B7EB7705631B58412A" KeyPath="yes" Source="$(var.AppSourceDir)\PresentationFramework.Royale.dll" />
+            </Component>
+            <Component Id="cmpAAD5497968A7B8FFCB626EB296EB0E32" Guid="{A15DC28D-BC31-46DF-B345-46E94CAB4ABD}">
+                <File Id="fil3F4E615E22A14A67DD34A8E3D1F46E12" KeyPath="yes" Source="$(var.AppSourceDir)\PresentationNative_cor3.dll" />
+            </Component>
+            <Component Id="cmpD9D2AA3C9EEDF60DA5590A0295DA82BF" Guid="{EC68BF46-C710-45E2-BB78-FDEF881C8345}">
+                <File Id="filA488C51E7A83A10A01E9650C5FFEFD72" KeyPath="yes" Source="$(var.AppSourceDir)\PresentationUI.dll" />
+            </Component>
+            <Component Id="cmp5C49F5914B0668CB6DFDBB8DECA56D57" Guid="{754DF343-A406-4518-835D-54C6AEE22167}">
+                <File Id="fil6600874976ACEC333389DC5F11937D8A" KeyPath="yes" Source="$(var.AppSourceDir)\ReachFramework.dll" />
+            </Component>
+            <Component Id="cmp74A2C73F11C177073B0A672936A0D5EB" Guid="{CA7511C2-B949-496A-8D14-7D59C197ABE0}">
+                <File Id="fil1CF141D24266A4E5F331DDFE02166A27" KeyPath="yes" Source="$(var.AppSourceDir)\Serilog.dll" />
+            </Component>
+            <Component Id="cmp7B3BBC888D4DF1B1354F1A92E5FB7F8C" Guid="{9A5E70A7-389D-41FB-B0EA-79393EBD322A}">
+                <File Id="fil4A547D862DF63AD81278E19C702DADEB" KeyPath="yes" Source="$(var.AppSourceDir)\Serilog.Enrichers.Environment.dll" />
+            </Component>
+            <Component Id="cmpAAB5876A9EC6AB471F9CD11B084D4785" Guid="{80C2A385-4741-4589-9E88-0E0D6E1F1256}">
+                <File Id="fil63C9628A7F7F1CE06F08239F24D04E9D" KeyPath="yes" Source="$(var.AppSourceDir)\Serilog.Enrichers.Thread.dll" />
+            </Component>
+            <Component Id="cmp539EB192BE11EA8C5B17EFB0CC1DDCEB" Guid="{5C2AD937-DFE0-4168-A784-BB55852345ED}">
+                <File Id="filB637049630FB5D2AC00236DBD60DD2BE" KeyPath="yes" Source="$(var.AppSourceDir)\Serilog.Sinks.Console.dll" />
+            </Component>
+            <Component Id="cmp49818C715FF04B8E95F7B53BDDD323EF" Guid="{20EBCD40-639E-4DC5-BD18-B382061D5A52}">
+                <File Id="fil1A12B15365165DDBE60433B150808BEE" KeyPath="yes" Source="$(var.AppSourceDir)\Serilog.Sinks.File.dll" />
+            </Component>
+            <Component Id="cmpE78757BD03463E74652C32CEEAB79A64" Guid="{B48F981A-8E44-43C1-9820-192664935541}">
+                <File Id="fil3D4C95920C2AC75503C11D9296D4B8BB" KeyPath="yes" Source="$(var.AppSourceDir)\sni.dll" />
+            </Component>
+            <Component Id="cmp5BF82A49794EF8CA80B3603A0E77FC35" Guid="{327A4549-5B89-42F7-AA55-E12F62133899}">
+                <File Id="filAFD0CC30CB2E6DD52C314025EFBB3EF7" KeyPath="yes" Source="$(var.AppSourceDir)\System.AppContext.dll" />
+            </Component>
+            <Component Id="cmpA748C45814948C0E47F0962CF5A9E2C5" Guid="{6585E4D5-00F3-4F65-8BFA-EF18D6FD8623}">
+                <File Id="filAF63FF48A59E0E5E7F49BFD1CBBB0CC3" KeyPath="yes" Source="$(var.AppSourceDir)\System.Buffers.dll" />
+            </Component>
+            <Component Id="cmp627F95934DFE8795F8708045A2120F23" Guid="{7C9E38CD-3EE5-4587-B60F-24649A94CD41}">
+                <File Id="filAEAF8C61AA86723A95F0986173532954" KeyPath="yes" Source="$(var.AppSourceDir)\System.CodeDom.dll" />
+            </Component>
+            <Component Id="cmp602E8F2B93FE6578A846F762EC68A1D9" Guid="{DD219B53-A997-438E-A020-963E1D270CB5}">
+                <File Id="fil8A8EC4001DD8F96250E301ED6A1E3783" KeyPath="yes" Source="$(var.AppSourceDir)\System.Collections.Concurrent.dll" />
+            </Component>
+            <Component Id="cmp3DA1940FB9C385E5772FD6B27D952566" Guid="{80EF1AAB-E22C-4579-8C47-BD5BDEFC2FD6}">
+                <File Id="fil61FB0EF6F8353D5D25E080C4B6E602C0" KeyPath="yes" Source="$(var.AppSourceDir)\System.Collections.dll" />
+            </Component>
+            <Component Id="cmp969F6EDF2594F3809D7A716387BF8894" Guid="{37075A48-5402-4E15-AA33-CB36418E1894}">
+                <File Id="fil60E3CB228DB7CBE488269EDFC1321CC6" KeyPath="yes" Source="$(var.AppSourceDir)\System.Collections.Immutable.dll" />
+            </Component>
+            <Component Id="cmp1340CAF41213E899D78462CF580BF2AD" Guid="{D149D5E8-C248-4125-95DC-02D183165E42}">
+                <File Id="filE68AB55348C2F39BA40CC24DA31D4211" KeyPath="yes" Source="$(var.AppSourceDir)\System.Collections.NonGeneric.dll" />
+            </Component>
+            <Component Id="cmp4CA8A8377EC5F30AF1C8BF2ABE2B916B" Guid="{98571633-1D6E-4DB1-A84C-7DAFAD582A12}">
+                <File Id="filF574BF00EFD9442D9E5911559F8D7CB3" KeyPath="yes" Source="$(var.AppSourceDir)\System.Collections.Specialized.dll" />
+            </Component>
+            <Component Id="cmp86FA15ED6758AB64222C7B872722AE2A" Guid="{EF85AE21-AC0F-4674-99D6-2B1D4FD50704}">
+                <File Id="fil4462620259C842921061439D47904D07" KeyPath="yes" Source="$(var.AppSourceDir)\System.ComponentModel.Annotations.dll" />
+            </Component>
+            <Component Id="cmp9556FA278AFE7EC69B499286701C47DD" Guid="{453983F5-3698-4FE8-8C35-4B359F19CFC5}">
+                <File Id="filE93529C4D0A5B4CFDF6A66415A67EC2E" KeyPath="yes" Source="$(var.AppSourceDir)\System.ComponentModel.DataAnnotations.dll" />
+            </Component>
+            <Component Id="cmp912EE5CA7F0C138422055A3D0C240C38" Guid="{2A4B2AE7-8190-444C-889B-72B034B0F0A0}">
+                <File Id="fil8084AE81753074831DC96EB13423F40D" KeyPath="yes" Source="$(var.AppSourceDir)\System.ComponentModel.dll" />
+            </Component>
+            <Component Id="cmp9DD02050EE6C7C34C1B0689DE491114C" Guid="{9CA5FDD5-90A7-4876-8A22-9E8F46C1BAC6}">
+                <File Id="fil1E5C558F899E13FD4A03E9ACF14B5065" KeyPath="yes" Source="$(var.AppSourceDir)\System.ComponentModel.EventBasedAsync.dll" />
+            </Component>
+            <Component Id="cmp0E07B6458918A72AFC17E557DDF86BE9" Guid="{D726399C-3F41-4EB8-B2C8-265E49B65670}">
+                <File Id="fil757C2B539CEF8E96C5DAF1634B560D0F" KeyPath="yes" Source="$(var.AppSourceDir)\System.ComponentModel.Primitives.dll" />
+            </Component>
+            <Component Id="cmp9CD588F7BA24625E3D5679886E12AD98" Guid="{C2305DBA-482C-42F7-B2CE-EA030912B149}">
+                <File Id="fil057857F4AB9C19007F7BB13F6DAB4F8E" KeyPath="yes" Source="$(var.AppSourceDir)\System.ComponentModel.TypeConverter.dll" />
+            </Component>
+            <Component Id="cmp89F5F904B3CAF843A281A5A84D668E1E" Guid="{00541A10-65CD-4ED6-B321-B5526CF676AD}">
+                <File Id="fil7882FAF25832DB256D31EEFC7582E0FF" KeyPath="yes" Source="$(var.AppSourceDir)\System.Configuration.ConfigurationManager.dll" />
+            </Component>
+            <Component Id="cmpF656F8D927B22EBD6310E5C903B7AD2F" Guid="{9A30E405-7339-4953-8894-9B6026B63660}">
+                <File Id="fil2246A7473D1BCC6E95F555EAB7475AF4" KeyPath="yes" Source="$(var.AppSourceDir)\System.Configuration.dll" />
+            </Component>
+            <Component Id="cmp1A01EFD00F1DAF10CE06F8196357F24C" Guid="{5A0243F6-6C7E-4441-B7A0-CDC8F0528538}">
+                <File Id="fil08A6ABF18A6A31D6C7924DD13873F17E" KeyPath="yes" Source="$(var.AppSourceDir)\System.Console.dll" />
+            </Component>
+            <Component Id="cmpD30DFAE51C0943BAFB7AC75897513137" Guid="{D7C6F646-9325-42AF-B4F2-FA9B3A899D16}">
+                <File Id="fil7BDEEAE72E41B83DADD9674EFD0C13A4" KeyPath="yes" Source="$(var.AppSourceDir)\System.Core.dll" />
+            </Component>
+            <Component Id="cmp5C82A05FA23F935F2AF47CD1A8E11EF5" Guid="{C138F5BE-E717-46D9-86F0-23B0E8E7326A}">
+                <File Id="filE0AB56016BACB84E3B4D8920E3BC3B88" KeyPath="yes" Source="$(var.AppSourceDir)\System.Data.Common.dll" />
+            </Component>
+            <Component Id="cmp5CB380A0CF7ECBE64C12C4F1CBA72184" Guid="{72EC7922-042D-41F1-A66A-8FEEA0486313}">
+                <File Id="fil2C0E5DF4B063EF0BDC8E45AD9A1CB2B9" KeyPath="yes" Source="$(var.AppSourceDir)\System.Data.DataSetExtensions.dll" />
+            </Component>
+            <Component Id="cmp6E52B5B284A5C6D04DFDDC4BC01C9D04" Guid="{0AD2FEDB-04AF-4354-AC17-0503DD6CA9A1}">
+                <File Id="filF4E3F9BC20277CEE2671F48F0839F81E" KeyPath="yes" Source="$(var.AppSourceDir)\System.Data.dll" />
+            </Component>
+            <Component Id="cmp7FFA1CFB45EDA1442E42E34E1F3DB27E" Guid="{E0346482-975F-478E-B13A-C5EC2131E60E}">
+                <File Id="filEF4B8F9C45AD18CA9F559E7A542D0C98" KeyPath="yes" Source="$(var.AppSourceDir)\System.Data.SqlClient.dll" />
+            </Component>
+            <Component Id="cmp22B8A868CE2DD329BE70F085D1D45887" Guid="{4DAAA39D-48AD-495F-9D5E-166FB548C947}">
+                <File Id="fil9DBCDC9E0E60916A8A16F73C6458FE81" KeyPath="yes" Source="$(var.AppSourceDir)\System.Design.dll" />
+            </Component>
+            <Component Id="cmp18D7BFB3BE8790A76D7469ACDB6FF184" Guid="{4F398BAA-36D9-435E-932E-93074D0309BB}">
+                <File Id="filF5EC28734B29A9D0741ED65730786D83" KeyPath="yes" Source="$(var.AppSourceDir)\System.Diagnostics.Contracts.dll" />
+            </Component>
+            <Component Id="cmp16EF400B22B4D8375CD56E7168F49BBB" Guid="{F0B22149-3AE9-48C4-91B3-19A87E9DBE7D}">
+                <File Id="filC5A135B91631EDD63E03635FE5DB1528" KeyPath="yes" Source="$(var.AppSourceDir)\System.Diagnostics.Debug.dll" />
+            </Component>
+            <Component Id="cmpE722E076AB8486E4A4F24B01268787A2" Guid="{8616CCF7-4CDB-4E7A-82AE-BE25B0A8CB41}">
+                <File Id="fil92FE767CE7126933F4E9DEEEBAAE9354" KeyPath="yes" Source="$(var.AppSourceDir)\System.Diagnostics.DiagnosticSource.dll" />
+            </Component>
+            <Component Id="cmp28DA583D03D243568B9E8D67E28DC03E" Guid="{EE39CF46-E853-45FA-B6C3-26839C4E026B}">
+                <File Id="fil7F8EC318E9E8F0F09CC7C081378B6293" KeyPath="yes" Source="$(var.AppSourceDir)\System.Diagnostics.EventLog.dll" />
+            </Component>
+            <Component Id="cmpB9F3CB2FB0B2EEB6AA4160DE09C0BF47" Guid="{E9F2071E-E57B-4597-BB01-AD72B0ACFEE9}">
+                <File Id="fil4CD799284D4562217ABBA47D039C8F9D" KeyPath="yes" Source="$(var.AppSourceDir)\System.Diagnostics.EventLog.Messages.dll" />
+            </Component>
+            <Component Id="cmp7E39F1A13DA5F3678F3102B85106204A" Guid="{71033CCB-9B38-4E18-A2CE-6B35DA0AEFC6}">
+                <File Id="filE669E7EEC097516D4E9BE57F87820A6F" KeyPath="yes" Source="$(var.AppSourceDir)\System.Diagnostics.FileVersionInfo.dll" />
+            </Component>
+            <Component Id="cmp28698F3E40E97D0D04ED87AE917B13C7" Guid="{6A44B5F9-0441-4380-B54B-C6C64177EF93}">
+                <File Id="fil07DA91370126729501EE3756F11EC693" KeyPath="yes" Source="$(var.AppSourceDir)\System.Diagnostics.PerformanceCounter.dll" />
+            </Component>
+            <Component Id="cmpD23621427F9427EADECDFB75824E8F4E" Guid="{A664AF07-D3AA-4BE2-A204-62900D8626AA}">
+                <File Id="filA2202346FF26F0ADE22443C43E9EA3EA" KeyPath="yes" Source="$(var.AppSourceDir)\System.Diagnostics.Process.dll" />
+            </Component>
+            <Component Id="cmpB3E27F13800A8FF984F132723F98897C" Guid="{AB71A9BA-B641-4397-BE59-812EA514982B}">
+                <File Id="filDBF3A4F1AEA58FEDB0007DD546ADD630" KeyPath="yes" Source="$(var.AppSourceDir)\System.Diagnostics.StackTrace.dll" />
+            </Component>
+            <Component Id="cmp36E12B3A84F72D19A05AB3898848297D" Guid="{953C9CD6-12BE-43F9-9451-B41F3C149E99}">
+                <File Id="fil21EE5D64D21C91238861B7873377CB07" KeyPath="yes" Source="$(var.AppSourceDir)\System.Diagnostics.TextWriterTraceListener.dll" />
+            </Component>
+            <Component Id="cmp167D1C5C6A974604FBBFEDD39E2FDF84" Guid="{8F33B6E4-1B47-4D21-BD2D-78F0958C4CD9}">
+                <File Id="fil589087C30E15FFAD786A80C79F228C31" KeyPath="yes" Source="$(var.AppSourceDir)\System.Diagnostics.Tools.dll" />
+            </Component>
+            <Component Id="cmpBDFBFA929E7957E9AB4B89B1C6BBCD7A" Guid="{18893CEB-5623-4A17-AA59-A826CC06CFAD}">
+                <File Id="fil51DF554AB19C81BD826675A139E6342C" KeyPath="yes" Source="$(var.AppSourceDir)\System.Diagnostics.TraceSource.dll" />
+            </Component>
+            <Component Id="cmp804ACD73DC5E4AF51ACF260299491EAE" Guid="{EBA37B6B-B1E2-4321-B2BA-1E91CAD74C20}">
+                <File Id="filE457FA9EC2AE98FDC3C82D976418C363" KeyPath="yes" Source="$(var.AppSourceDir)\System.Diagnostics.Tracing.dll" />
+            </Component>
+            <Component Id="cmpAD5C11A981D4344E85B848FADA08BC7A" Guid="{400FD253-E2CC-438A-B608-C1F870AB0FCD}">
+                <File Id="filB96A273004D67264028A0882F910C6E9" KeyPath="yes" Source="$(var.AppSourceDir)\System.DirectoryServices.dll" />
+            </Component>
+            <Component Id="cmpDF0E8DFC3FD3541C5F2C09C32EB47D43" Guid="{1CEFA6C2-370E-4BCC-A495-956286172474}">
+                <File Id="filC3BE34C84149D5BCB63C005357EEAFA8" KeyPath="yes" Source="$(var.AppSourceDir)\System.dll" />
+            </Component>
+            <Component Id="cmp08EBD8C605FF27A4F0FCEC5A1317087B" Guid="{215DDA8C-0142-4FF9-8E5D-157FF392C7B6}">
+                <File Id="fil01C46D7B4C6F372B6DD0D0DC961DAE47" KeyPath="yes" Source="$(var.AppSourceDir)\System.Drawing.Common.dll" />
+            </Component>
+            <Component Id="cmp47173B07C3D27FE9CEEE39525BDCF466" Guid="{BEE72699-87AB-4A4D-842C-C7DCAF5F32BD}">
+                <File Id="filD88C65D0D845C64A22B7CA08F98A4CC4" KeyPath="yes" Source="$(var.AppSourceDir)\System.Drawing.Design.dll" />
+            </Component>
+            <Component Id="cmpB2383A108F34A58E0B95F9E4A6C11472" Guid="{8F0013CD-11A1-4D81-8678-1C07FD9DD1B2}">
+                <File Id="fil092085DD5C1F70413B836886CAA1B750" KeyPath="yes" Source="$(var.AppSourceDir)\System.Drawing.dll" />
+            </Component>
+            <Component Id="cmp08477E3E9CCCB3373C6D6B557560F00D" Guid="{6F032956-465D-4D57-9644-92981A37439E}">
+                <File Id="filB3F994E499D6B2658F4935DB290BBD4C" KeyPath="yes" Source="$(var.AppSourceDir)\System.Drawing.Primitives.dll" />
+            </Component>
+            <Component Id="cmpA142100C3F0BB7810ABB24189CCE1D0D" Guid="{75D10EA2-3A42-42B3-B327-561374756D81}">
+                <File Id="filC724FD793DE9BFA79CD7FB6C9ADD74B0" KeyPath="yes" Source="$(var.AppSourceDir)\System.Dynamic.Runtime.dll" />
+            </Component>
+            <Component Id="cmp3FBAA4F0E15CB461BBF307C1077AE778" Guid="{97B8995E-84B1-4A9A-9D29-A3B0BE5A8ECD}">
+                <File Id="filBED3624721344349970AE07B226C9796" KeyPath="yes" Source="$(var.AppSourceDir)\System.Formats.Asn1.dll" />
+            </Component>
+            <Component Id="cmpE3B9CABC29ECC797FC7DFF8F5FC6CCD8" Guid="{D553B06A-897C-400E-82ED-CD1872CF1EBD}">
+                <File Id="fil862D92DC8DCA98EC338477A78D8499AC" KeyPath="yes" Source="$(var.AppSourceDir)\System.Formats.Tar.dll" />
+            </Component>
+            <Component Id="cmpF2CFC77F0487C42E6C597124620175D0" Guid="{F0B4655B-E9DB-4142-88B2-8829D3224C97}">
+                <File Id="filB1DA3C706CDD3EB9DD5FAEE10E17A1EC" KeyPath="yes" Source="$(var.AppSourceDir)\System.Globalization.Calendars.dll" />
+            </Component>
+            <Component Id="cmp38992D30F99BD043E10383498A731822" Guid="{6C47AFAD-6843-4DDD-A80D-3A555AD4D143}">
+                <File Id="fil302011DAA4997DB8B141168A984D0E89" KeyPath="yes" Source="$(var.AppSourceDir)\System.Globalization.dll" />
+            </Component>
+            <Component Id="cmp2ECBD4EE80FB56B111EAB04A7922F75E" Guid="{ADCD4400-7CB2-4F08-82D1-6DAD4816317C}">
+                <File Id="filBCE4D84B0CA5B233C74110483CAD4D62" KeyPath="yes" Source="$(var.AppSourceDir)\System.Globalization.Extensions.dll" />
+            </Component>
+            <Component Id="cmp5E152418F44B197588C8F9A4DDF04671" Guid="{299C9DE7-B7EA-46A2-8BCF-91FA0B0FBAC5}">
+                <File Id="fil774AACD1EEB82B127C4F31CF1E4F2D89" KeyPath="yes" Source="$(var.AppSourceDir)\System.IO.Compression.Brotli.dll" />
+            </Component>
+            <Component Id="cmpC8D343DED6ECA227B78780388C7AA77C" Guid="{1830F912-1879-4225-AD9A-BEA6191F4BF2}">
+                <File Id="fil8C21BB6ED9A67550B3F3EE8EF35E5A89" KeyPath="yes" Source="$(var.AppSourceDir)\System.IO.Compression.dll" />
+            </Component>
+            <Component Id="cmp785C51A2B2F1C4486FAD12D454C0C3B7" Guid="{BF6D3530-E078-4EF4-B686-176CD1169149}">
+                <File Id="fil055B583E10F0EC51CBC9D94E08FF9220" KeyPath="yes" Source="$(var.AppSourceDir)\System.IO.Compression.FileSystem.dll" />
+            </Component>
+            <Component Id="cmp57F33226B51BF05A1717A63532A95DF9" Guid="{E621BC9C-F3DB-40F4-98A1-BBB18E8D7910}">
+                <File Id="fil93EC7DC145890F183A0D797B84EE9602" KeyPath="yes" Source="$(var.AppSourceDir)\System.IO.Compression.Native.dll" />
+            </Component>
+            <Component Id="cmpD40621D43FCB57C24FE91D5292CDCA60" Guid="{74D48770-6BC3-4B0C-A58E-F08B941CE77D}">
+                <File Id="fil58D577100F63265F0448602DFD48190C" KeyPath="yes" Source="$(var.AppSourceDir)\System.IO.Compression.ZipFile.dll" />
+            </Component>
+            <Component Id="cmp06E205989506C503C7B11F6FE4B449C6" Guid="{89D6DF76-6F0F-4823-9F68-32C68559F1C9}">
+                <File Id="fil1585A04883FF89B289FC2454E8EDC783" KeyPath="yes" Source="$(var.AppSourceDir)\System.IO.dll" />
+            </Component>
+            <Component Id="cmp6FB68A3D94F72D93B83F617A34391D43" Guid="{58860DB5-AF81-4984-A387-AD7C35ACF121}">
+                <File Id="fil68E5BC92D13004A9B7057B40B42A647F" KeyPath="yes" Source="$(var.AppSourceDir)\System.IO.FileSystem.AccessControl.dll" />
+            </Component>
+            <Component Id="cmp2BF489548413875B5E6C82837FCD954F" Guid="{842E31A0-07A0-4CE2-B419-4FB3B4F71E48}">
+                <File Id="filB910A291C5575D86F028725A2C33BF2D" KeyPath="yes" Source="$(var.AppSourceDir)\System.IO.FileSystem.dll" />
+            </Component>
+            <Component Id="cmp1AB9ED2F24CD7F4C14BBC93CA838C6B0" Guid="{37F011EC-49B5-45A7-8E56-9E08B7A0991D}">
+                <File Id="fil574A395F5B89705022FDCE55CD01B148" KeyPath="yes" Source="$(var.AppSourceDir)\System.IO.FileSystem.DriveInfo.dll" />
+            </Component>
+            <Component Id="cmpC96839737F0D0575D352C1AE13A73E26" Guid="{D6A84C4E-5BBE-45D2-B9D4-D9A0DA43CF7F}">
+                <File Id="fil02F9A4228ADE0C77AF34898B47FD1723" KeyPath="yes" Source="$(var.AppSourceDir)\System.IO.FileSystem.Primitives.dll" />
+            </Component>
+            <Component Id="cmp43533F1C6D869598C6A682154C94696E" Guid="{3F8B28E4-6CBE-497F-9536-D91E2B6AE9D0}">
+                <File Id="filBF4695E38CC21BF49BBCA04E77D36710" KeyPath="yes" Source="$(var.AppSourceDir)\System.IO.FileSystem.Watcher.dll" />
+            </Component>
+            <Component Id="cmpBEA123016451982E36F3B409E9D6426F" Guid="{9A71F655-1B84-4A02-A36A-55C01DD3D0D7}">
+                <File Id="fil4018AFAC307CEA6BC7FCB7A5B8BCA075" KeyPath="yes" Source="$(var.AppSourceDir)\System.IO.IsolatedStorage.dll" />
+            </Component>
+            <Component Id="cmp27E36B7C8DB5461A9579366D20E5DD16" Guid="{96E6D411-DC61-4007-B8EE-90B9CD702DFF}">
+                <File Id="fil7F43DE255F0B70BD8014CC9F0611E6A9" KeyPath="yes" Source="$(var.AppSourceDir)\System.IO.MemoryMappedFiles.dll" />
+            </Component>
+            <Component Id="cmpC2D1864013DD0BCBA830EE1028C6B904" Guid="{0A57DC95-AAB4-4003-BDD1-4311641CF078}">
+                <File Id="fil023CBA6DE00A7F1A1EC7457E89B72F4D" KeyPath="yes" Source="$(var.AppSourceDir)\System.IO.Packaging.dll" />
+            </Component>
+            <Component Id="cmp183D1A43C4BEFEBCA439AD7D937EB769" Guid="{FEAB13DD-E2DE-468D-BAA5-7F850CC559B1}">
+                <File Id="fil560ABBE9A039926454C012CD4E72893F" KeyPath="yes" Source="$(var.AppSourceDir)\System.IO.Pipes.AccessControl.dll" />
+            </Component>
+            <Component Id="cmpB23C66A8B8F46E3F568C19DFB6A6E1A4" Guid="{EFA61590-0030-4EA6-A5EC-66C27268AE96}">
+                <File Id="fil8EAA03164AF160196E835AAF613219D0" KeyPath="yes" Source="$(var.AppSourceDir)\System.IO.Pipes.dll" />
+            </Component>
+            <Component Id="cmp5338A7F671CC8A6B5D8355578A8A889A" Guid="{3B57B1DE-5E8F-4614-B44A-868D4B7C94CB}">
+                <File Id="filA25C390E7FAA5E8406CA4A02BBBCC33A" KeyPath="yes" Source="$(var.AppSourceDir)\System.IO.UnmanagedMemoryStream.dll" />
+            </Component>
+            <Component Id="cmpC0FA693A1C79F59FC93C10CFD37D42F2" Guid="{54F02DCE-E76D-4AFF-8C2D-BF28ACEE8FFD}">
+                <File Id="fil598A363D5498D9DDBAFE6880F82F75CA" KeyPath="yes" Source="$(var.AppSourceDir)\System.Linq.dll" />
+            </Component>
+            <Component Id="cmpE2761380A2AA89636D5B95A135451B7F" Guid="{823784FC-8CC6-4734-9FB5-58603C10C2DF}">
+                <File Id="fil33155AE23C9BC1A3E340E9A8ABDE1D42" KeyPath="yes" Source="$(var.AppSourceDir)\System.Linq.Expressions.dll" />
+            </Component>
+            <Component Id="cmp1C1E90C62AB1B0C4B75A0C8670A93BF5" Guid="{3F4E1E9B-38A3-462F-9BB9-8CC22AA96BC3}">
+                <File Id="fil3F3DFA5907492425703385E53974B104" KeyPath="yes" Source="$(var.AppSourceDir)\System.Linq.Parallel.dll" />
+            </Component>
+            <Component Id="cmpA89B897A857FCF03B6B2373DF3AC3D44" Guid="{4D212498-299E-48B6-8170-C58A2E387A87}">
+                <File Id="fil7169F7E92FBFDB99FD71D763F2E780C7" KeyPath="yes" Source="$(var.AppSourceDir)\System.Linq.Queryable.dll" />
+            </Component>
+            <Component Id="cmp642ED5B0D0BD1F16347D1310992C55A0" Guid="{50D7BB71-8657-43A8-BB4B-2B818699B07F}">
+                <File Id="filFA1D7EC932018D1CCB80F9F43D328009" KeyPath="yes" Source="$(var.AppSourceDir)\System.Memory.dll" />
+            </Component>
+            <Component Id="cmp40CE537659009D03264914C9BC03C3C4" Guid="{F09C8F1B-A161-4652-A547-0EA6395FD623}">
+                <File Id="fil138FED47A2033C514135486DE6F14E89" KeyPath="yes" Source="$(var.AppSourceDir)\System.Net.dll" />
+            </Component>
+            <Component Id="cmpBA5ABAFBBC1B2CC2232B3287ABE89965" Guid="{26D2C6EE-B68C-415F-9C53-351B253C58C3}">
+                <File Id="fil7D48B04FDEE4653060C375A94010A762" KeyPath="yes" Source="$(var.AppSourceDir)\System.Net.Http.dll" />
+            </Component>
+            <Component Id="cmpB31E9D69845EB98C886823E55EFDA200" Guid="{BB6AC321-E917-42D7-9CF9-300C8F5C49AB}">
+                <File Id="filFE1402E493F7250F7E5B634B4F64EFE1" KeyPath="yes" Source="$(var.AppSourceDir)\System.Net.Http.Json.dll" />
+            </Component>
+            <Component Id="cmpC782B77AEA5E798D1EE668908BCE5744" Guid="{A1F78C6B-7C5E-4988-A972-44591A326F87}">
+                <File Id="fil127AF952C61922AD02D178AC079F811D" KeyPath="yes" Source="$(var.AppSourceDir)\System.Net.HttpListener.dll" />
+            </Component>
+            <Component Id="cmpD4922FF7B4D84282C79B36D11AD019F5" Guid="{3B770935-3F95-40A3-90A6-20030EC8CB4B}">
+                <File Id="filC3D64A43ADF6877B3846FF9C45EC3DC6" KeyPath="yes" Source="$(var.AppSourceDir)\System.Net.Mail.dll" />
+            </Component>
+            <Component Id="cmp8487DBCD10F6EA164525782F92DE4F4F" Guid="{D0EFAD8B-6BC3-4237-BBD8-FAEB527F1630}">
+                <File Id="fil69D9F4812C174BFB653C73FDA9A444E0" KeyPath="yes" Source="$(var.AppSourceDir)\System.Net.NameResolution.dll" />
+            </Component>
+            <Component Id="cmpA79F27EC312D0A6A5E914E2D5E6EAAFB" Guid="{F9E1F975-0BF3-4F98-A7A7-AC061BAB7713}">
+                <File Id="filC663E3CB9E88525B42D5B8916035A2EE" KeyPath="yes" Source="$(var.AppSourceDir)\System.Net.NetworkInformation.dll" />
+            </Component>
+            <Component Id="cmp8E66472F03923A37D938729AEED0ABF6" Guid="{AFD01881-F1F3-4158-B968-CFAE0D141A3A}">
+                <File Id="fil8C39D1E2631D6844BB01F4F3D4309095" KeyPath="yes" Source="$(var.AppSourceDir)\System.Net.Ping.dll" />
+            </Component>
+            <Component Id="cmp7F3C257977DAD545E41C24AEEBA5F3D7" Guid="{840D1734-3D33-47B5-AD7D-D6A525B6372B}">
+                <File Id="fil9E23EE919E61291572A9E7A02358BE0B" KeyPath="yes" Source="$(var.AppSourceDir)\System.Net.Primitives.dll" />
+            </Component>
+            <Component Id="cmpEF26CE841340E6A3601D4FBE61613420" Guid="{D5F5D5D8-649A-4672-9E1B-98342DAFC6FD}">
+                <File Id="filAED9A716285032A0C7F461E112BEF1CD" KeyPath="yes" Source="$(var.AppSourceDir)\System.Net.Quic.dll" />
+            </Component>
+            <Component Id="cmp1F98307E0E8546CD03283A275A109E29" Guid="{0356243E-8536-412C-9581-353382B2C307}">
+                <File Id="filABF76F5E8887AC62C808D141EEE7F90D" KeyPath="yes" Source="$(var.AppSourceDir)\System.Net.Requests.dll" />
+            </Component>
+            <Component Id="cmp661DE9832C6188B3A05455224EB65C4A" Guid="{78429D12-1EF5-4CEF-8A43-8358B68FCCCE}">
+                <File Id="fil1D7AB309A4579D55C17E387F8DFFAE30" KeyPath="yes" Source="$(var.AppSourceDir)\System.Net.Security.dll" />
+            </Component>
+            <Component Id="cmp8E3852370BA1AE4CF400F39FCCDA03D6" Guid="{F5EC755F-D1D2-40D1-89D0-C6D9310A26CF}">
+                <File Id="filF31EC463F2BCDA3FBA9E27555B78248A" KeyPath="yes" Source="$(var.AppSourceDir)\System.Net.ServicePoint.dll" />
+            </Component>
+            <Component Id="cmp35FB771C91E6D09AC7AD31EA6BD82D48" Guid="{3340BA92-CE9C-4926-8429-E1B7ECDEEB83}">
+                <File Id="fil823B0C5D79C138C9B43DE503AE851AF3" KeyPath="yes" Source="$(var.AppSourceDir)\System.Net.Sockets.dll" />
+            </Component>
+            <Component Id="cmp7B9C5D477298F95DFB96DD7F2A003544" Guid="{71DD5277-A537-49BF-A6C6-D2E9EB04231B}">
+                <File Id="fil7360B14310AD1BEF6FE2752D039C30EC" KeyPath="yes" Source="$(var.AppSourceDir)\System.Net.WebClient.dll" />
+            </Component>
+            <Component Id="cmpBD3081A75FFFB18E0F831CA90BB02A51" Guid="{80609414-7851-4F50-BC7A-5BD2A0C7A933}">
+                <File Id="fil56CADEAFFCFAFECB7B1BDB9CFD8987F1" KeyPath="yes" Source="$(var.AppSourceDir)\System.Net.WebHeaderCollection.dll" />
+            </Component>
+            <Component Id="cmp2F42759F8BD7F5B6CDFE79371A61B5DD" Guid="{1B507B7C-8BF0-4C37-BA99-E3404D5D98C2}">
+                <File Id="fil17A7AE3F911F04CCD48A2A211DECDD7E" KeyPath="yes" Source="$(var.AppSourceDir)\System.Net.WebProxy.dll" />
+            </Component>
+            <Component Id="cmp68954BEF36096052C3124B7F9EF02351" Guid="{CDC5A321-4697-403D-B8F9-5A5374911DE1}">
+                <File Id="filBE4907C935596CA9CAA2A7AA9AB25169" KeyPath="yes" Source="$(var.AppSourceDir)\System.Net.WebSockets.Client.dll" />
+            </Component>
+            <Component Id="cmpA3D72A47568CFB72A8579DA365A9694A" Guid="{6FE41948-179E-47CC-AF8A-F536E7196D57}">
+                <File Id="fil21106B04138595285E4063BA0375F731" KeyPath="yes" Source="$(var.AppSourceDir)\System.Net.WebSockets.dll" />
+            </Component>
+            <Component Id="cmp1012A53E20F9FB30F60F434224BB9BE9" Guid="{5BD9B92D-C023-4A7D-8A6C-1A610E55242A}">
+                <File Id="fil2619BE5E53030D1D5F0C69715CB84463" KeyPath="yes" Source="$(var.AppSourceDir)\System.Numerics.dll" />
+            </Component>
+            <Component Id="cmp89AE5ECEB789ECF60BE6CC568D60B2F9" Guid="{FC275353-6730-4D05-8DE3-37BEDEFCE1A4}">
+                <File Id="fil07CC506FCE6F39AF87379627460A5FFB" KeyPath="yes" Source="$(var.AppSourceDir)\System.Numerics.Vectors.dll" />
+            </Component>
+            <Component Id="cmpF02258D9C1CDC79ADE6BED7D7E27B7F8" Guid="{6424BC74-16A4-44E6-ACB0-7955935BFC05}">
+                <File Id="fil9A7CC4FBC706133927299AE792CF930C" KeyPath="yes" Source="$(var.AppSourceDir)\System.ObjectModel.dll" />
+            </Component>
+            <Component Id="cmp1A53114B13A948D9546767911FF06440" Guid="{0CD6C970-980F-4F31-AD6B-7C51EB8279E1}">
+                <File Id="fil5F4979C3C98B85DA740692F39B4D56A4" KeyPath="yes" Source="$(var.AppSourceDir)\System.Printing.dll" />
+            </Component>
+            <Component Id="cmp2DB01C2F4195AA81E62D885F63BE7641" Guid="{78F5E54B-5E24-4689-8ACF-1E32D3BF6903}">
+                <File Id="fil5F20267552D2080D363590717A478A65" KeyPath="yes" Source="$(var.AppSourceDir)\System.Private.CoreLib.dll" />
+            </Component>
+            <Component Id="cmp0EDB097376FBE0BE64756815576F1B61" Guid="{AAEFF23C-AE6D-4E60-B480-B804C9FA2C28}">
+                <File Id="fil956212AAC02131CE9DBEEFFAA517A9B4" KeyPath="yes" Source="$(var.AppSourceDir)\System.Private.DataContractSerialization.dll" />
+            </Component>
+            <Component Id="cmp1BF66780B6F5DC544844F175D2217D45" Guid="{E127C609-2D47-4124-ACCC-EE608CED6FE7}">
+                <File Id="fil61B45F4CB4B92624343A3825909B2603" KeyPath="yes" Source="$(var.AppSourceDir)\System.Private.Uri.dll" />
+            </Component>
+            <Component Id="cmpD2D406D08D2C2D891122355DB33D02D0" Guid="{270B4BA4-5EDA-4DB5-9B49-83D8EBC9978D}">
+                <File Id="fil30AEEA8E30A25E3F992AFBC4E978B1EC" KeyPath="yes" Source="$(var.AppSourceDir)\System.Private.Xml.dll" />
+            </Component>
+            <Component Id="cmp1333ED3B16D8F8DA45E77A4CE5FCD880" Guid="{B919A0CF-660C-4EFB-AEB6-798A3974ADF5}">
+                <File Id="fil0E88E58D4BC67A706C27F550F4AD0845" KeyPath="yes" Source="$(var.AppSourceDir)\System.Private.Xml.Linq.dll" />
+            </Component>
+            <Component Id="cmpD96EF0310A9F4CDC867A29C92627C66F" Guid="{8C55CC0C-5054-4FD4-8261-AECC121A079D}">
+                <File Id="fil00885DA9E6C4C6258656E6A6E9AF6900" KeyPath="yes" Source="$(var.AppSourceDir)\System.Reflection.DispatchProxy.dll" />
+            </Component>
+            <Component Id="cmpA232CC5CBB9F7FC0C83CBF6E9889AEA2" Guid="{BAFD8EFA-3948-47C8-9C77-8B56222DA2BB}">
+                <File Id="filA974C5A92C285D01E798C45F066066E6" KeyPath="yes" Source="$(var.AppSourceDir)\System.Reflection.dll" />
+            </Component>
+            <Component Id="cmpB04DC6BD037C409C2E1ACEF4893EF6E0" Guid="{0B30D592-0B2D-40B3-AE6C-49006DC1D680}">
+                <File Id="fil95A0627F4D1FCB03CAA781B38C9913E8" KeyPath="yes" Source="$(var.AppSourceDir)\System.Reflection.Emit.dll" />
+            </Component>
+            <Component Id="cmp1BA496B8D1F481E17E4F9777D97E83A3" Guid="{E47C629F-589F-498C-A857-D9B198ACF61C}">
+                <File Id="fil206530E7FF9234ED40038107D8CF0C52" KeyPath="yes" Source="$(var.AppSourceDir)\System.Reflection.Emit.ILGeneration.dll" />
+            </Component>
+            <Component Id="cmpE704E6B7F4208E4FA240D82240CB87CB" Guid="{BBEE03B5-8EAF-4009-80F2-73B42FEB31E4}">
+                <File Id="fil9688DF0AEBCA099B83BD29AE45557399" KeyPath="yes" Source="$(var.AppSourceDir)\System.Reflection.Emit.Lightweight.dll" />
+            </Component>
+            <Component Id="cmpBBE9705F8359FDCA711FD64D14D92D29" Guid="{39DF43B4-B18F-4769-A0A9-A1A23DF0A447}">
+                <File Id="filBF34301359DFDB004DA5653ADCF77EA8" KeyPath="yes" Source="$(var.AppSourceDir)\System.Reflection.Extensions.dll" />
+            </Component>
+            <Component Id="cmp2FF83375B57E90E070D5274FE375C377" Guid="{E327A515-741A-4089-BCF8-46BCB8FCBC18}">
+                <File Id="fil91EF703BE463A4F6D596BD34EF59864F" KeyPath="yes" Source="$(var.AppSourceDir)\System.Reflection.Metadata.dll" />
+            </Component>
+            <Component Id="cmp673F5FD19E1447A9E9517732D5099C50" Guid="{253FA8B0-1AA9-4F8C-BB46-48245FED4D6A}">
+                <File Id="fil8C7FE5693A485A6EC5DB4F983E211310" KeyPath="yes" Source="$(var.AppSourceDir)\System.Reflection.Primitives.dll" />
+            </Component>
+            <Component Id="cmp3196328A6B461FCF95D6C3A5A44720F2" Guid="{8CA3EF22-44BD-4360-AE1F-7C6D96628B57}">
+                <File Id="fil6342337C40983F32057D5D6FEB7FDFFC" KeyPath="yes" Source="$(var.AppSourceDir)\System.Reflection.TypeExtensions.dll" />
+            </Component>
+            <Component Id="cmp4A8A6A75A7C3928058FB8D71B03DECA5" Guid="{5C4506A5-CA58-44F3-9D71-BE8E8F93A9AD}">
+                <File Id="fil905A3F9E6816128D691E37CC90C0750D" KeyPath="yes" Source="$(var.AppSourceDir)\System.Resources.Extensions.dll" />
+            </Component>
+            <Component Id="cmp70FC17596CC6D6081664CEA3F1370618" Guid="{E3EB3128-5C95-4A7F-8CAB-734B6D6DE202}">
+                <File Id="filA1280936EE48F816F9935AC5D8CC2135" KeyPath="yes" Source="$(var.AppSourceDir)\System.Resources.Reader.dll" />
+            </Component>
+            <Component Id="cmp0D6DF42F2B6440373438F26D08393D7E" Guid="{86639612-5C93-4D23-AE8F-E617083DDAFF}">
+                <File Id="fil0A8B8FDA1F690B6521438D46937A3A6B" KeyPath="yes" Source="$(var.AppSourceDir)\System.Resources.ResourceManager.dll" />
+            </Component>
+            <Component Id="cmp9CA91C7958AD8878AF60199DC48CD573" Guid="{2B157505-E367-4A51-9F68-1FFB5370750C}">
+                <File Id="fil230BE30D15C956EF11744774D5E2748A" KeyPath="yes" Source="$(var.AppSourceDir)\System.Resources.Writer.dll" />
+            </Component>
+            <Component Id="cmpAFCF21A15F6EDA45A32D147050609285" Guid="{7F22E2B4-0CCB-4912-B8B7-7ED464E2C543}">
+                <File Id="filAE286E96EA00902BC284AEBF3030D6E4" KeyPath="yes" Source="$(var.AppSourceDir)\System.Runtime.CompilerServices.Unsafe.dll" />
+            </Component>
+            <Component Id="cmpBC6ED153615307A014F39AD878C11A6F" Guid="{2F78B36B-F400-4088-8423-FFAFF500D891}">
+                <File Id="fil06F091C33B00CEE32ABF1D23BFFCF153" KeyPath="yes" Source="$(var.AppSourceDir)\System.Runtime.CompilerServices.VisualC.dll" />
+            </Component>
+            <Component Id="cmp5535623A0957F12A580F2E0AE9AB7F24" Guid="{44AD406A-F872-46C9-82E9-3E5F51C588EE}">
+                <File Id="fil1F7505072F9E81ACFDD7E6910787823E" KeyPath="yes" Source="$(var.AppSourceDir)\System.Runtime.dll" />
+            </Component>
+            <Component Id="cmp1F804D02F421408F7E20267C22EA6672" Guid="{03A5367B-9D2D-412F-9ECE-04C22B4EF014}">
+                <File Id="fil46F95A243148C958E6F1AB4B4F561CB1" KeyPath="yes" Source="$(var.AppSourceDir)\System.Runtime.Extensions.dll" />
+            </Component>
+            <Component Id="cmpC9E0DEEB7CF98154C06B2056C911EFFB" Guid="{C13E5120-8E76-413F-AB32-874238BE265A}">
+                <File Id="fil7F78E91219FBF02ABACD6059011A3487" KeyPath="yes" Source="$(var.AppSourceDir)\System.Runtime.Handles.dll" />
+            </Component>
+            <Component Id="cmpDD067213D9C6C74C7DEE2A7AAB0FAEEC" Guid="{0D0332C4-DF36-4580-B492-00FC406CEB40}">
+                <File Id="fil853E903EAF99997C9E803CAE3ACFBF5A" KeyPath="yes" Source="$(var.AppSourceDir)\System.Runtime.InteropServices.dll" />
+            </Component>
+            <Component Id="cmp228299C8590103276A32562B29AD689C" Guid="{FE1EAE54-92C6-43B3-A058-FE04DB5DE12C}">
+                <File Id="fil11B7DED02393A8DBF5318E2ACDCFAAE0" KeyPath="yes" Source="$(var.AppSourceDir)\System.Runtime.InteropServices.JavaScript.dll" />
+            </Component>
+            <Component Id="cmp11FDD7837E3686618A8029176A611E38" Guid="{0284AD50-A993-4C9C-A15E-04E99588E96E}">
+                <File Id="fil43FDDFACC38DCF385E1070ABFC9FF8BD" KeyPath="yes" Source="$(var.AppSourceDir)\System.Runtime.InteropServices.RuntimeInformation.dll" />
+            </Component>
+            <Component Id="cmp273A336F9060204061CFFE2BC86D0659" Guid="{0D6C26EE-EE23-4346-A138-6BFBCB5254CA}">
+                <File Id="fil6230E5A48B2CF01AAE0828B6C7EB8723" KeyPath="yes" Source="$(var.AppSourceDir)\System.Runtime.Intrinsics.dll" />
+            </Component>
+            <Component Id="cmp53E46EBF44AF21F42A968A1F1DDABABF" Guid="{2E1C9FF7-5881-4A18-B053-8CEDEE425151}">
+                <File Id="fil87CFA7EACF3D6FF22EC0E4716A3E0C3D" KeyPath="yes" Source="$(var.AppSourceDir)\System.Runtime.Loader.dll" />
+            </Component>
+            <Component Id="cmpCCD6C0BE895B4EC8ED6FCEECB4A871C3" Guid="{4FD062EA-1591-4800-A509-104DE8AFC352}">
+                <File Id="fil02EF2737879749E35F209C9B7DCA391D" KeyPath="yes" Source="$(var.AppSourceDir)\System.Runtime.Numerics.dll" />
+            </Component>
+            <Component Id="cmp9921162130C9C55FC54CDFEEDAB5C5C4" Guid="{8D139B25-1191-4E1E-9DDB-ACFFADBC36D7}">
+                <File Id="filF94677146D6FDC8166F77F31474AB37B" KeyPath="yes" Source="$(var.AppSourceDir)\System.Runtime.Serialization.dll" />
+            </Component>
+            <Component Id="cmp41A90A30E3B6DE65B53B94DD925F5178" Guid="{00F24F5E-E048-49E3-9F97-91817E2E2543}">
+                <File Id="filC968DB2890AADD4FA67468C2A7B10151" KeyPath="yes" Source="$(var.AppSourceDir)\System.Runtime.Serialization.Formatters.dll" />
+            </Component>
+            <Component Id="cmpD90C1CD2102284F981F3D046E35CA13E" Guid="{F5BC59D7-15BC-4AD2-9AC2-114516BF312D}">
+                <File Id="filD0901858A2CBFDA1564A60620AE9B302" KeyPath="yes" Source="$(var.AppSourceDir)\System.Runtime.Serialization.Json.dll" />
+            </Component>
+            <Component Id="cmp552DDD4A29039B8C3A99A908722A24F8" Guid="{ED549442-B62E-4DF9-BEBF-264418601583}">
+                <File Id="fil4EF07533CCADC5D11E070B55437037C4" KeyPath="yes" Source="$(var.AppSourceDir)\System.Runtime.Serialization.Primitives.dll" />
+            </Component>
+            <Component Id="cmp844E0AB3F4C9BC342C04985D37DDFEB2" Guid="{61FD75CA-6D19-4C84-995B-F6D9E8448A56}">
+                <File Id="filEA5BDF8BC27AFF8E7E096CB7FADA4669" KeyPath="yes" Source="$(var.AppSourceDir)\System.Runtime.Serialization.Xml.dll" />
+            </Component>
+            <Component Id="cmpA79A142FCEA412B1ABBD7BE954692F65" Guid="{D3B8A6C1-03E1-4D44-B250-111E4BA73CED}">
+                <File Id="fil0B3269E73A503751E3461F1BA6DEB094" KeyPath="yes" Source="$(var.AppSourceDir)\System.Security.AccessControl.dll" />
+            </Component>
+            <Component Id="cmp184FC0E5FAD15B9D8278A9A58F76ABE4" Guid="{620836D6-BA02-4361-932F-3501F028016B}">
+                <File Id="filF9336650B5D207916A83BC080A440D23" KeyPath="yes" Source="$(var.AppSourceDir)\System.Security.Claims.dll" />
+            </Component>
+            <Component Id="cmpFF30060800C65B79967082C32327291C" Guid="{B829177D-2795-4ED0-8CA3-A477C4AAF47D}">
+                <File Id="filAB211F3F0ECB04AF6C2378C73893A0C8" KeyPath="yes" Source="$(var.AppSourceDir)\System.Security.Cryptography.Algorithms.dll" />
+            </Component>
+            <Component Id="cmp57EA072774F603C6027C2714CBDD71F1" Guid="{1CDCE17E-1854-4BEF-A4FC-C0387FFDFF0C}">
+                <File Id="filEA9C6EF0458E2F0D8620A7A9AE239BAD" KeyPath="yes" Source="$(var.AppSourceDir)\System.Security.Cryptography.Cng.dll" />
+            </Component>
+            <Component Id="cmp77638A88DFF018673C9539C4C63849F1" Guid="{8D0F077F-44AE-43C2-BF2A-FAC8B64ACC50}">
+                <File Id="filA76FAFC53D43269049D637292976CF51" KeyPath="yes" Source="$(var.AppSourceDir)\System.Security.Cryptography.Csp.dll" />
+            </Component>
+            <Component Id="cmpC849B538754133FD3BF737C296B102F2" Guid="{CFC74107-01C4-47D3-B358-6F6DEFCF604E}">
+                <File Id="fil647A0272E4D449F48174BFB4C467DD03" KeyPath="yes" Source="$(var.AppSourceDir)\System.Security.Cryptography.dll" />
+            </Component>
+            <Component Id="cmp29603EF04B0BDD3AB6C82CAA97838E8B" Guid="{FBBF5672-1D49-4D58-8ABA-FF2190ABD391}">
+                <File Id="filED8707AB753EEF87C2288DCB64CF7A12" KeyPath="yes" Source="$(var.AppSourceDir)\System.Security.Cryptography.Encoding.dll" />
+            </Component>
+            <Component Id="cmpA9787BFE4425DEDA95F9804E039493C7" Guid="{1C3C2ADC-8099-48DB-A04C-C96B29F13B06}">
+                <File Id="fil9E245C4B61E184F9BB2287A28934E1D4" KeyPath="yes" Source="$(var.AppSourceDir)\System.Security.Cryptography.OpenSsl.dll" />
+            </Component>
+            <Component Id="cmp39CE60B301084AE368282EBF261464F0" Guid="{3C6DDAEC-C814-4661-B61B-961B9E5DB9D6}">
+                <File Id="fil4665CC7D527931E3A52770E88AF61542" KeyPath="yes" Source="$(var.AppSourceDir)\System.Security.Cryptography.Pkcs.dll" />
+            </Component>
+            <Component Id="cmp0136E6693E0DF16DBA25B9082AEA0615" Guid="{3CAF3DC9-62A0-4711-8927-13668BDAE3E0}">
+                <File Id="fil25474CD58A18AB4C2CD00F08A6BC9775" KeyPath="yes" Source="$(var.AppSourceDir)\System.Security.Cryptography.Primitives.dll" />
+            </Component>
+            <Component Id="cmp9D1519D872AF6E420B3F121C523F1D76" Guid="{39848375-4845-4F03-8626-2B108A2A29F8}">
+                <File Id="fil66E90D2D4495A8A6DC2B7FB12981C567" KeyPath="yes" Source="$(var.AppSourceDir)\System.Security.Cryptography.ProtectedData.dll" />
+            </Component>
+            <Component Id="cmp5A1F20CF9AD2DA0DF26622F317779E8C" Guid="{9F8B9E73-BC64-409D-8971-525B2B7E81CA}">
+                <File Id="fil442CB099348F299818A47DAF4107BAD6" KeyPath="yes" Source="$(var.AppSourceDir)\System.Security.Cryptography.X509Certificates.dll" />
+            </Component>
+            <Component Id="cmp95A37E8A028C851830744CDF1819488E" Guid="{AE0A8169-E82E-4EE5-A0B7-72733A239C7C}">
+                <File Id="fil28658B4F32ED5005033968B539DB3BB3" KeyPath="yes" Source="$(var.AppSourceDir)\System.Security.Cryptography.Xml.dll" />
+            </Component>
+            <Component Id="cmpDFFE618E8AC344E46858291F305EFC70" Guid="{18B49616-7415-4E50-988F-9F5A51A1A2EE}">
+                <File Id="fil8A2775F263A5D803080BAA65121B5ABE" KeyPath="yes" Source="$(var.AppSourceDir)\System.Security.dll" />
+            </Component>
+            <Component Id="cmp5CC6136D6E2A90DE115411181360DDDC" Guid="{F830BC72-5F11-4B05-86B2-ABD650898196}">
+                <File Id="fil207371132F5873BD864FD57447824213" KeyPath="yes" Source="$(var.AppSourceDir)\System.Security.Permissions.dll" />
+            </Component>
+            <Component Id="cmp82F2DB94B35989B5500883F0A3BD8505" Guid="{F228606D-3657-4385-85A5-2C0876DFEABA}">
+                <File Id="filD2D8BE6ECEE6993CF4F1FF23EB2E93BB" KeyPath="yes" Source="$(var.AppSourceDir)\System.Security.Principal.dll" />
+            </Component>
+            <Component Id="cmp98A131703008D3AC809721FE16EEAFF8" Guid="{01876E8D-09FB-436A-9337-E688DFEFC173}">
+                <File Id="fil50D3CD433FCD76F25C71E81C31B6DD3A" KeyPath="yes" Source="$(var.AppSourceDir)\System.Security.Principal.Windows.dll" />
+            </Component>
+            <Component Id="cmp2A096C150C80DB6CCD87D4C38C958489" Guid="{6E1AF5E1-17B5-4F69-846A-38063FCC4683}">
+                <File Id="filFB2A4DE274D08F22C08A1322C26E75AC" KeyPath="yes" Source="$(var.AppSourceDir)\System.Security.SecureString.dll" />
+            </Component>
+            <Component Id="cmp620839BF764CD7009FF89E1B0BD7B196" Guid="{BBDB3083-C02E-485C-A423-ABB459B51B1F}">
+                <File Id="fil603ADF24EF580548918F9B4C65F4AF59" KeyPath="yes" Source="$(var.AppSourceDir)\System.ServiceModel.Web.dll" />
+            </Component>
+            <Component Id="cmp150E466C3DC9FBED2C4CCA56AC064337" Guid="{E0D75092-2051-46C9-AC65-1860DB88EEC6}">
+                <File Id="fil32336B6D8A333D5D300D3AA48DEA8318" KeyPath="yes" Source="$(var.AppSourceDir)\System.ServiceProcess.dll" />
+            </Component>
+            <Component Id="cmp3111300711520E1E5FE2933E642DA29F" Guid="{5E82B5AB-B177-4AD2-A47E-60F9E58B6C33}">
+                <File Id="fil1A0D25A762964F5C1F5E598DAE4D7F6C" KeyPath="yes" Source="$(var.AppSourceDir)\System.Text.Encoding.CodePages.dll" />
+            </Component>
+            <Component Id="cmp06F6E0D21752727B7ACAD0B512A6023D" Guid="{10C27967-2F1F-4A2D-9C7A-583A7786C8C7}">
+                <File Id="fil701E2765A9E92F8724B2DE3CCDB46360" KeyPath="yes" Source="$(var.AppSourceDir)\System.Text.Encoding.dll" />
+            </Component>
+            <Component Id="cmp3874A45D344B330AFBCC3A8F554FA9E4" Guid="{1773A939-B0B0-433B-8319-775E49938D06}">
+                <File Id="filCE8884160ED3E0EC381AFA6BE7E9D787" KeyPath="yes" Source="$(var.AppSourceDir)\System.Text.Encoding.Extensions.dll" />
+            </Component>
+            <Component Id="cmpB8A7E5BEDFB4B8D0CC7AF759CF02E85C" Guid="{C465E673-F777-4C1F-88BD-232B5DCDBD07}">
+                <File Id="filA40308264694C0D9CFCDD77B25AB3F6A" KeyPath="yes" Source="$(var.AppSourceDir)\System.Text.Encodings.Web.dll" />
+            </Component>
+            <Component Id="cmpA5817A2BB296EF3C39CAFA8A07CD6B59" Guid="{E31704E4-E5C6-4A59-AD37-CE6978210D51}">
+                <File Id="fil1FBF587862F484BB82A1D65565F935B6" KeyPath="yes" Source="$(var.AppSourceDir)\System.Text.Json.dll" />
+            </Component>
+            <Component Id="cmp0B61CF5FB51B4607DDD38343361694DD" Guid="{D30E8E06-4D68-4F65-81DC-50EED1500C40}">
+                <File Id="filDF47AF6394D3BCA07F18B1B1DED956F6" KeyPath="yes" Source="$(var.AppSourceDir)\System.Text.RegularExpressions.dll" />
+            </Component>
+            <Component Id="cmp8E8EA57B48D2BD63C9E8D3EC582861D3" Guid="{DEB11DD3-76A6-4B42-8F2D-A8C7B29E6930}">
+                <File Id="fil4B2D5661D53891DA830E6E4D5AB48714" KeyPath="yes" Source="$(var.AppSourceDir)\System.Threading.AccessControl.dll" />
+            </Component>
+            <Component Id="cmp0184D18E528218AEE24F1BA5ADE5F6DE" Guid="{96397F2B-CB8F-4278-AF84-408912E75E60}">
+                <File Id="filCE5E95E53290025E921DE807F2B82032" KeyPath="yes" Source="$(var.AppSourceDir)\System.Threading.Channels.dll" />
+            </Component>
+            <Component Id="cmpC0197A786E74E0C6CC67B1F2BF47A69D" Guid="{DA6E140D-21DE-4904-8C02-D7FCC88B1DA6}">
+                <File Id="fil36048FD39C076898D35F88983802BDEF" KeyPath="yes" Source="$(var.AppSourceDir)\System.Threading.dll" />
+            </Component>
+            <Component Id="cmp1847EF90CD4FF710D3FD7F535A04B4FF" Guid="{E9323FCD-B6DC-4951-9B16-E287E2A52B84}">
+                <File Id="filE727C34A4C970EEE21C677C885EC28B8" KeyPath="yes" Source="$(var.AppSourceDir)\System.Threading.Overlapped.dll" />
+            </Component>
+            <Component Id="cmp398D02F4C589AF2198F8B946CDE5C85B" Guid="{6444A53C-DC4B-4D8F-9BC8-1A9BEBACC781}">
+                <File Id="filA3572DEFBE032CFD5E8C097BC94831CE" KeyPath="yes" Source="$(var.AppSourceDir)\System.Threading.Tasks.Dataflow.dll" />
+            </Component>
+            <Component Id="cmp174FEA916F072AFEF2DC68827B08C208" Guid="{C22A1F79-791B-4D4A-B7BB-A9C34A9168F6}">
+                <File Id="fil7F3C8D53605A91C20728F321E6100DC4" KeyPath="yes" Source="$(var.AppSourceDir)\System.Threading.Tasks.dll" />
+            </Component>
+            <Component Id="cmpB3AE432D48BF3A5AB43C6DAF12AB454A" Guid="{E1BF2048-DEAF-4DBB-AA44-F237BAF3E867}">
+                <File Id="filF7CF33617C2B93F6EEF50C0DEB533B07" KeyPath="yes" Source="$(var.AppSourceDir)\System.Threading.Tasks.Extensions.dll" />
+            </Component>
+            <Component Id="cmp9CBB1F7669BA2F45772EFFAF1C3C270D" Guid="{50630B45-EDEA-4C41-BB8B-AAA19306B90F}">
+                <File Id="filFDA046DB7FA1CA15A62337B4F259E5FF" KeyPath="yes" Source="$(var.AppSourceDir)\System.Threading.Tasks.Parallel.dll" />
+            </Component>
+            <Component Id="cmpFB7FE4390A8C062AD58E42F7C37E1CBA" Guid="{3ACD3C59-086E-4ED8-99DF-DD95755CD8B7}">
+                <File Id="filC3127284977EB9FDD14629243C84A2EE" KeyPath="yes" Source="$(var.AppSourceDir)\System.Threading.Thread.dll" />
+            </Component>
+            <Component Id="cmp152A2FECC9863B1FFDB0C5513DC288DD" Guid="{28035D03-8B6D-488D-A7FA-F36B40BA3503}">
+                <File Id="fil809F8EEF88425034C1A71DE3AD93D6A4" KeyPath="yes" Source="$(var.AppSourceDir)\System.Threading.ThreadPool.dll" />
+            </Component>
+            <Component Id="cmp6677FF43E08DCC24B1D67EBAA25DABE0" Guid="{C23CE07B-4764-49B4-8325-B76865D30484}">
+                <File Id="fil4E367B544B133435C24048994E32C006" KeyPath="yes" Source="$(var.AppSourceDir)\System.Threading.Timer.dll" />
+            </Component>
+            <Component Id="cmp90147152125E2CB07AF519EFCC6BAF1E" Guid="{D7ABD626-6EF8-4977-8DDA-2EBB77E8E793}">
+                <File Id="fil0281F8470FF5BF38B71435E50758D337" KeyPath="yes" Source="$(var.AppSourceDir)\System.Transactions.dll" />
+            </Component>
+            <Component Id="cmp4F66696435AF52B4004244E4317C3A36" Guid="{AE9524E8-BD29-4F3D-A232-439F684FA0D1}">
+                <File Id="fil60A034579633C7885272AE77DE2AA308" KeyPath="yes" Source="$(var.AppSourceDir)\System.Transactions.Local.dll" />
+            </Component>
+            <Component Id="cmp3A99A623A71A716A198559E0C9D59400" Guid="{29F67B49-667F-4614-B383-AB25C326AF78}">
+                <File Id="filE6242AE03AF2509440ADF395C76688A4" KeyPath="yes" Source="$(var.AppSourceDir)\System.ValueTuple.dll" />
+            </Component>
+            <Component Id="cmp2C717DE28D044231C380B83FE5AD06E3" Guid="{34FA58FD-08DB-441B-A3B6-57420BB5C610}">
+                <File Id="fil1576C95DE9D005CD60BED72918B07784" KeyPath="yes" Source="$(var.AppSourceDir)\System.Web.dll" />
+            </Component>
+            <Component Id="cmpA5774BD36A00FF5D107F46EB126528A3" Guid="{87899FC2-BB98-4E9A-BE26-EB51F66D34C8}">
+                <File Id="fil53E383DA0EC4498EDD0FFAFE486C2D5D" KeyPath="yes" Source="$(var.AppSourceDir)\System.Web.HttpUtility.dll" />
+            </Component>
+            <Component Id="cmpE63C0A565DB74BE08F23A9D610407413" Guid="{05D28D68-0831-4396-A304-B125C5C8EE60}">
+                <File Id="fil37F9A6CA9204C217CED2048991C175BC" KeyPath="yes" Source="$(var.AppSourceDir)\System.Windows.Controls.Ribbon.dll" />
+            </Component>
+            <Component Id="cmpBA305A85CC1FB7CEDA79533FFAD1ABB9" Guid="{851E65DC-C810-4469-A29E-9B6D15185161}">
+                <File Id="filC250BB1D19E348819737B485BF7F82F4" KeyPath="yes" Source="$(var.AppSourceDir)\System.Windows.dll" />
+            </Component>
+            <Component Id="cmp7A71D580195DAAACCB57D588C484657A" Guid="{0660F7A9-5FD7-49A5-A940-0989195310A7}">
+                <File Id="fil00EFB213307938756EDF494BE5BB3249" KeyPath="yes" Source="$(var.AppSourceDir)\System.Windows.Extensions.dll" />
+            </Component>
+            <Component Id="cmpAEC98FB71938FD4364565558EE776BD4" Guid="{5D79237B-9DEC-4B53-B3C1-C14A20BB4408}">
+                <File Id="fil0D923380B454DDA39D1020FF220F5233" KeyPath="yes" Source="$(var.AppSourceDir)\System.Windows.Forms.Design.dll" />
+            </Component>
+            <Component Id="cmp2F196B9FB56CA647B83163A117E72477" Guid="{CBC7070C-0BBA-4DD5-B363-1D8836359502}">
+                <File Id="filB928B12B62AC4A00932458567964DEFF" KeyPath="yes" Source="$(var.AppSourceDir)\System.Windows.Forms.Design.Editors.dll" />
+            </Component>
+            <Component Id="cmpB046E91662B851417BED50DB5519E0D5" Guid="{FC641B32-A1D8-4F3F-AC6E-25FE42E8FE34}">
+                <File Id="fil1859C46144BA5DE56F15ED3228B777AD" KeyPath="yes" Source="$(var.AppSourceDir)\System.Windows.Forms.dll" />
+            </Component>
+            <Component Id="cmp48002070038C22EBABF3EDBE9ADAE940" Guid="{049B6312-F9DF-43ED-9E00-D11D2091D6A7}">
+                <File Id="fil6B21898840D9B6A5293D68AE9230EF6E" KeyPath="yes" Source="$(var.AppSourceDir)\System.Windows.Forms.Primitives.dll" />
+            </Component>
+            <Component Id="cmp5FB637BA2371431470E636C06FA97276" Guid="{D1DC2812-F484-4EA1-B88F-D7FB7F716816}">
+                <File Id="filA45E5E86CAE77C31C65F2B5E5746E73A" KeyPath="yes" Source="$(var.AppSourceDir)\System.Windows.Input.Manipulations.dll" />
+            </Component>
+            <Component Id="cmp775F527A83138E850933BC79AFD0B26E" Guid="{E0FABC6C-559B-468F-9471-C4740583DDFD}">
+                <File Id="fil4997B1EB7D70C814DF70CCEC49615D7B" KeyPath="yes" Source="$(var.AppSourceDir)\System.Windows.Presentation.dll" />
+            </Component>
+            <Component Id="cmpD696A85C732F8F7C838398DD674B6BCE" Guid="{846B709A-BF0B-4A1A-A1E2-B5A2E14DC411}">
+                <File Id="fil215275A6671B4E98F240E2FCA9B92203" KeyPath="yes" Source="$(var.AppSourceDir)\System.Xaml.dll" />
+            </Component>
+            <Component Id="cmp9730A019F71491B79BF94DB6F95AC72A" Guid="{36DC61BC-76E5-4137-AFE1-24D6FAAA2C8E}">
+                <File Id="filF2C8A5504A7072454F353C2515A31F1A" KeyPath="yes" Source="$(var.AppSourceDir)\System.Xml.dll" />
+            </Component>
+            <Component Id="cmp6AB96EF9D9C17656DA180708DCCB46FC" Guid="{B987232F-AC08-4895-AEDF-32F4AE4551EC}">
+                <File Id="fil16287EC04399B657E1F4EF7789861473" KeyPath="yes" Source="$(var.AppSourceDir)\System.Xml.Linq.dll" />
+            </Component>
+            <Component Id="cmpD98009700F9DCCB585336348A2CEBE64" Guid="{684EFA07-558A-4C12-9A19-7E7FEB2C4268}">
+                <File Id="fil59BFCC2292F134CBDC4AA4926AAAB976" KeyPath="yes" Source="$(var.AppSourceDir)\System.Xml.ReaderWriter.dll" />
+            </Component>
+            <Component Id="cmp609A8E19837FA6F01FD6E99285544CEC" Guid="{153827B2-007D-43EB-A6CC-FF4D44DEC5A9}">
+                <File Id="fil1488C9A1B387F6FB4CDD97A9BB1F3580" KeyPath="yes" Source="$(var.AppSourceDir)\System.Xml.Serialization.dll" />
+            </Component>
+            <Component Id="cmp93CA91D57F6251A2235F591E2C255B14" Guid="{DA8896DB-6B8E-4D83-97C1-5ED61DBF5DD2}">
+                <File Id="filB8061B25037EA2CD370763F882C39C0A" KeyPath="yes" Source="$(var.AppSourceDir)\System.Xml.XDocument.dll" />
+            </Component>
+            <Component Id="cmp381A6662B7BE775E2AD4E35F205D99D1" Guid="{9627B4F7-4835-4386-AE0B-5998860D051F}">
+                <File Id="filFFB639F3D3E0F93F264FDFE3E81A5A62" KeyPath="yes" Source="$(var.AppSourceDir)\System.Xml.XmlDocument.dll" />
+            </Component>
+            <Component Id="cmp57336CA638C7E423596479419F1908F1" Guid="{EA84E515-FDED-465E-A2A1-F32BCCBD4B42}">
+                <File Id="filE7B8C062C7AE0B6604F0B9B573658E56" KeyPath="yes" Source="$(var.AppSourceDir)\System.Xml.XmlSerializer.dll" />
+            </Component>
+            <Component Id="cmp8B647EE9E403FBA68E5A3BA65BF324DF" Guid="{878961BB-9800-44EE-A6D2-576FF24481DC}">
+                <File Id="fil3D1A64312153AD0A9A7D324647F1DEFA" KeyPath="yes" Source="$(var.AppSourceDir)\System.Xml.XPath.dll" />
+            </Component>
+            <Component Id="cmp74AD17100EF04DA9E0B6DB1AFA6D8D5C" Guid="{B9609D6A-24C7-4504-ADDA-4FAEAB41825B}">
+                <File Id="filB19DBCF818AC2F26DEA82AF27E664FD3" KeyPath="yes" Source="$(var.AppSourceDir)\System.Xml.XPath.XDocument.dll" />
+            </Component>
+            <Component Id="cmpAFCEDBC73E9FDA068971A20EDBE65C65" Guid="{FDC274FD-14D1-4A8F-BF3B-A8A8D9F9CFE4}">
+                <File Id="fil5B820C2894FBE928B130550B0A098F71" KeyPath="yes" Source="$(var.AppSourceDir)\UIAutomationClient.dll" />
+            </Component>
+            <Component Id="cmp0E5552011A4255B38A05F3407AD17D91" Guid="{C686A651-FFE3-4E96-B679-A358E205F1F4}">
+                <File Id="fil33409FC68CC5C84E302AF0A4A0938948" KeyPath="yes" Source="$(var.AppSourceDir)\UIAutomationClientSideProviders.dll" />
+            </Component>
+            <Component Id="cmpDDAAD6797413B7B96573B11388F934E8" Guid="{79998D3B-3290-453C-B912-47550EF455C2}">
+                <File Id="fil79FACDD1F56F0769E9112BBA957A3D64" KeyPath="yes" Source="$(var.AppSourceDir)\UIAutomationProvider.dll" />
+            </Component>
+            <Component Id="cmp6BA5886C12C916C3F0EF34E00FEEF361" Guid="{440B2FBF-EF53-4443-9D2D-56890EC91089}">
+                <File Id="fil7E936AF928A4AAE4E900A6F8C5F4DD16" KeyPath="yes" Source="$(var.AppSourceDir)\UIAutomationTypes.dll" />
+            </Component>
+            <Component Id="cmp1E4357D9F189E6D5B80BEE033AF7F3DB" Guid="{AADC7547-3606-435D-8569-66919CCCC0BE}">
+                <File Id="filF0F89071B3DAA242D3DD17663C707EE7" KeyPath="yes" Source="$(var.AppSourceDir)\vcruntime140_cor3.dll" />
+            </Component>
+            <Component Id="cmp6DD7EE08AAF19696AEF549DF5D491583" Guid="{6640F645-E144-4DF4-AEDB-83C59323DF96}">
+                <File Id="fil9AC554CD2D7E3117637BF18289C2F79A" KeyPath="yes" Source="$(var.AppSourceDir)\WebView2Loader.dll" />
+            </Component>
+            <Component Id="cmpDAA3391D8641EF11234B08CC2E598C87" Guid="{404E0EC3-3785-4F44-97C8-9B464117293F}">
+                <File Id="fil327DED7675664D46042FF952F3C8C1EF" KeyPath="yes" Source="$(var.AppSourceDir)\WindowsBase.dll" />
+            </Component>
+            <Component Id="cmp718BE03668C8935CC5955D24D4A44514" Guid="{B78B7B85-BF0B-4224-A00C-0FF352D1785B}">
+                <File Id="fil8B654B13D001C995FA336DE3FBB043C1" KeyPath="yes" Source="$(var.AppSourceDir)\WindowsFormsIntegration.dll" />
+            </Component>
+            <Component Id="cmpF115E4FEBD6E5B33656C807D055137BF" Guid="{1D14514A-EE27-476E-A160-D37A66F1060A}">
+                <File Id="fil06589CA8F8E9A8611E0C0FD554762ED9" KeyPath="yes" Source="$(var.AppSourceDir)\wpfgfx_cor3.dll" />
+            </Component>
+            <Directory Id="dirB15F4604371D144EAEEAD44FE901D873" Name="cs">
+                <Component Id="cmpF87B9164E20216ADB2E193FDB040BB53" Guid="{C887A4A0-209F-4582-9FC2-F23CA79E70CC}">
+                    <File Id="fil1A6FBD7F7B8DA9572E176BE4681F15C5" KeyPath="yes" Source="$(var.AppSourceDir)\cs\Microsoft.VisualBasic.Forms.resources.dll" />
+                </Component>
+                <Component Id="cmp269AFD7186FF621014B6CDE1D56B108E" Guid="{DE44F3E3-77E9-431C-8B0A-301940C47B9D}">
+                    <File Id="fil01FB6DE832AE2685A1F70FF5C2C50CC0" KeyPath="yes" Source="$(var.AppSourceDir)\cs\PresentationCore.resources.dll" />
+                </Component>
+                <Component Id="cmp11E4F15C3D6F94E4115D85B6CF4FBB42" Guid="{B4D51B1A-DA20-449F-AF6B-7775BD6B2037}">
+                    <File Id="filA81B5514E3E71E0CAACB238F5FC03C4B" KeyPath="yes" Source="$(var.AppSourceDir)\cs\PresentationFramework.resources.dll" />
+                </Component>
+                <Component Id="cmp1B0A33D4FA42DCDA9297B9C2B0F8ADC5" Guid="{CE1D22D0-AE7F-4C84-86D1-20F0862E6FA3}">
+                    <File Id="fil31667DE050163800BDAFB45F75CF2314" KeyPath="yes" Source="$(var.AppSourceDir)\cs\PresentationUI.resources.dll" />
+                </Component>
+                <Component Id="cmp7B4F3CEB5B186D987471CE031F55251A" Guid="{E7150E86-4882-40B2-8CA6-1A097A3789C6}">
+                    <File Id="filBE3F24815C3EE9C95547844AC0285437" KeyPath="yes" Source="$(var.AppSourceDir)\cs\ReachFramework.resources.dll" />
+                </Component>
+                <Component Id="cmpD8A95CE03AB3DEBC861B6D8D52A0B989" Guid="{73720D13-9522-4DD0-B02D-56A1BBCC440A}">
+                    <File Id="filE057B86E2E1C3EB92FE3D12A04A1A79B" KeyPath="yes" Source="$(var.AppSourceDir)\cs\System.Windows.Controls.Ribbon.resources.dll" />
+                </Component>
+                <Component Id="cmp42498A151C154FF6844383D76DA07BA5" Guid="{BEB3E1E1-CE8E-40DD-B204-71675E075364}">
+                    <File Id="fil4568AA4FD8F5CE3A177B9A81AAE98C7A" KeyPath="yes" Source="$(var.AppSourceDir)\cs\System.Windows.Forms.Design.resources.dll" />
+                </Component>
+                <Component Id="cmpB93B73C13819DFBAB6ECE3413A4F51E8" Guid="{B4421540-2501-498C-9945-CA189D98797D}">
+                    <File Id="filD77419B007805F64FE938D694E7F9376" KeyPath="yes" Source="$(var.AppSourceDir)\cs\System.Windows.Forms.Primitives.resources.dll" />
+                </Component>
+                <Component Id="cmpE185E07A33F9D95AF3BA9B3B81139336" Guid="{502F0309-5710-499E-B85E-9F6244D32DB8}">
+                    <File Id="filB9FBD31F359E858C33F0DAE021C00E4E" KeyPath="yes" Source="$(var.AppSourceDir)\cs\System.Windows.Forms.resources.dll" />
+                </Component>
+                <Component Id="cmp286C4AF3995EE9873D15766DB63CF002" Guid="{B72EC73B-DEA3-4167-9FF7-3478135BDD67}">
+                    <File Id="fil84404929D89652F8233AE000AA5FEA34" KeyPath="yes" Source="$(var.AppSourceDir)\cs\System.Windows.Input.Manipulations.resources.dll" />
+                </Component>
+                <Component Id="cmp782584B6FE0BDE6C722E5D24AF166E59" Guid="{E132659D-885C-43FE-9AA0-5B153F87601C}">
+                    <File Id="filD5B60DFBFE8CAAA12021EBB19F7C947D" KeyPath="yes" Source="$(var.AppSourceDir)\cs\System.Xaml.resources.dll" />
+                </Component>
+                <Component Id="cmpC750E138F6009DD1C4EBD4C6E8D5DD8A" Guid="{5F1EABC6-54F9-4015-9044-D8A53D0135B1}">
+                    <File Id="fil0DD73E23C409F2F0867760153EB095FB" KeyPath="yes" Source="$(var.AppSourceDir)\cs\UIAutomationClient.resources.dll" />
+                </Component>
+                <Component Id="cmp25416240DA66EBCF6D255040BC6C2BC8" Guid="{0EE8138F-9E00-4FBA-9A44-E70CE2745D1C}">
+                    <File Id="fil621F02C767C8D0B79D85A19DD9385B2F" KeyPath="yes" Source="$(var.AppSourceDir)\cs\UIAutomationClientSideProviders.resources.dll" />
+                </Component>
+                <Component Id="cmpE9EFC936B5BB3D2C46656D156C24F98F" Guid="{0AEC5ED9-BA10-4CAE-9E86-F10F735910D3}">
+                    <File Id="filBFBE5F3F9A52475A18EFECA52CF72109" KeyPath="yes" Source="$(var.AppSourceDir)\cs\UIAutomationProvider.resources.dll" />
+                </Component>
+                <Component Id="cmp023954657E9AAFFDAE9898467FB94DF0" Guid="{27FF0710-895F-4215-86C6-60EA99276283}">
+                    <File Id="filBD44123DF2D98B66C2EBDDA085F5B6BF" KeyPath="yes" Source="$(var.AppSourceDir)\cs\UIAutomationTypes.resources.dll" />
+                </Component>
+                <Component Id="cmp52EFCAA2BEFD514AD2953E58A2B08114" Guid="{DDC406AD-19F2-4DF3-B92B-27F7259530C0}">
+                    <File Id="filF39ED0EA4742B03F777D691179ED4F9E" KeyPath="yes" Source="$(var.AppSourceDir)\cs\WindowsBase.resources.dll" />
+                </Component>
+                <Component Id="cmp700B8B0F769C88668D87F64C1EA09AA2" Guid="{BDB0C1A2-4D64-4BAF-99F9-75595C04D488}">
+                    <File Id="fil836AC2178A24C06F0B75F23E43D35637" KeyPath="yes" Source="$(var.AppSourceDir)\cs\WindowsFormsIntegration.resources.dll" />
+                </Component>
+            </Directory>
+            <Directory Id="dir242DC17B8DFC53C13CAF172FC08B730A" Name="de">
+                <Component Id="cmpF5B6944E3843414E1A2B379BF5A248F4" Guid="{344F92BB-5CA6-48F9-8001-EBF5606BEF5D}">
+                    <File Id="fil9D1DEC7C94956437876046B9EFEBF673" KeyPath="yes" Source="$(var.AppSourceDir)\de\Microsoft.VisualBasic.Forms.resources.dll" />
+                </Component>
+                <Component Id="cmp35B5C53EE701DC9B205123634CD97610" Guid="{88FF4C74-B3F1-4EB8-99EA-589E3274E2C6}">
+                    <File Id="fil7ED607DCFC4661BC21E62066E3AB665F" KeyPath="yes" Source="$(var.AppSourceDir)\de\PresentationCore.resources.dll" />
+                </Component>
+                <Component Id="cmp0030411F6F51718C6404313BA0B3F0FE" Guid="{1E96668A-9A3D-4477-BB65-2DC4464BCE37}">
+                    <File Id="fil4F9EBD2FFF3484A68553181D6E613D63" KeyPath="yes" Source="$(var.AppSourceDir)\de\PresentationFramework.resources.dll" />
+                </Component>
+                <Component Id="cmpBFF625724D48FC51EFADA8745CDDDA09" Guid="{591C6EDD-A1FB-4EFD-B4FD-FA6433029EB4}">
+                    <File Id="fil338FD2728E1B7FAF6D2F0BBD67E1F66D" KeyPath="yes" Source="$(var.AppSourceDir)\de\PresentationUI.resources.dll" />
+                </Component>
+                <Component Id="cmp599E6D7957AC5728E57DCFCDD3996110" Guid="{6F25D730-7BED-487C-B1F1-803750EFF537}">
+                    <File Id="fil4FC0D1F872409DC4AD51626A4D7A25CD" KeyPath="yes" Source="$(var.AppSourceDir)\de\ReachFramework.resources.dll" />
+                </Component>
+                <Component Id="cmp1F1EEF9C903E0C1CB8E3272A97000D6F" Guid="{CF9D743E-D2DA-4A34-9815-5EB676285944}">
+                    <File Id="fil0A6010DD79E3337E00B712ED98995A43" KeyPath="yes" Source="$(var.AppSourceDir)\de\System.Windows.Controls.Ribbon.resources.dll" />
+                </Component>
+                <Component Id="cmp31CBBE1D3B2602C595EBE0F47E9B2B5F" Guid="{682DFC0E-6F7C-44A8-A5D6-535F187BA71C}">
+                    <File Id="fil6044EF9D38D0ECC65DA37F4FA42B5F27" KeyPath="yes" Source="$(var.AppSourceDir)\de\System.Windows.Forms.Design.resources.dll" />
+                </Component>
+                <Component Id="cmp0271C70E92FC0B2E2162A6D358D3ED8C" Guid="{4DC51D71-5667-4091-848B-E433AA460B31}">
+                    <File Id="filF40328F42ACF481DD4D7504C7AD396D3" KeyPath="yes" Source="$(var.AppSourceDir)\de\System.Windows.Forms.Primitives.resources.dll" />
+                </Component>
+                <Component Id="cmp9DA8E0ED89E47816F6610320825E6DC5" Guid="{97B23310-6F21-45D8-95DD-EB50A7C1EB77}">
+                    <File Id="fil053CD227E5F92C1F55D077A90B900CDB" KeyPath="yes" Source="$(var.AppSourceDir)\de\System.Windows.Forms.resources.dll" />
+                </Component>
+                <Component Id="cmp26E244277430311A593E6AEB1CB6AF4C" Guid="{405BB1D6-6188-486D-AA2B-A52FBAB13F06}">
+                    <File Id="fil28EEB2C3F84A7ECE893D8B802ED3DB7F" KeyPath="yes" Source="$(var.AppSourceDir)\de\System.Windows.Input.Manipulations.resources.dll" />
+                </Component>
+                <Component Id="cmp42E1D650BA53D1764629C435E950748E" Guid="{058718B6-FB3E-479B-B716-E7E8632006BA}">
+                    <File Id="fil11C8ECDFD6274692BF15FD85B598FBAE" KeyPath="yes" Source="$(var.AppSourceDir)\de\System.Xaml.resources.dll" />
+                </Component>
+                <Component Id="cmp81C08836411C0064C170EC509D2BB964" Guid="{06C5FC1A-6BAC-4A49-B62D-5813F658B41A}">
+                    <File Id="fil3B58A29055CF4F365C35308C54805E12" KeyPath="yes" Source="$(var.AppSourceDir)\de\UIAutomationClient.resources.dll" />
+                </Component>
+                <Component Id="cmpACFD9E2A532819F8DBA71C1A42152BD0" Guid="{3F751BD3-53E9-4EB6-A42A-E37791F3877F}">
+                    <File Id="fil2CE1215246000919C6086ABB8C9794A6" KeyPath="yes" Source="$(var.AppSourceDir)\de\UIAutomationClientSideProviders.resources.dll" />
+                </Component>
+                <Component Id="cmp1D5F2CA97AAADC663CD98DEA6AA18C23" Guid="{ECDD36A1-CABB-476D-BB5E-C8B57980B2FC}">
+                    <File Id="fil7341D0BA6E661F93A4C08699F94B427C" KeyPath="yes" Source="$(var.AppSourceDir)\de\UIAutomationProvider.resources.dll" />
+                </Component>
+                <Component Id="cmpFA5B449628B7989AB366EBF995AB2CB0" Guid="{F2C243B3-75E8-4A21-9943-FC965F3CD423}">
+                    <File Id="fil90A287091B085CD67E75A9494B27FDF3" KeyPath="yes" Source="$(var.AppSourceDir)\de\UIAutomationTypes.resources.dll" />
+                </Component>
+                <Component Id="cmpDB120789D5CEA228FB38047897DD826B" Guid="{58C3F01F-8463-450A-AF6B-0A64727C9D23}">
+                    <File Id="fil9816644D1049A2681CE643FEAB40BF51" KeyPath="yes" Source="$(var.AppSourceDir)\de\WindowsBase.resources.dll" />
+                </Component>
+                <Component Id="cmp286482AF8EAEB2AE8DB1F200CCE0BAEC" Guid="{F6AE1FFB-F806-42D6-A867-3517F6A11FB4}">
+                    <File Id="fil00B4A03C4069B484344567B82F019101" KeyPath="yes" Source="$(var.AppSourceDir)\de\WindowsFormsIntegration.resources.dll" />
+                </Component>
+            </Directory>
+            <Directory Id="dir9AE38F4F5CB5E565E774521E138F44FD" Name="es">
+                <Component Id="cmpA045116704EECAF5410DFFAAEEBC8437" Guid="{D815E87D-21F8-483B-B0A8-1706BC9438F0}">
+                    <File Id="fil47A826221FD92C726CA18F8EBC94433C" KeyPath="yes" Source="$(var.AppSourceDir)\es\Microsoft.VisualBasic.Forms.resources.dll" />
+                </Component>
+                <Component Id="cmp9A867E534C754D5E030392C88C6396F0" Guid="{FC99DF81-FA8E-4E2E-8094-4CCBD99F2DC9}">
+                    <File Id="fil09F93AA25478C6F3E56555F66CD829FA" KeyPath="yes" Source="$(var.AppSourceDir)\es\PresentationCore.resources.dll" />
+                </Component>
+                <Component Id="cmp64A02BD3C274EFBBD80447F0EE11442C" Guid="{D4BFB0B5-AB84-4116-A1F0-C00955EED395}">
+                    <File Id="fil9807D10EC90CDBD26445997545183BA5" KeyPath="yes" Source="$(var.AppSourceDir)\es\PresentationFramework.resources.dll" />
+                </Component>
+                <Component Id="cmp00B8890CFC553C85157D8183FD87AD36" Guid="{B56C2B09-F8E9-4023-92C1-5B355F93B041}">
+                    <File Id="fil803A3D96D80FD4BA0F33596DE496FFCE" KeyPath="yes" Source="$(var.AppSourceDir)\es\PresentationUI.resources.dll" />
+                </Component>
+                <Component Id="cmp8C44A3A6C34386D0942190E7C0F2F836" Guid="{13259CB7-CBA0-4CB6-B823-6580499FF155}">
+                    <File Id="filC6F48E06E863C807EBA82FE61E518DF8" KeyPath="yes" Source="$(var.AppSourceDir)\es\ReachFramework.resources.dll" />
+                </Component>
+                <Component Id="cmpB0E329BDAC217C2CE46C59415A91D48A" Guid="{FF821FE7-A9DA-4AD4-925F-568A4BE0723A}">
+                    <File Id="fil6A736E6C94B82B254FBD9068FA7C8B6B" KeyPath="yes" Source="$(var.AppSourceDir)\es\System.Windows.Controls.Ribbon.resources.dll" />
+                </Component>
+                <Component Id="cmp667DF909675185C790BD0ADD1D147219" Guid="{22209636-DD1B-4EB1-872E-EF73D8F36853}">
+                    <File Id="fil2552705D98D166EC09050337E20334B4" KeyPath="yes" Source="$(var.AppSourceDir)\es\System.Windows.Forms.Design.resources.dll" />
+                </Component>
+                <Component Id="cmp722766FE6CA9DAB3640E09533C41F21B" Guid="{70E00CC2-17CF-4BED-878E-CCFE35F8BD0C}">
+                    <File Id="filBAD5D652FE307FE0B6373C5C25D04175" KeyPath="yes" Source="$(var.AppSourceDir)\es\System.Windows.Forms.Primitives.resources.dll" />
+                </Component>
+                <Component Id="cmp831DF690634ECE8136B664E043D6A90E" Guid="{78B6640F-5C44-4571-BD84-9F7188FE2079}">
+                    <File Id="fil6482224352DB0361C7600C50BCFF444C" KeyPath="yes" Source="$(var.AppSourceDir)\es\System.Windows.Forms.resources.dll" />
+                </Component>
+                <Component Id="cmp7AA87307C45EC183DB338F8CE3CA3AF7" Guid="{3043401D-31CF-46F7-9942-C896E5E7928A}">
+                    <File Id="fil850956AA9C2A59492D38F21E5FC30238" KeyPath="yes" Source="$(var.AppSourceDir)\es\System.Windows.Input.Manipulations.resources.dll" />
+                </Component>
+                <Component Id="cmp45AFF8937A8C7CE3778179A8974CFF8E" Guid="{38BF920F-72D9-4A40-9266-ED1A39C66A94}">
+                    <File Id="fil886EBC3F53CEDB6F95E1BED34BD08D2D" KeyPath="yes" Source="$(var.AppSourceDir)\es\System.Xaml.resources.dll" />
+                </Component>
+                <Component Id="cmpEA2C162974DAF1EB9844BE0CD7EC47CD" Guid="{0A2331A1-7DF8-4E79-9DC0-3A67840C0640}">
+                    <File Id="fil6A95717DA4F8D416BBD1431C9D8D449B" KeyPath="yes" Source="$(var.AppSourceDir)\es\UIAutomationClient.resources.dll" />
+                </Component>
+                <Component Id="cmpACE3C7A1C1FCF1B0E42093B6E7B73FDF" Guid="{D6B6352D-F9AC-4257-A628-B01F03698FE6}">
+                    <File Id="fil455C5AAACACC16AC1264D895239DB688" KeyPath="yes" Source="$(var.AppSourceDir)\es\UIAutomationClientSideProviders.resources.dll" />
+                </Component>
+                <Component Id="cmp1BDAE695A75B5C2825D56D96666F53DD" Guid="{7EC674EF-148C-4BC9-9C82-FF12BF7492C7}">
+                    <File Id="filC321BDEC942E9663D91DCDAD3F4776FA" KeyPath="yes" Source="$(var.AppSourceDir)\es\UIAutomationProvider.resources.dll" />
+                </Component>
+                <Component Id="cmpADC59946D425AF4B27D547425BAD35BF" Guid="{2AB965AE-DF8C-4D63-A1CA-DF869887DF78}">
+                    <File Id="filDA43F269E78D0D17B038DC494192D0A3" KeyPath="yes" Source="$(var.AppSourceDir)\es\UIAutomationTypes.resources.dll" />
+                </Component>
+                <Component Id="cmp76CD5B6754F84F8AAA14473E275BBE62" Guid="{80FEAA51-550B-46FB-9A89-73C657179098}">
+                    <File Id="fil1585256742DEBD44F5E2B2945194F27A" KeyPath="yes" Source="$(var.AppSourceDir)\es\WindowsBase.resources.dll" />
+                </Component>
+                <Component Id="cmpE1FDCECFF18DA0276B2DACC551CFA524" Guid="{D1F7910D-BE96-47EC-903C-A92863F3C27A}">
+                    <File Id="fil96178C75986AA95EFEDDD6A63A9B184D" KeyPath="yes" Source="$(var.AppSourceDir)\es\WindowsFormsIntegration.resources.dll" />
+                </Component>
+            </Directory>
+            <Directory Id="dirB55DFDA91FEE7CCCBC65CA7493B75748" Name="fr">
+                <Component Id="cmp6C04AD2D1DF67739647227063DCA97B4" Guid="{8761E6FC-07C3-4482-B6CA-D35AD7B9144E}">
+                    <File Id="fil71CA073B4358EDF31890A50DA7B8EE67" KeyPath="yes" Source="$(var.AppSourceDir)\fr\Microsoft.VisualBasic.Forms.resources.dll" />
+                </Component>
+                <Component Id="cmp4EE20B538932A57BE938FBA080DEF9AF" Guid="{E0248DC1-21CB-4DB7-923F-A44248225FD0}">
+                    <File Id="fil86A8C8859D1BD31B30E88AD399370E9B" KeyPath="yes" Source="$(var.AppSourceDir)\fr\PresentationCore.resources.dll" />
+                </Component>
+                <Component Id="cmp5D6549F7ED5EB338CA87E0DEEB4BCDBB" Guid="{564B8CBA-05FB-4B05-AA0B-E97E3DD90456}">
+                    <File Id="fil2A005FFC6751376FCBC12B0F3D3DC92D" KeyPath="yes" Source="$(var.AppSourceDir)\fr\PresentationFramework.resources.dll" />
+                </Component>
+                <Component Id="cmp5DA25A0DB196D4398DE14CF6258648EB" Guid="{21068DBD-F209-400A-9B99-8ACBEDDFF09F}">
+                    <File Id="fil24BD1EC096DFA403CE829CC89BE28E2A" KeyPath="yes" Source="$(var.AppSourceDir)\fr\PresentationUI.resources.dll" />
+                </Component>
+                <Component Id="cmp5C95710CEE647268ABB4269A7A54BC5D" Guid="{607229B8-5F57-400E-B504-11D4A7179BA7}">
+                    <File Id="filB566F08E59C8512B07778013C6D6A0B5" KeyPath="yes" Source="$(var.AppSourceDir)\fr\ReachFramework.resources.dll" />
+                </Component>
+                <Component Id="cmp818AF294F69093C56F28C95D82D2E283" Guid="{1C6CDF3E-35CF-47A5-865C-90518A1ACE3A}">
+                    <File Id="fil2B0C08ADDFE1A1F096BCF2F2BDA7C25A" KeyPath="yes" Source="$(var.AppSourceDir)\fr\System.Windows.Controls.Ribbon.resources.dll" />
+                </Component>
+                <Component Id="cmp7A49DDE304FCBCD01A9BF9AB9CA26E47" Guid="{A5310132-C067-45D1-9F06-A62222177154}">
+                    <File Id="filBC588CA3B6F7FD2B519CA3E156BE9317" KeyPath="yes" Source="$(var.AppSourceDir)\fr\System.Windows.Forms.Design.resources.dll" />
+                </Component>
+                <Component Id="cmpAA3FB9AF29C88D96A8E435827E0A9650" Guid="{9DEEF008-ADFF-4225-BEC3-E781D8DF28D0}">
+                    <File Id="filE17DD27BBA78BF1B7E0BDFE58A212ACA" KeyPath="yes" Source="$(var.AppSourceDir)\fr\System.Windows.Forms.Primitives.resources.dll" />
+                </Component>
+                <Component Id="cmp549F54D3F11BF1D0116E5C13E55603C7" Guid="{AA4761AF-607D-455C-B52C-949C24A835AE}">
+                    <File Id="fil539C2E1BED0DB0852AE1AC078935F969" KeyPath="yes" Source="$(var.AppSourceDir)\fr\System.Windows.Forms.resources.dll" />
+                </Component>
+                <Component Id="cmpA351E04EE531BD1959FA0471BE7C243B" Guid="{C256CCE0-1FA5-481A-81D9-B1A53C1059BB}">
+                    <File Id="fil86104E68594830B3D877CDB945F67481" KeyPath="yes" Source="$(var.AppSourceDir)\fr\System.Windows.Input.Manipulations.resources.dll" />
+                </Component>
+                <Component Id="cmp9A66DB22E529BEC169D20349DE320B20" Guid="{7D4AFF9E-0C31-4C1D-B44E-FD84FE5537C1}">
+                    <File Id="fil9A08BA58E81D37AEDF933F05E5B50BA3" KeyPath="yes" Source="$(var.AppSourceDir)\fr\System.Xaml.resources.dll" />
+                </Component>
+                <Component Id="cmp42B5EC8ED50A2A53F7C7B797EE52D7CA" Guid="{D059A56D-912D-47E6-AFFF-FA7E1E5B21D9}">
+                    <File Id="fil98F82F83D26AAABDD73509D1A36597EA" KeyPath="yes" Source="$(var.AppSourceDir)\fr\UIAutomationClient.resources.dll" />
+                </Component>
+                <Component Id="cmp4E59153DA0E61906FCB46638D68ABD5A" Guid="{4178B6AB-D083-4070-97AC-322FCD204BAB}">
+                    <File Id="fil9A2B4D6A5ECC6334FAE940019DB2AF01" KeyPath="yes" Source="$(var.AppSourceDir)\fr\UIAutomationClientSideProviders.resources.dll" />
+                </Component>
+                <Component Id="cmp35D796EAF197F7C2501B5A4316A7E866" Guid="{C0F7B739-569C-4FF3-8D05-5CDD10198E15}">
+                    <File Id="fil57F9F52CF786D1E699474EE1D35D2D38" KeyPath="yes" Source="$(var.AppSourceDir)\fr\UIAutomationProvider.resources.dll" />
+                </Component>
+                <Component Id="cmpB5E45E53CE5A518D83EA102C3D781174" Guid="{F4C888EA-BC6B-45AE-A45F-597C0009EFE3}">
+                    <File Id="fil0A945B90844EE50E7A63B586DA760C6C" KeyPath="yes" Source="$(var.AppSourceDir)\fr\UIAutomationTypes.resources.dll" />
+                </Component>
+                <Component Id="cmpA07C559C049054F15D8EF761450630B3" Guid="{AF14C507-D52F-44B2-90E4-FEA668AAC77B}">
+                    <File Id="fil3C340AECD5518C8E3AAB824C3A971183" KeyPath="yes" Source="$(var.AppSourceDir)\fr\WindowsBase.resources.dll" />
+                </Component>
+                <Component Id="cmpDEAB546B706A41D197ED7B2EC3B419D0" Guid="{665218EA-475D-416F-8548-60CA2788052D}">
+                    <File Id="fil24968C60E600192C724BF827A1E79AF1" KeyPath="yes" Source="$(var.AppSourceDir)\fr\WindowsFormsIntegration.resources.dll" />
+                </Component>
+            </Directory>
+            <Directory Id="dir45DE18DD71F3E8DD6BE4A0E2B48778C8" Name="it">
+                <Component Id="cmpD489E5333722ABA174D304E676819648" Guid="{00DBF003-D8F2-49D7-81C6-CF09C2DB5121}">
+                    <File Id="filE048430F4FC5BAF50F26120D60E00A38" KeyPath="yes" Source="$(var.AppSourceDir)\it\Microsoft.VisualBasic.Forms.resources.dll" />
+                </Component>
+                <Component Id="cmp8644697FCEC8C3FC7D732657FC68E253" Guid="{BBACC1D5-ECC6-48C1-9F81-394F5F8675A7}">
+                    <File Id="filC93D1ECA7CAE8E83E12B3D1069C8F833" KeyPath="yes" Source="$(var.AppSourceDir)\it\PresentationCore.resources.dll" />
+                </Component>
+                <Component Id="cmp119C204E7EE4F6065B8F92039448346B" Guid="{FA7EAAE2-5649-4B8B-82D2-DBA32A56D705}">
+                    <File Id="fil572D9955435C3BC6F32A99D7A1F92065" KeyPath="yes" Source="$(var.AppSourceDir)\it\PresentationFramework.resources.dll" />
+                </Component>
+                <Component Id="cmp19CEA90C45C7C138F8C7DB39271AAC0E" Guid="{A2B4E537-7DAE-4F32-AE85-A9B541B60278}">
+                    <File Id="fil935F3EE23CD6AE7BD0D6716444252875" KeyPath="yes" Source="$(var.AppSourceDir)\it\PresentationUI.resources.dll" />
+                </Component>
+                <Component Id="cmp538969F152641064D90222C295A76353" Guid="{29BBB88F-C988-4BF1-BE1E-D7AA008C579F}">
+                    <File Id="fil5BDCC4425DF287932F7AEB823C57F1F1" KeyPath="yes" Source="$(var.AppSourceDir)\it\ReachFramework.resources.dll" />
+                </Component>
+                <Component Id="cmp2B90DBCAA741A915AE7DC7CD5AD20AC7" Guid="{EA34DACB-507E-4AA7-ACAF-9E610A4860C1}">
+                    <File Id="fil8B095156B78DCE0677B841B6FF387A2E" KeyPath="yes" Source="$(var.AppSourceDir)\it\System.Windows.Controls.Ribbon.resources.dll" />
+                </Component>
+                <Component Id="cmp59621E535F0BF5E51C88F059ADAA17B7" Guid="{B08FB8B5-66B2-41D8-AFE4-25F9B32C318B}">
+                    <File Id="fil32CA6F369CFCC9CCD14AC1735E13B978" KeyPath="yes" Source="$(var.AppSourceDir)\it\System.Windows.Forms.Design.resources.dll" />
+                </Component>
+                <Component Id="cmpCBBACBCD929816582F79BAAB15F7B218" Guid="{A69C1B66-356C-4131-99AD-FE5383D39668}">
+                    <File Id="fil02BA76151902B5033BC0C7223352A523" KeyPath="yes" Source="$(var.AppSourceDir)\it\System.Windows.Forms.Primitives.resources.dll" />
+                </Component>
+                <Component Id="cmp9DE608F214A0D6266EB6A100D7C382EE" Guid="{D4A57ACD-B3B0-4032-94C7-55592D1B62BC}">
+                    <File Id="fil6372E306209694B9CCA766EECDBA3AA1" KeyPath="yes" Source="$(var.AppSourceDir)\it\System.Windows.Forms.resources.dll" />
+                </Component>
+                <Component Id="cmp8BBA5EF7D7DA433CCEE89F081D721B28" Guid="{B54A38F7-3F11-4699-A90D-AB1A81A6EE13}">
+                    <File Id="fil976F793BC1608D78D19F0DC1E219C7F8" KeyPath="yes" Source="$(var.AppSourceDir)\it\System.Windows.Input.Manipulations.resources.dll" />
+                </Component>
+                <Component Id="cmpDFBB19E8665D35353EEEB01B18A7B50E" Guid="{1CEA4E92-5863-4C83-B8EF-25522896C3A7}">
+                    <File Id="filDDFEEAB4532179D364A0BB6B52D185B5" KeyPath="yes" Source="$(var.AppSourceDir)\it\System.Xaml.resources.dll" />
+                </Component>
+                <Component Id="cmpF4902CA6627401060018B1B792AF47D2" Guid="{BE25FD5A-1B40-48DD-AC8B-5BFA3C974F1A}">
+                    <File Id="fil3D08C0167802A84D7A2C7E67F982B217" KeyPath="yes" Source="$(var.AppSourceDir)\it\UIAutomationClient.resources.dll" />
+                </Component>
+                <Component Id="cmp4C89F74001D8F754DF991E26537F854C" Guid="{491644D7-AE66-4D43-9071-69E01796FCB7}">
+                    <File Id="filB8FF45B0882652FD4DCD0234C68A611A" KeyPath="yes" Source="$(var.AppSourceDir)\it\UIAutomationClientSideProviders.resources.dll" />
+                </Component>
+                <Component Id="cmpC98C0B1840FAD5F70CF93DA6FA69B65B" Guid="{9D66C3D0-6077-42E2-BE0B-E4F73525CD6F}">
+                    <File Id="fil4E3DFD880EF6992AC13BAFE62F91F581" KeyPath="yes" Source="$(var.AppSourceDir)\it\UIAutomationProvider.resources.dll" />
+                </Component>
+                <Component Id="cmpE5BF6A751FD36BE83E73AB4AEC8286D6" Guid="{751E914F-1A61-4802-9A5C-4761BBAE7A6C}">
+                    <File Id="filBD5342EDA0A4AEEC8C6DF651DACBFEA7" KeyPath="yes" Source="$(var.AppSourceDir)\it\UIAutomationTypes.resources.dll" />
+                </Component>
+                <Component Id="cmpD43D39280F57808610A471DE057305DE" Guid="{536E623F-56A7-419A-B9A8-0DFFE919B4C5}">
+                    <File Id="fil5E0AB5A957D657B516FB1A783AF88B76" KeyPath="yes" Source="$(var.AppSourceDir)\it\WindowsBase.resources.dll" />
+                </Component>
+                <Component Id="cmp56485A8724BC110E2E03BB06E2C98DB4" Guid="{48E61BBE-8330-4731-BB85-7B7098CB2BBB}">
+                    <File Id="fil0A66C56EF496F7C9B772E57A8297638A" KeyPath="yes" Source="$(var.AppSourceDir)\it\WindowsFormsIntegration.resources.dll" />
+                </Component>
+            </Directory>
+            <Directory Id="dir997B58958EFAE06BB705E870622AB899" Name="ja">
+                <Component Id="cmp47C738CB872180B6EA1D5EDFE6CFAAB0" Guid="{5B6464AF-71DD-410C-99BF-8F88EEB18DA5}">
+                    <File Id="filD1AA2801F69A379AE8E9D89A393BF5AF" KeyPath="yes" Source="$(var.AppSourceDir)\ja\Microsoft.VisualBasic.Forms.resources.dll" />
+                </Component>
+                <Component Id="cmpE1B0B56DD8A04749F3D9A9D667CE1EE0" Guid="{B9D7140B-834D-4E75-954E-CB9F80181621}">
+                    <File Id="filBE74B3BEA88B40A7FB603E9BB314AFDA" KeyPath="yes" Source="$(var.AppSourceDir)\ja\PresentationCore.resources.dll" />
+                </Component>
+                <Component Id="cmpF4AB2164B5CE90AA56D141F40128F821" Guid="{6476F99E-2846-4957-BC18-FBAE356DF720}">
+                    <File Id="fil968B95F43AA8244633EF5C44C6711D87" KeyPath="yes" Source="$(var.AppSourceDir)\ja\PresentationFramework.resources.dll" />
+                </Component>
+                <Component Id="cmp5032C0B020E441D50703FC79A630C0E3" Guid="{543949CA-8DE3-43E1-9D70-3ACABDE61128}">
+                    <File Id="filBA213D479ED339E3FF6289453D04A354" KeyPath="yes" Source="$(var.AppSourceDir)\ja\PresentationUI.resources.dll" />
+                </Component>
+                <Component Id="cmpC863E39638BA6318B4C277AED37B6B7C" Guid="{ADC22E12-1515-407C-B952-E196778494CC}">
+                    <File Id="filF901F8262AA92F451D8654D7FD86EB54" KeyPath="yes" Source="$(var.AppSourceDir)\ja\ReachFramework.resources.dll" />
+                </Component>
+                <Component Id="cmpFC65E28E30D61CABA424F3543BBB03EF" Guid="{4474FCC2-BB3C-4D2A-B647-8A7D2FE20B99}">
+                    <File Id="fil427A8F0427BB1ABA0587314A6BD0CA36" KeyPath="yes" Source="$(var.AppSourceDir)\ja\System.Windows.Controls.Ribbon.resources.dll" />
+                </Component>
+                <Component Id="cmpDE73ADA686EE253F910A9EFF76313586" Guid="{19633F7E-1D22-4EB3-AC4F-DE3C50D2A7F9}">
+                    <File Id="fil46949C368F70358DB4CAAA64BDC482D5" KeyPath="yes" Source="$(var.AppSourceDir)\ja\System.Windows.Forms.Design.resources.dll" />
+                </Component>
+                <Component Id="cmp3837996C72CD4F9A2A9D6940E2371762" Guid="{332C90A2-44A0-4A54-941D-46A3C358C5C7}">
+                    <File Id="fil34AB2B916A97D2DA076805A66581651C" KeyPath="yes" Source="$(var.AppSourceDir)\ja\System.Windows.Forms.Primitives.resources.dll" />
+                </Component>
+                <Component Id="cmp1B9C4808E18EAF4588E0B67D6741AA4C" Guid="{C125D106-A2FB-4BB4-B33C-C5BF7BA8A9F6}">
+                    <File Id="fil7BF189F4A352399E0DB8A06003167026" KeyPath="yes" Source="$(var.AppSourceDir)\ja\System.Windows.Forms.resources.dll" />
+                </Component>
+                <Component Id="cmp05C2E318F04C3F365217EEA0BBA7520A" Guid="{F6BA4698-417B-4C8E-B8A5-4C841F821881}">
+                    <File Id="filAC5E3BCA58164F7BF6CBE2DC7ED25A4B" KeyPath="yes" Source="$(var.AppSourceDir)\ja\System.Windows.Input.Manipulations.resources.dll" />
+                </Component>
+                <Component Id="cmpE96D8A759DFB539C3F3715E26881CD1C" Guid="{3A446C8C-0E67-44D1-8F17-3459DCDC2F44}">
+                    <File Id="fil90A87271651D5F8650A3697DFDEA5F48" KeyPath="yes" Source="$(var.AppSourceDir)\ja\System.Xaml.resources.dll" />
+                </Component>
+                <Component Id="cmp43BCF03E705C74B1C4B37A1D44418650" Guid="{EE24D94D-2A6A-40CA-A66C-AD61DB92A0C7}">
+                    <File Id="fil448E21CDE4F0B978460D14F32C558F6E" KeyPath="yes" Source="$(var.AppSourceDir)\ja\UIAutomationClient.resources.dll" />
+                </Component>
+                <Component Id="cmpFEDBC7F7920EF0DDBCD8E74BD9949288" Guid="{13B96E0F-F395-43D8-B5AD-71390D303785}">
+                    <File Id="fil8FF0E75754A81B912C474A892188CC25" KeyPath="yes" Source="$(var.AppSourceDir)\ja\UIAutomationClientSideProviders.resources.dll" />
+                </Component>
+                <Component Id="cmp8C1EB04C38BD7B71469CA4F0CC683B56" Guid="{67D75B99-550D-4B48-A98D-A9E7988CE846}">
+                    <File Id="fil76B4203A15B5ADA3CF31424BACEDF4A9" KeyPath="yes" Source="$(var.AppSourceDir)\ja\UIAutomationProvider.resources.dll" />
+                </Component>
+                <Component Id="cmp66E3BE0625149B1D9714639C967FCAA7" Guid="{242C8AF5-4C90-429A-9E32-AF826755D276}">
+                    <File Id="fil3A289B9265F72F6BB8B6AAFEF31717A1" KeyPath="yes" Source="$(var.AppSourceDir)\ja\UIAutomationTypes.resources.dll" />
+                </Component>
+                <Component Id="cmp7ABFACBE56FF5F7BF60487692656F783" Guid="{7695FCA8-1F97-494B-830C-17951D70C4ED}">
+                    <File Id="fil352B5CAC679D9C244F66ABE7F16C3999" KeyPath="yes" Source="$(var.AppSourceDir)\ja\WindowsBase.resources.dll" />
+                </Component>
+                <Component Id="cmp0B6A5406A58F22BDA230E3321490EFC7" Guid="{888553F1-49FC-42A8-B1B2-A8F9B7ADEF20}">
+                    <File Id="fil51D4633664C750D13BD8F35628CBC269" KeyPath="yes" Source="$(var.AppSourceDir)\ja\WindowsFormsIntegration.resources.dll" />
+                </Component>
+            </Directory>
+            <Directory Id="dirF152986C1E6339E5EF84FD1370841521" Name="ko">
+                <Component Id="cmp58D63129192CDC963F970E79266B7466" Guid="{2EF250D9-F306-4CAB-8CF2-64E046830278}">
+                    <File Id="filB9DC4671161072FE0C9C8D4B6ED759CE" KeyPath="yes" Source="$(var.AppSourceDir)\ko\Microsoft.VisualBasic.Forms.resources.dll" />
+                </Component>
+                <Component Id="cmpF0770AD591D84447D593519D5BE9262A" Guid="{524078A9-AF7C-4E74-B829-2B21BF172886}">
+                    <File Id="fil68E68BCF078B12625244156596D0E2E3" KeyPath="yes" Source="$(var.AppSourceDir)\ko\PresentationCore.resources.dll" />
+                </Component>
+                <Component Id="cmpAC7B3A8971A9195DA0415869D3B6576F" Guid="{87AE1664-296D-40A2-B9F4-DDB19775970A}">
+                    <File Id="filA6FDB05C435D4CEF93654A0A1359B789" KeyPath="yes" Source="$(var.AppSourceDir)\ko\PresentationFramework.resources.dll" />
+                </Component>
+                <Component Id="cmpAC32FA18563B041E9C5BC2B285FE2AE4" Guid="{29A68767-59F7-4703-8DD9-7F30FBF42492}">
+                    <File Id="filBA247F928122A0F61CCEC9FE654F9012" KeyPath="yes" Source="$(var.AppSourceDir)\ko\PresentationUI.resources.dll" />
+                </Component>
+                <Component Id="cmpBD97D783756608DE5E43DC8FEE901193" Guid="{09E8420F-F123-47A0-B135-52F54397C568}">
+                    <File Id="fil33A4CD013D040D822A262224CCEEC25F" KeyPath="yes" Source="$(var.AppSourceDir)\ko\ReachFramework.resources.dll" />
+                </Component>
+                <Component Id="cmp41C3DD8D980B0C8DF7A6147F36E648DE" Guid="{8C34F8A2-32F7-4DD1-A34D-653FC5E10912}">
+                    <File Id="fil5C1D6EC78910B0493065F4F47693F2F8" KeyPath="yes" Source="$(var.AppSourceDir)\ko\System.Windows.Controls.Ribbon.resources.dll" />
+                </Component>
+                <Component Id="cmpF94E5DC965B3AADD87AF790837EE26B2" Guid="{DE575782-D027-4F13-B9A7-6424781CF2C2}">
+                    <File Id="fil1159A495A5D71D9DE0B31C77845B0A6C" KeyPath="yes" Source="$(var.AppSourceDir)\ko\System.Windows.Forms.Design.resources.dll" />
+                </Component>
+                <Component Id="cmpF1C8219B90DA22A09E6EEFDCE3029DA2" Guid="{336D1E2F-736A-4C46-B712-8129B2F75909}">
+                    <File Id="filEDCC43EF787FE76CEFC17E1E858BB6D5" KeyPath="yes" Source="$(var.AppSourceDir)\ko\System.Windows.Forms.Primitives.resources.dll" />
+                </Component>
+                <Component Id="cmp7A5B6080839A529F5A5804360AC87E40" Guid="{DA265772-BE82-4F72-9B04-8D4AA54BC54E}">
+                    <File Id="filE0B4E6114BFD7D1F33B6E1C94CA2373F" KeyPath="yes" Source="$(var.AppSourceDir)\ko\System.Windows.Forms.resources.dll" />
+                </Component>
+                <Component Id="cmp3CD786B1A02738B7CA9D553787E80405" Guid="{9527739D-4611-4A9D-AD14-B2C04EBAFE0E}">
+                    <File Id="fil558A36A6A01EAE61E2CD369F124DDDDA" KeyPath="yes" Source="$(var.AppSourceDir)\ko\System.Windows.Input.Manipulations.resources.dll" />
+                </Component>
+                <Component Id="cmpFA5A655414FA2774181BA82E6FEBD549" Guid="{41EF2D3A-8000-4C13-B3CB-F40021B541A8}">
+                    <File Id="fil7A67687F9478B474A8D1AD963D8532FD" KeyPath="yes" Source="$(var.AppSourceDir)\ko\System.Xaml.resources.dll" />
+                </Component>
+                <Component Id="cmpB71FC96DDC4A67F43C16502ED6B31F1E" Guid="{89BE1213-7F31-4DD3-9F1C-3B81EBF2FDDA}">
+                    <File Id="filCB3CE7ECCAF1175C2461047A7B36DB9F" KeyPath="yes" Source="$(var.AppSourceDir)\ko\UIAutomationClient.resources.dll" />
+                </Component>
+                <Component Id="cmp76753DC5D13356CFD0F1A6B7F7D6AAA0" Guid="{97C8FFFD-555A-4B34-9E00-3D67130820A9}">
+                    <File Id="fil9A6C546C521C862FE1E441D411A31796" KeyPath="yes" Source="$(var.AppSourceDir)\ko\UIAutomationClientSideProviders.resources.dll" />
+                </Component>
+                <Component Id="cmp1E258230967287891155F17B781E939F" Guid="{0620EAFE-8403-4638-94ED-FEC1CD5C86AB}">
+                    <File Id="filBE2031848471F49BB9FF89CD3C267971" KeyPath="yes" Source="$(var.AppSourceDir)\ko\UIAutomationProvider.resources.dll" />
+                </Component>
+                <Component Id="cmp022F32A526B7EDBD986B272576393BD8" Guid="{F997CADD-0DED-43F8-B198-02CAC904DE0D}">
+                    <File Id="filFA5AF34E79B0810D7AB7716DBCC4A610" KeyPath="yes" Source="$(var.AppSourceDir)\ko\UIAutomationTypes.resources.dll" />
+                </Component>
+                <Component Id="cmpE9012E210B59112504B1B1CA4E0E3494" Guid="{9D58DA65-CED3-40F5-92FC-07EBD6D3696F}">
+                    <File Id="filD1CBBCEA9EBB280542BB019C47223A5D" KeyPath="yes" Source="$(var.AppSourceDir)\ko\WindowsBase.resources.dll" />
+                </Component>
+                <Component Id="cmpDF14F26F883AD5F59988A4676B23EA34" Guid="{E6365D80-0E5D-404B-A092-0C7895469F86}">
+                    <File Id="filB01BB48E45970E6A9850BD357591E000" KeyPath="yes" Source="$(var.AppSourceDir)\ko\WindowsFormsIntegration.resources.dll" />
+                </Component>
+            </Directory>
+            <Directory Id="dirB6C57608593BDEA87B90E388CF59E0E8" Name="pl">
+                <Component Id="cmpDE049A80027DC2F9632FBA0758B694E8" Guid="{E5727FE9-9F44-49A2-9713-FFBF85CB5C77}">
+                    <File Id="fil8A2EB9C023C8088059DD229AD271AC81" KeyPath="yes" Source="$(var.AppSourceDir)\pl\Microsoft.VisualBasic.Forms.resources.dll" />
+                </Component>
+                <Component Id="cmp8F5B5C26B6764705EF8AD5732432097F" Guid="{F77ED20F-B6DF-4F4B-85C8-93CDE1BBDFA7}">
+                    <File Id="fil2AC6D09C31FD39EF8A78333936870945" KeyPath="yes" Source="$(var.AppSourceDir)\pl\PresentationCore.resources.dll" />
+                </Component>
+                <Component Id="cmpF3796B42A2118A64F4619819C64D4F88" Guid="{2EF39950-B86A-4675-A63A-13D01BC44377}">
+                    <File Id="fil0E7F826C8E731909D3E43528065FCFBE" KeyPath="yes" Source="$(var.AppSourceDir)\pl\PresentationFramework.resources.dll" />
+                </Component>
+                <Component Id="cmp0FFFC338CAF2AD85B3DF9A866B5A3AD8" Guid="{DD91FAD3-102F-4DE9-8C9D-E0DEC837674F}">
+                    <File Id="fil795968C57D3B57BE4CC47C53D5D05956" KeyPath="yes" Source="$(var.AppSourceDir)\pl\PresentationUI.resources.dll" />
+                </Component>
+                <Component Id="cmp1E76B2FE28302D8332289D5E6914A7F7" Guid="{1FBBB01D-EDCB-4AC9-BA53-F97988E13212}">
+                    <File Id="fil62AA7CBD5A80284E497623FF264B812F" KeyPath="yes" Source="$(var.AppSourceDir)\pl\ReachFramework.resources.dll" />
+                </Component>
+                <Component Id="cmp5AE8A9B17FCE38F317901D5BFF3C4B49" Guid="{B98F98FD-4111-42B8-BBCE-23A541D0D0A0}">
+                    <File Id="fil8ACA94AFF3598E245493C5A2CA6A0795" KeyPath="yes" Source="$(var.AppSourceDir)\pl\System.Windows.Controls.Ribbon.resources.dll" />
+                </Component>
+                <Component Id="cmp13E320B8FA40E557E543BA2790CE698C" Guid="{4959BFD6-58B8-4F8A-B401-25BF76DB522A}">
+                    <File Id="fil0A00C95CB1022FA8D0C583538B8FF96D" KeyPath="yes" Source="$(var.AppSourceDir)\pl\System.Windows.Forms.Design.resources.dll" />
+                </Component>
+                <Component Id="cmp3A6A98A6134228775E71C7FA9F271751" Guid="{A3BCE7C0-E872-4FC3-8FFA-E713D3EA8267}">
+                    <File Id="fil2409BECF31B2D6A6016664A358868954" KeyPath="yes" Source="$(var.AppSourceDir)\pl\System.Windows.Forms.Primitives.resources.dll" />
+                </Component>
+                <Component Id="cmp9B34DEF73AD23BA502A1465C30F51DE8" Guid="{F9F10412-BF74-4E7D-B0AA-FB0449E142BF}">
+                    <File Id="fil56836C265E1B108B6EB23485E70202D0" KeyPath="yes" Source="$(var.AppSourceDir)\pl\System.Windows.Forms.resources.dll" />
+                </Component>
+                <Component Id="cmp80C347E6B769C84792798203E9F38A12" Guid="{974EEBFF-4BF4-4380-B6CD-EBC52F043DFB}">
+                    <File Id="fil5C6BEE3032BF0383146048CAFC17AF70" KeyPath="yes" Source="$(var.AppSourceDir)\pl\System.Windows.Input.Manipulations.resources.dll" />
+                </Component>
+                <Component Id="cmp675C2B53BF7D3313925DB5FD1A51C44D" Guid="{7223032B-D185-40DC-BBEB-BB3D8F11BFA5}">
+                    <File Id="fil53AE5709756E9B0A4E17BCDDEFD1A96C" KeyPath="yes" Source="$(var.AppSourceDir)\pl\System.Xaml.resources.dll" />
+                </Component>
+                <Component Id="cmp4C4836143E26529EE4E45D720C58C83A" Guid="{EB69F46C-7002-4600-A652-539338D7A298}">
+                    <File Id="filFB8213DE75F9FAF84B30F117B830A6F7" KeyPath="yes" Source="$(var.AppSourceDir)\pl\UIAutomationClient.resources.dll" />
+                </Component>
+                <Component Id="cmp42EF03EEFBFBC81036C76A63CAE736B0" Guid="{2FE01FDD-C58E-4FB0-B1DA-CB254290EEB7}">
+                    <File Id="filEBFB4B442EC8D7E57C796181EB29B57B" KeyPath="yes" Source="$(var.AppSourceDir)\pl\UIAutomationClientSideProviders.resources.dll" />
+                </Component>
+                <Component Id="cmp45EF8E47A9401A6223F3E348BFC0D33E" Guid="{E4D3C956-36D5-40F0-B676-18B99D19F7B7}">
+                    <File Id="filE049A5025A42798412E5D43438DA8A26" KeyPath="yes" Source="$(var.AppSourceDir)\pl\UIAutomationProvider.resources.dll" />
+                </Component>
+                <Component Id="cmp4F66613708C0DD9B360855EB70C7A32B" Guid="{8353398B-8DD9-4648-907D-3574AE22525B}">
+                    <File Id="fil01642133D1BE747D90037FCC6BA92ED1" KeyPath="yes" Source="$(var.AppSourceDir)\pl\UIAutomationTypes.resources.dll" />
+                </Component>
+                <Component Id="cmpE7B88935D95196C8006E82A51B780AB5" Guid="{933478CA-1548-444E-A171-6E77B1EE91C9}">
+                    <File Id="fil010FEAF58798BC88ECD85741A3A33895" KeyPath="yes" Source="$(var.AppSourceDir)\pl\WindowsBase.resources.dll" />
+                </Component>
+                <Component Id="cmp9892F9C36F1A4435522B9A751FFCFCAA" Guid="{022648A0-6CD6-4A00-BB55-63A4E14AF9ED}">
+                    <File Id="filCC8119DA01937A26630CC974727D9BCD" KeyPath="yes" Source="$(var.AppSourceDir)\pl\WindowsFormsIntegration.resources.dll" />
+                </Component>
+            </Directory>
+            <Directory Id="dir339F53F3A11C56B053FD1FEC9B438810" Name="pt-BR">
+                <Component Id="cmp37830DB725CE8DCC5E8516066239FDBF" Guid="{4A1341B8-A701-43A9-B2B2-9140833EA90F}">
+                    <File Id="fil01C14520B94D5DF582DC90444367BECA" KeyPath="yes" Source="$(var.AppSourceDir)\pt-BR\Microsoft.VisualBasic.Forms.resources.dll" />
+                </Component>
+                <Component Id="cmpA56B056AB7FEBDC8D40408E0C9EB2F7F" Guid="{36A1DCE7-8512-4DB1-911C-71D4398FF4AE}">
+                    <File Id="fil453207D66BAF7E21E079BB340A03359C" KeyPath="yes" Source="$(var.AppSourceDir)\pt-BR\PresentationCore.resources.dll" />
+                </Component>
+                <Component Id="cmpB6CEBD9E7DC5FBA3C204717F046133B0" Guid="{88259EF8-F885-4EEF-9D4E-BCC33FD714A7}">
+                    <File Id="fil8263B90856C1EAC5153329F4880F87EE" KeyPath="yes" Source="$(var.AppSourceDir)\pt-BR\PresentationFramework.resources.dll" />
+                </Component>
+                <Component Id="cmp3A92E633EA0433AF6999BA79D6EBA579" Guid="{7B2602DB-CECA-4A99-B258-1B1F2F2DE24A}">
+                    <File Id="fil9D565314636A3E45DD9471CDAF6AF6E0" KeyPath="yes" Source="$(var.AppSourceDir)\pt-BR\PresentationUI.resources.dll" />
+                </Component>
+                <Component Id="cmpE7E9A8600A07B465AFFB11EF6C2801D2" Guid="{8C4B7B3B-F594-4B6E-939F-2584B6AC81EC}">
+                    <File Id="fil88BA3B07BBABF1D0DC55EC7B3CBD8A22" KeyPath="yes" Source="$(var.AppSourceDir)\pt-BR\ReachFramework.resources.dll" />
+                </Component>
+                <Component Id="cmpC3B8D70334D2A8107FC235059F45DE61" Guid="{B51F4D4A-3816-47A2-B61F-96F6A428C6B0}">
+                    <File Id="fil310ECD1C1AE805ED9D447062B101C0F9" KeyPath="yes" Source="$(var.AppSourceDir)\pt-BR\System.Windows.Controls.Ribbon.resources.dll" />
+                </Component>
+                <Component Id="cmpC3A80BBE7E7C1235AC17D2C3E03261B3" Guid="{F494C466-CB95-47AD-8C29-392F5B2A0E64}">
+                    <File Id="fil6BE2B8937D7557FC637DEB9EB2375EE0" KeyPath="yes" Source="$(var.AppSourceDir)\pt-BR\System.Windows.Forms.Design.resources.dll" />
+                </Component>
+                <Component Id="cmpFFEBCB5B1E5CAD8A3B49E7D0DBEFACD2" Guid="{D8E15127-419C-4481-91FB-4A4DCFE66476}">
+                    <File Id="filD81FBDD9B38D9265A4A4F900FF6EFD23" KeyPath="yes" Source="$(var.AppSourceDir)\pt-BR\System.Windows.Forms.Primitives.resources.dll" />
+                </Component>
+                <Component Id="cmp5BBA467FED5D473B3B21C7236C4FF026" Guid="{61EBF09E-987B-43FB-9E67-08A8E6EDBB83}">
+                    <File Id="fil8D0834FD2AF83D858E5146B7DFF2CDF2" KeyPath="yes" Source="$(var.AppSourceDir)\pt-BR\System.Windows.Forms.resources.dll" />
+                </Component>
+                <Component Id="cmpEBFB3DBA6F5125729311935EF280798E" Guid="{52B0CE7B-BC53-41E3-9024-9FC8DFCF11F3}">
+                    <File Id="filD4E89B156F365E2816AD2635A88F2DE4" KeyPath="yes" Source="$(var.AppSourceDir)\pt-BR\System.Windows.Input.Manipulations.resources.dll" />
+                </Component>
+                <Component Id="cmp231BEE1A27A0EFFF5C0BF0AB439D4C74" Guid="{43D64E98-82E8-4BC6-96F0-CB5F694F50DC}">
+                    <File Id="fil667D53512B2AEA4E0333BD856639F946" KeyPath="yes" Source="$(var.AppSourceDir)\pt-BR\System.Xaml.resources.dll" />
+                </Component>
+                <Component Id="cmp1E3819796F7178370CE0C07D3AE39D60" Guid="{031C7F0D-E658-4802-B5BA-E697DFD53224}">
+                    <File Id="fil28788320737502A3FC4FD1A4CFB2F751" KeyPath="yes" Source="$(var.AppSourceDir)\pt-BR\UIAutomationClient.resources.dll" />
+                </Component>
+                <Component Id="cmp7B2678DD2FBA2B6B03E8CF635CFC09BA" Guid="{F2EEAE77-AB24-4918-94D5-AC77AC7A5DEE}">
+                    <File Id="filDC9398B5CE6E438C76998ED35CECDA0B" KeyPath="yes" Source="$(var.AppSourceDir)\pt-BR\UIAutomationClientSideProviders.resources.dll" />
+                </Component>
+                <Component Id="cmp58B9AD00D953C02913B896345FDBB46F" Guid="{231BDD01-7D33-4AB3-9C12-64005D16C05F}">
+                    <File Id="fil24C85A25A517FC2FF47179355972BA36" KeyPath="yes" Source="$(var.AppSourceDir)\pt-BR\UIAutomationProvider.resources.dll" />
+                </Component>
+                <Component Id="cmpB808604C48CD805AC6A9CE67005B50D0" Guid="{938432B7-230A-4C63-9C98-1C1F4E3E8D62}">
+                    <File Id="filC70CD10C15632E90D027229D5B8901B3" KeyPath="yes" Source="$(var.AppSourceDir)\pt-BR\UIAutomationTypes.resources.dll" />
+                </Component>
+                <Component Id="cmpD8FAEF89B5B1D52456B2A4775F557AA5" Guid="{0BACF393-1956-4806-B556-5591339CCEAD}">
+                    <File Id="filFACEF8384F1A52DF22C1A509CDB59AA0" KeyPath="yes" Source="$(var.AppSourceDir)\pt-BR\WindowsBase.resources.dll" />
+                </Component>
+                <Component Id="cmp2EA6E7A89E84F0D113DFACAF42F66D00" Guid="{F8D0823B-0EC7-4B8E-97E7-E7E6717099EE}">
+                    <File Id="fil82F0B61BE80BF8D85FCFD5CA26951424" KeyPath="yes" Source="$(var.AppSourceDir)\pt-BR\WindowsFormsIntegration.resources.dll" />
+                </Component>
+            </Directory>
+            <Directory Id="dirE9205C68F964857267FD3312DBFF9A91" Name="ru">
+                <Component Id="cmp844F71745CEE7354AD2F37BB310C48BA" Guid="{7510B268-48C8-414E-B983-4F65E0432BE2}">
+                    <File Id="fil8514595A610BA53CA2BB242012227FBC" KeyPath="yes" Source="$(var.AppSourceDir)\ru\Microsoft.VisualBasic.Forms.resources.dll" />
+                </Component>
+                <Component Id="cmp66B2F0A8BCE9DDB7BC926AA330B863A5" Guid="{2CD67CC3-2890-454C-9C50-38A3A390B3DF}">
+                    <File Id="filB5F084F09A9F54A43CA8BDBD3D396436" KeyPath="yes" Source="$(var.AppSourceDir)\ru\PresentationCore.resources.dll" />
+                </Component>
+                <Component Id="cmp0CB0A4A006A0BF4C5567ED6BDE4DD838" Guid="{2A27A51E-0A6E-416D-9DBA-78619561B45E}">
+                    <File Id="fil1B22B0F9FEF17149104A67208816C695" KeyPath="yes" Source="$(var.AppSourceDir)\ru\PresentationFramework.resources.dll" />
+                </Component>
+                <Component Id="cmp824BAA406194A3D2BBCC827F3EE45439" Guid="{98BC1D82-E9E6-4294-B3E8-CEFEBC040D60}">
+                    <File Id="fil7C9CA3B80149B9B7C9F2B13D5D475771" KeyPath="yes" Source="$(var.AppSourceDir)\ru\PresentationUI.resources.dll" />
+                </Component>
+                <Component Id="cmpB4AC31058362929DA394EB1E9859FB18" Guid="{B92AC7D7-D118-4A12-841C-72DF6B5E7C01}">
+                    <File Id="fil78845044733B1E124128737F0C46F5F4" KeyPath="yes" Source="$(var.AppSourceDir)\ru\ReachFramework.resources.dll" />
+                </Component>
+                <Component Id="cmpB6BE24EFCB230E52B71496A0187095CD" Guid="{A9E32F1B-80AE-4032-BB65-2996B4249F9C}">
+                    <File Id="filD14B4BAB48F5466C94A364B95457C346" KeyPath="yes" Source="$(var.AppSourceDir)\ru\System.Windows.Controls.Ribbon.resources.dll" />
+                </Component>
+                <Component Id="cmp89DFC776127C16FBBA5B3D600DA4B3EB" Guid="{C85B715A-FD15-4D81-A614-7E204ADB5BCC}">
+                    <File Id="filC54E9A0A492EE50D2779DB8DC5C3787B" KeyPath="yes" Source="$(var.AppSourceDir)\ru\System.Windows.Forms.Design.resources.dll" />
+                </Component>
+                <Component Id="cmp0AE5A54B61F74C9C300356E4E7A136F6" Guid="{2C3D49C7-FF17-4581-A0D6-B3102D738C24}">
+                    <File Id="fil5371331C8DD1E7065D1B8810726590F6" KeyPath="yes" Source="$(var.AppSourceDir)\ru\System.Windows.Forms.Primitives.resources.dll" />
+                </Component>
+                <Component Id="cmp95973A46881470BBC3E950955351A721" Guid="{1036D418-784F-4497-AB30-2BCD707AC413}">
+                    <File Id="fil4CA6B818A17A67FFE36719AFC7707051" KeyPath="yes" Source="$(var.AppSourceDir)\ru\System.Windows.Forms.resources.dll" />
+                </Component>
+                <Component Id="cmpEEB670A09BFA9C9C7BA41CDBB3A1553F" Guid="{DD52F31F-4A39-439B-BEB1-87F48FDD9340}">
+                    <File Id="filFFEAC76810B76AB98E0AB4D82FE320F5" KeyPath="yes" Source="$(var.AppSourceDir)\ru\System.Windows.Input.Manipulations.resources.dll" />
+                </Component>
+                <Component Id="cmpC325E6852CB0A3B4C31CA1A0782ABF27" Guid="{A2CB80F8-5690-4656-B9CA-4DC4704C2D4F}">
+                    <File Id="fil22898194D61E7967C99AFA8AA3022318" KeyPath="yes" Source="$(var.AppSourceDir)\ru\System.Xaml.resources.dll" />
+                </Component>
+                <Component Id="cmpCE83D9B3D4920556D51C965E378B08AA" Guid="{931D87A2-73B6-4142-B3EE-7DBF2D806BDC}">
+                    <File Id="filB24339CA502B612F4563F33786691760" KeyPath="yes" Source="$(var.AppSourceDir)\ru\UIAutomationClient.resources.dll" />
+                </Component>
+                <Component Id="cmpE19341F11A711621D90DE4968CF96CB1" Guid="{6D0F8611-4A19-4592-9FAE-DA79586EE99B}">
+                    <File Id="fil6A8C9ACABAB3C3288D37CB2839CE080B" KeyPath="yes" Source="$(var.AppSourceDir)\ru\UIAutomationClientSideProviders.resources.dll" />
+                </Component>
+                <Component Id="cmpC9C5ABFEEF37A4D898C8088F6542EFE8" Guid="{39A10CBE-5FF6-4482-B8D9-B9DE8050C64B}">
+                    <File Id="fil6EAD6CC5436952273D450D98E549094A" KeyPath="yes" Source="$(var.AppSourceDir)\ru\UIAutomationProvider.resources.dll" />
+                </Component>
+                <Component Id="cmpF435EEA682411FC7126471AF573889D6" Guid="{0D97E60A-AC6D-42BA-BCAD-EB36CC1A4C91}">
+                    <File Id="filE74320A391C5A88EF5BDA19229F3E939" KeyPath="yes" Source="$(var.AppSourceDir)\ru\UIAutomationTypes.resources.dll" />
+                </Component>
+                <Component Id="cmp3E144A49F2572A288360E2472DB4D893" Guid="{70BC2C3D-6407-4906-A750-68F535F5892D}">
+                    <File Id="fil737B340080E31FEF1809C48380985A9A" KeyPath="yes" Source="$(var.AppSourceDir)\ru\WindowsBase.resources.dll" />
+                </Component>
+                <Component Id="cmpB63792D3AC850FCB948C8DF67A73F220" Guid="{7FDD6B48-F2FE-429B-801F-3E4A564F3EA8}">
+                    <File Id="fil8533D8FDF4F2139DC58E8DE8A336CF92" KeyPath="yes" Source="$(var.AppSourceDir)\ru\WindowsFormsIntegration.resources.dll" />
+                </Component>
+            </Directory>
+            <Directory Id="dir58E8247E2885C01898CAD009F9EFD8BA" Name="runtimes">
+                <Directory Id="dirFF6AADC4B618984E1542CDA5FCBD7BB1" Name="win-arm64">
+                    <Directory Id="dir65EC979D52EB501E3A656AA03EE4F2F5" Name="native">
+                        <Component Id="cmpAA1177B16890BF04C945489DAB0B96FC" Guid="{2CCFA782-2E02-4666-B69F-BC9D49BB0F48}">
+                            <File Id="fil368395F62C1D2FD73C45BA75D2A32F1D" KeyPath="yes" Source="$(var.AppSourceDir)\runtimes\win-arm64\native\WebView2Loader.dll" />
+                        </Component>
+                    </Directory>
+                </Directory>
+                <Directory Id="dirB9C75524282911E40C3C964A8836A714" Name="win-x64">
+                    <Directory Id="dir1F9DF9DD2FB29AE2942604FAC206D5C4" Name="native">
+                        <Component Id="cmpB9D685AE58FEB3A95799FCF678486AA2" Guid="{D558827C-8D02-44FC-8804-5A99EEB4CFAE}">
+                            <File Id="filDDB8C2AF8533464741631FC635DF1F70" KeyPath="yes" Source="$(var.AppSourceDir)\runtimes\win-x64\native\WebView2Loader.dll" />
+                        </Component>
+                    </Directory>
+                </Directory>
+                <Directory Id="dir92F336DAA82E5A629052407A3F87EF27" Name="win-x86">
+                    <Directory Id="dir2B43AAE918D399CEF13EC6CBA2D3D5EA" Name="native">
+                        <Component Id="cmp4F7DF7219262D6FC5265D99235D5A68A" Guid="{C503FA16-50F3-4D24-8ACD-E4ED67F71F13}">
+                            <File Id="filCB5B16D1774F1A284B9490C5CB978E18" KeyPath="yes" Source="$(var.AppSourceDir)\runtimes\win-x86\native\WebView2Loader.dll" />
+                        </Component>
+                    </Directory>
+                </Directory>
+            </Directory>
+            <Directory Id="dirE562A4656FE03253EA39D17E8127BA05" Name="tr">
+                <Component Id="cmpFA2D3F62E7F513071E4E0226D955EAD2" Guid="{5DE79FE7-EAB6-4BB4-9338-F8E20891561A}">
+                    <File Id="filFC38C9452EC457D8E42CE8C6536CAADB" KeyPath="yes" Source="$(var.AppSourceDir)\tr\Microsoft.VisualBasic.Forms.resources.dll" />
+                </Component>
+                <Component Id="cmp901EF65F12318B5FF9D4615652DEBE60" Guid="{F87DD4C8-65D2-409A-8FDD-927AD50A9A70}">
+                    <File Id="fil0C986D74F46F98111E674B2ED79E19B7" KeyPath="yes" Source="$(var.AppSourceDir)\tr\PresentationCore.resources.dll" />
+                </Component>
+                <Component Id="cmpB8E31A78FF287E3F97D97C7C9DB84030" Guid="{BACD3D9F-F605-4EE6-917A-B21A0750ED0C}">
+                    <File Id="fil590F64A675115D280B9E6765E211C6D7" KeyPath="yes" Source="$(var.AppSourceDir)\tr\PresentationFramework.resources.dll" />
+                </Component>
+                <Component Id="cmpC83DD667884E482F5FF99A584932470F" Guid="{602DCA96-7883-49E2-A15D-3D818FB4FFFF}">
+                    <File Id="filB1B0D4153BD62E43370C2CA186F1D712" KeyPath="yes" Source="$(var.AppSourceDir)\tr\PresentationUI.resources.dll" />
+                </Component>
+                <Component Id="cmp70770BB916AC24F1E7523E1AAC8CE0EE" Guid="{97B8BB5D-CD90-481D-B48A-8FA63DFCC985}">
+                    <File Id="fil0F0C1428E422E300D38DD7278213A05A" KeyPath="yes" Source="$(var.AppSourceDir)\tr\ReachFramework.resources.dll" />
+                </Component>
+                <Component Id="cmpE71EF3A51D1D56CBB688D5DA11354E68" Guid="{8E549A31-6567-457B-8D15-AEA6A6806736}">
+                    <File Id="fil4A6947DE99688D625DA0D614BED6687B" KeyPath="yes" Source="$(var.AppSourceDir)\tr\System.Windows.Controls.Ribbon.resources.dll" />
+                </Component>
+                <Component Id="cmp94107F577E9843DA332635FB9CF44E25" Guid="{C0326C7B-B994-47EB-8151-339DD798E40A}">
+                    <File Id="fil2DA0F1072ADCA69A87ACF345B6E11D2A" KeyPath="yes" Source="$(var.AppSourceDir)\tr\System.Windows.Forms.Design.resources.dll" />
+                </Component>
+                <Component Id="cmp067B4FE35B7A75681AAFCBD62C317050" Guid="{162346D7-A905-4F99-8164-7C0F9A471D04}">
+                    <File Id="fil39B5F2414C9980FD29802E885C16FD5F" KeyPath="yes" Source="$(var.AppSourceDir)\tr\System.Windows.Forms.Primitives.resources.dll" />
+                </Component>
+                <Component Id="cmp27BBA57B2C3238D0FB2D96891CDED944" Guid="{EC933AC6-4FB8-4E91-8ABF-6BD50BB9B256}">
+                    <File Id="fil37648B146BBCD020D27CC2928C468B79" KeyPath="yes" Source="$(var.AppSourceDir)\tr\System.Windows.Forms.resources.dll" />
+                </Component>
+                <Component Id="cmp63EB9DFC9F886F48D063F19ACEDBC2E2" Guid="{A6EBE5D3-29E4-4A89-A3F9-134FBD9B796E}">
+                    <File Id="fil956CCED2B2FF6627ED03337DA57FDD4B" KeyPath="yes" Source="$(var.AppSourceDir)\tr\System.Windows.Input.Manipulations.resources.dll" />
+                </Component>
+                <Component Id="cmpF8AC6355B94F42A30EAC9292C7CD0B13" Guid="{7CAA5DB1-9E30-41A5-86FB-CF8AFFB3A1D6}">
+                    <File Id="filF5177310E4427126525FDAE47EADD44D" KeyPath="yes" Source="$(var.AppSourceDir)\tr\System.Xaml.resources.dll" />
+                </Component>
+                <Component Id="cmp4CAF2319D7E9D1E72F144F233F926FBC" Guid="{D8E13371-39D9-474F-8F62-42627BE21C97}">
+                    <File Id="fil339590A2495F151E91DA3F685BAA7D75" KeyPath="yes" Source="$(var.AppSourceDir)\tr\UIAutomationClient.resources.dll" />
+                </Component>
+                <Component Id="cmp476777C3FE6677D6D8C49BDCC385FF85" Guid="{AC0506B0-666D-4FDF-9F84-7B9D5FB5B732}">
+                    <File Id="filC88CCEFF8B313469B7F47E094529AAAC" KeyPath="yes" Source="$(var.AppSourceDir)\tr\UIAutomationClientSideProviders.resources.dll" />
+                </Component>
+                <Component Id="cmp3BEF03A77D612CBE85F0764832654CCE" Guid="{EDD7F1B6-5CBF-4875-B687-1BE45BC6367A}">
+                    <File Id="fil78ADCCCBA071A2AFA8AA63FAD17DA838" KeyPath="yes" Source="$(var.AppSourceDir)\tr\UIAutomationProvider.resources.dll" />
+                </Component>
+                <Component Id="cmp975EA1BDED74235FC6C8E2037986EBC2" Guid="{9BBA444D-0F9A-494A-A406-69F70BD1345F}">
+                    <File Id="fil921BBF21BB07F491F040A3DBD414395A" KeyPath="yes" Source="$(var.AppSourceDir)\tr\UIAutomationTypes.resources.dll" />
+                </Component>
+                <Component Id="cmp7D64BCA17E701982E0EF5E056E5E551D" Guid="{6D4A45F2-7428-4B0C-88BE-C450D9964A6C}">
+                    <File Id="fil325F7CEFBBFB9BBA659C7C2DD166AF2D" KeyPath="yes" Source="$(var.AppSourceDir)\tr\WindowsBase.resources.dll" />
+                </Component>
+                <Component Id="cmp491A5B8678D65507096F7C68E6B3EE88" Guid="{A0D3FC43-D4A7-4AA6-B8F9-125454C79D61}">
+                    <File Id="fil9D1AA1E170C1D447E91EB93FF5AD8BBB" KeyPath="yes" Source="$(var.AppSourceDir)\tr\WindowsFormsIntegration.resources.dll" />
+                </Component>
+            </Directory>
+            <Directory Id="dirB58CDC261B732FBB93FA11A679E0776A" Name="ui">
+                <Directory Id="dir684E9E804193CC8EB267003B085B9862" Name="dist">
+                    <Component Id="cmp2E1F88AF4A933256B7EF1E1DAF108B15" Guid="{3484CA77-EA0A-4C8E-BB3F-20FB9ED01CDA}">
+                        <File Id="filE7E024F2893377793D3F92F79D1BB643" KeyPath="yes" Source="$(var.AppSourceDir)\ui\dist\icon-comanda.ico" />
+                    </Component>
+                    <Component Id="cmp665D1E3D70DC1686EC91D7E85578DD6D" Guid="{BA33F36E-C84E-4339-A319-19FFE793A33F}">
+                        <File Id="fil5DC4E4A1074C72DBABD6B131BC706B57" KeyPath="yes" Source="$(var.AppSourceDir)\ui\dist\index.html" />
+                    </Component>
+                    <Directory Id="dirAE2B2D989F610944A79DCC17FBFB2970" Name="assets">
+                        <Component Id="cmp5A9A82977007A359264F7CE48206C141" Guid="{9F563E81-BA0B-4C6A-89FD-2EB9086DE616}">
+                <File Id="fil1221EFF3C2B86D95E55D893E22C22CDA" KeyPath="yes" Source="$(var.AppSourceDir)\ui\dist\assets\index.css" />
+                        </Component>
+
+                        <Component Id="cmp1EB77FF1A36DD11A8734DF0ACAC201CE" Guid="{070EC6B1-AEED-409C-940E-04526D27EFDE}">
+                <File Id="fil7E562EAF13914BBBA3A37FC6C7064C4B" KeyPath="yes" Source="$(var.AppSourceDir)\ui\dist\assets\index.js" />
+                        </Component>
+                    </Directory>
+                </Directory>
+            </Directory>
+            <Directory Id="dir4A8DD77DBC79775EC39CACBC8AA06107" Name="zh-Hans">
+                <Component Id="cmpB462DC79860C0949DAC4A531BA5A688A" Guid="{DF5ED83A-7FA6-457A-A6E0-0E9980B680D1}">
+                    <File Id="filD1AD47059B93F1821E770A5E5B5CF5FB" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hans\Microsoft.VisualBasic.Forms.resources.dll" />
+                </Component>
+                <Component Id="cmpA31D5FE2F3B997531BF836D3F79B582F" Guid="{BCCAE31C-4D65-4255-839A-78691EB96598}">
+                    <File Id="fil791B75A6246AC381A694503B41B43684" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hans\PresentationCore.resources.dll" />
+                </Component>
+                <Component Id="cmpC224A7DE7B681B58A73CF6855E233061" Guid="{6DC917F2-6342-4707-9031-475CA9BCC44A}">
+                    <File Id="filA7651504FAEADDEA36EE04453FD4E87D" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hans\PresentationFramework.resources.dll" />
+                </Component>
+                <Component Id="cmpAE67184FD10CD77E97C5727A0A288158" Guid="{10A10B60-465E-41FA-9478-4A973A0CEBFE}">
+                    <File Id="fil9CF4E5592ED7EF028B7C60BEF67E486A" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hans\PresentationUI.resources.dll" />
+                </Component>
+                <Component Id="cmpB88E977DF445D7891289F9CC03E3EEBF" Guid="{913EA2E7-EFFB-45E1-A190-75547610DD2A}">
+                    <File Id="filF870785CC2D2882B3E4EB9D27921EBA1" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hans\ReachFramework.resources.dll" />
+                </Component>
+                <Component Id="cmp1E58678498E141F8F4A7E45AC7F70633" Guid="{07E77D88-0427-44E4-B8D2-6945135CB8A5}">
+                    <File Id="fil21996576DD2B2647512ACBE9F11E4A55" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hans\System.Windows.Controls.Ribbon.resources.dll" />
+                </Component>
+                <Component Id="cmpA1A5EE275FF8D54F75FF0DE81647CAAF" Guid="{B4216E36-862B-4FB3-9871-76A4A281731C}">
+                    <File Id="fil116EB3EB1F95D5E377DDBCC1E27DD539" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hans\System.Windows.Forms.Design.resources.dll" />
+                </Component>
+                <Component Id="cmp9A5FBB295A36F6BA7C259E96388A3AE0" Guid="{1CC1CED4-BB50-41FA-9FFF-25AD17B73D1E}">
+                    <File Id="fil6A26C7D2558AA5855663ED3171EF0F5B" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hans\System.Windows.Forms.Primitives.resources.dll" />
+                </Component>
+                <Component Id="cmp3E7F51266CA55E692F93473966534BC6" Guid="{D5992992-CAFE-4B28-8B42-5717EDC64675}">
+                    <File Id="fil2054531141292A2212EE59D3BC3054F9" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hans\System.Windows.Forms.resources.dll" />
+                </Component>
+                <Component Id="cmp6DDD6AB75A2CDB8B3B32C72AC4F8F4F5" Guid="{540A8B9C-1084-47D9-A61B-2F9C96335C4D}">
+                    <File Id="fil80EC1A9441A9FAFF22F8E722FF7E5570" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hans\System.Windows.Input.Manipulations.resources.dll" />
+                </Component>
+                <Component Id="cmp2F33F0FB30316D9FFCA7FCD5D947871C" Guid="{6F43A826-513D-401F-A193-1446341765B3}">
+                    <File Id="fil3FC0133F10F01C62F559F84C0ABA1283" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hans\System.Xaml.resources.dll" />
+                </Component>
+                <Component Id="cmp3FFB04A4A13302FBE4D146AED52CA575" Guid="{42A55A6B-01D7-4989-A415-2FACBDBD9370}">
+                    <File Id="fil682109A0F9F6B063F0D2AE881FC2F4BD" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hans\UIAutomationClient.resources.dll" />
+                </Component>
+                <Component Id="cmp10AC2D927533C7AD0C42DB23DDB796E1" Guid="{14A347BB-0090-4FE5-992C-C32B5E7AB152}">
+                    <File Id="fil86A296F447F9D2C5C0817CE6EF0F9970" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hans\UIAutomationClientSideProviders.resources.dll" />
+                </Component>
+                <Component Id="cmp90AB0B849FBF6766B7B8EF7E046A4A01" Guid="{2A6E419C-D23A-45DF-8B22-064E6BF644E3}">
+                    <File Id="fil046414815D2FDD610E4CD83930032437" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hans\UIAutomationProvider.resources.dll" />
+                </Component>
+                <Component Id="cmp968AAF586C237BCBD54447C77696D822" Guid="{69CB41EA-9CB4-4D04-8269-A1968F53B384}">
+                    <File Id="fil2586ABE1E00B73ED411025326023165E" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hans\UIAutomationTypes.resources.dll" />
+                </Component>
+                <Component Id="cmp0CD41DBB88FA7325E16B8AAF88565777" Guid="{6FAB773A-A8F8-46D9-A128-7C9AD1015A4D}">
+                    <File Id="fil7893E8AFD090DAADEC07924FC9F416D9" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hans\WindowsBase.resources.dll" />
+                </Component>
+                <Component Id="cmp249425C4AEEDC47693AA5390214A03BA" Guid="{D973F02F-3BDA-409D-8D40-FAE75C2D3676}">
+                    <File Id="filAE4EC20BB74B0A7914568D171C9E1695" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hans\WindowsFormsIntegration.resources.dll" />
+                </Component>
+            </Directory>
+            <Directory Id="dir083BC4C92455CD933FA93376E7459C85" Name="zh-Hant">
+                <Component Id="cmp9A3A0106F32CEF5956B1966B61E20A43" Guid="{DF255E46-191C-4AA4-A7C6-1261920E6BA2}">
+                    <File Id="filFE1CF4058DCF8CAF23FBFF6F060C95BE" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hant\Microsoft.VisualBasic.Forms.resources.dll" />
+                </Component>
+                <Component Id="cmp490FE357FE43FD118BC8BA5F43B714C6" Guid="{4E6C7358-8A72-45C1-A251-90C8AFB0240C}">
+                    <File Id="fil2158AC8E8B532D330229F79A2C98C34C" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hant\PresentationCore.resources.dll" />
+                </Component>
+                <Component Id="cmp96A22611074DC804DB12BE620D3574A0" Guid="{1A8D1793-79DB-4190-9246-AE4A7685F05C}">
+                    <File Id="fil8EAFD86E700024DC55AC49097F5BB71E" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hant\PresentationFramework.resources.dll" />
+                </Component>
+                <Component Id="cmpD6017C843F8CE9B32DDCFC74702F4D00" Guid="{DAD3E27C-BC35-4F82-AF69-5C626D3D3D43}">
+                    <File Id="filC3FDB310BB6A1C741810BC1897260DD9" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hant\PresentationUI.resources.dll" />
+                </Component>
+                <Component Id="cmpCFA389B7BF6CB765703F06A5E2AD4A71" Guid="{7757F049-67FF-4AEF-933E-653FE2B9F154}">
+                    <File Id="fil289E9A982980C481AE688B4564D38497" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hant\ReachFramework.resources.dll" />
+                </Component>
+                <Component Id="cmpBA389ADD693BADC083B669D6C519DB46" Guid="{A0BE02E1-86A0-4DD8-8729-FB8E963D33DC}">
+                    <File Id="filA17BF8E40F33F73E7AF8BBFCDBD5F219" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hant\System.Windows.Controls.Ribbon.resources.dll" />
+                </Component>
+                <Component Id="cmpE07270E1670A44FC6DECED60AD66DBC0" Guid="{E99A1595-041F-40E2-BAD8-FF454D6FF359}">
+                    <File Id="fil8CBD459B027558944D07EBD3C44C8527" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hant\System.Windows.Forms.Design.resources.dll" />
+                </Component>
+                <Component Id="cmp633C52FCBF76D104F2A893F5AD8B91C1" Guid="{F9A35455-60C4-46C6-B48C-5DE311E714DC}">
+                    <File Id="filF09B19723F95B26EEAEA531BC2CACB76" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hant\System.Windows.Forms.Primitives.resources.dll" />
+                </Component>
+                <Component Id="cmp0B0A9CA7795916976A7BE911E2184CF5" Guid="{272095B6-DB4C-43F8-BC78-812855E89306}">
+                    <File Id="filF060FDD45F3A12427DEC08ECA3E5D3F6" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hant\System.Windows.Forms.resources.dll" />
+                </Component>
+                <Component Id="cmp6EF8E44ACF773462E22082CCD151D8CD" Guid="{A36E5B65-3802-4790-BBB4-45A76432BB3E}">
+                    <File Id="fil25096116194EC7912E1939E53FC90BE2" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hant\System.Windows.Input.Manipulations.resources.dll" />
+                </Component>
+                <Component Id="cmp1FD59AA796BFAE5BFF7E7B9DA8AB37A1" Guid="{E37A3265-E685-4C19-9C43-0974225D7D2B}">
+                    <File Id="fil5754EDA2BF0AFA4A00424794F6BF8B39" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hant\System.Xaml.resources.dll" />
+                </Component>
+                <Component Id="cmp2AB81F64D9BF90EE3B4EC669930FC525" Guid="{4D496640-D0DA-40D8-8B3D-8B9F24EA5100}">
+                    <File Id="fil1DCB481362913A94D8DE0CF0E84C7C1A" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hant\UIAutomationClient.resources.dll" />
+                </Component>
+                <Component Id="cmp303DE0B4250742CF7741C7BB8BBFB954" Guid="{B19F590F-7257-4797-992B-1ED28EFBED46}">
+                    <File Id="fil5BD059D9042E84898035464842CC0EAE" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hant\UIAutomationClientSideProviders.resources.dll" />
+                </Component>
+                <Component Id="cmpCAA77BE83FC24E81A0B09078EDE005E8" Guid="{E67612A3-41C0-4CAE-A207-C3288B9603BE}">
+                    <File Id="fil2821B63F0111F4BBDB364169305CA93D" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hant\UIAutomationProvider.resources.dll" />
+                </Component>
+                <Component Id="cmpC585F79F64D5694F0B580E7E098A64E7" Guid="{36911991-7FAD-4148-ACD4-2695FD2A0F9D}">
+                    <File Id="filA4706E44374F9BCE4E52A99F1D13359C" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hant\UIAutomationTypes.resources.dll" />
+                </Component>
+                <Component Id="cmp9D56BFCA373FBCC67D378ABD9C416734" Guid="{9965A4FD-5832-4447-BB13-9B01C68E802A}">
+                    <File Id="fil18937AACBC90D46D45DA4A1DD9261719" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hant\WindowsBase.resources.dll" />
+                </Component>
+                <Component Id="cmpCE6386A65FBEED097DEE52121B0CBE8C" Guid="{CFE19821-3A58-4277-93D0-7885CCF85B60}">
+                    <File Id="fil7A6BC2BD67947BFBE5958FDDE801A9F9" KeyPath="yes" Source="$(var.AppSourceDir)\zh-Hant\WindowsFormsIntegration.resources.dll" />
+                </Component>
+            </Directory>
+        </DirectoryRef>
+    </Fragment>
+    <Fragment>
+        <ComponentGroup Id="AppFilesGroup">
+            <ComponentRef Id="cmp2D5D0706F016AA20825C868A7DBC7634" />
+            <ComponentRef Id="cmp7CB5C4598F0E4808F3C3BDC5B2D29580" />
+            <ComponentRef Id="cmp4FD0997C338542D825893A7B99BCB1EF" />
+            <ComponentRef Id="cmpE00477B415329286FE148147DBBB8D97" />
+            <ComponentRef Id="cmp170DFF239B610B0ACA2229119DEA678E" />
+            <ComponentRef Id="cmp4608A1A7574EB183B0775602A5B64BDD" />
+            <ComponentRef Id="cmp365038975CF7ECD389FA3E754ECBC182" />
+            <ComponentRef Id="cmp95771AE14D2E59BF0389B12D0CF9A952" />
+            <ComponentRef Id="cmp170C3E39633B38312FCC8040A359C527" />
+            <ComponentRef Id="cmp634EA194D09C6AE7A4E227C1151D3AB0" />
+            <ComponentRef Id="cmp1FAC008E6AA14459AD5390EB28F23EFE" />
+            <ComponentRef Id="cmpCDA382E0F76D6A7D9FE703F14C8A2D62" />
+            <ComponentRef Id="cmp63C170ACC5D9139D96E32073358D1BE1" />
+            <ComponentRef Id="cmpC8D84524EA3808AF29E9A098AF886DF5" />
+            <ComponentRef Id="cmpD51C7DCAA0760E3A269231CFA7A989BF" />
+            <ComponentRef Id="cmp2257790539B8870843640B5857727F5B" />
+            <ComponentRef Id="cmpC9CE6FD0F9E9DFB943DBB4F09D32F05A" />
+            <ComponentRef Id="cmp4B6065E0A17CF05299642017B84D7228" />
+            <ComponentRef Id="cmp8EC381C8860EA0402AE3BBCE36881CD6" />
+            <ComponentRef Id="cmp31C9A362EFEB77E9A39782026B90E97C" />
+            <ComponentRef Id="cmp2545264809647B4FC042387DD385A3D8" />
+            <ComponentRef Id="cmp57D856C08E480EBC080FF86FAEB1DDA3" />
+            <ComponentRef Id="cmpA9C0A5064C7652736B794F30EB0F0482" />
+            <ComponentRef Id="cmp39AA4117FE66423F7F7B55B38D21DDEB" />
+            <ComponentRef Id="cmpD629F351794BCD7B907DBFED11EC5D28" />
+            <ComponentRef Id="cmp52904F0CB40D279B8F2C7E92B0EFE70C" />
+            <ComponentRef Id="cmp0C051A17C01ED8AB5F70EF67C876BF4A" />
+            <ComponentRef Id="cmpC089979D7EDD0520871FCF59E4512F6A" />
+            <ComponentRef Id="cmp0D68E449059BB44DFA1E9415801CF702" />
+            <ComponentRef Id="cmp3E4F3E4686A9B425B5812E5171CCDEEF" />
+            <ComponentRef Id="cmp16861E24C897764CA922EC062BA74EC9" />
+            <ComponentRef Id="cmpE35DDB3C925C83E74C7DAAE6FEA6C156" />
+            <ComponentRef Id="cmp5EFD30D18199F8EBB3A70655003C2811" />
+            <ComponentRef Id="cmpA5ABEAD31F33B1E5825EC6F159ABFB0F" />
+            <ComponentRef Id="cmp5D6845991403E371A015DF7EBDF71F13" />
+            <ComponentRef Id="cmp57B8361D25AD503DC733F4039E5A38B0" />
+            <ComponentRef Id="cmp4D4C3BE9ABFC90296616E0CBBDDB0013" />
+            <ComponentRef Id="cmp2D22C362F8F0B3B68D8A335DB9874738" />
+            <ComponentRef Id="cmp2331B7D07912805FDD8E30EBA7274C0A" />
+            <ComponentRef Id="cmp6C5C75A1EB25A58B7EE5C14FF8B883BE" />
+            <ComponentRef Id="cmp5A677DC63451E2A03AA3CF111F3755D7" />
+            <ComponentRef Id="cmpC8AB12219BD59966EF75C3F9A49693E8" />
+            <ComponentRef Id="cmp8424A1D10D000CC5393D351824712747" />
+            <ComponentRef Id="cmpB20C1C8085E3262E6F9047BFF35650FB" />
+            <ComponentRef Id="cmpB8EC6350231D3163DF3846C1341D2943" />
+            <ComponentRef Id="cmpFCB429770A4785176BCD93FB5439164B" />
+            <ComponentRef Id="cmpA87A4DD223F27627CF392437583BE820" />
+            <ComponentRef Id="cmp6C5D1A622B2F754CA995D75A3008C6C4" />
+            <ComponentRef Id="cmp9F58C57B47357E9EEBD150E82797701E" />
+            <ComponentRef Id="cmp102DF4543D616708AFFB03FE0D33E9FD" />
+            <ComponentRef Id="cmpD35700D8C571FEF1A77808FF569CC454" />
+            <ComponentRef Id="cmp81D7D2F46BB8DF704BA72617D1E600EF" />
+            <ComponentRef Id="cmpAAD5497968A7B8FFCB626EB296EB0E32" />
+            <ComponentRef Id="cmpD9D2AA3C9EEDF60DA5590A0295DA82BF" />
+            <ComponentRef Id="cmp5C49F5914B0668CB6DFDBB8DECA56D57" />
+            <ComponentRef Id="cmp74A2C73F11C177073B0A672936A0D5EB" />
+            <ComponentRef Id="cmp7B3BBC888D4DF1B1354F1A92E5FB7F8C" />
+            <ComponentRef Id="cmpAAB5876A9EC6AB471F9CD11B084D4785" />
+            <ComponentRef Id="cmp539EB192BE11EA8C5B17EFB0CC1DDCEB" />
+            <ComponentRef Id="cmp49818C715FF04B8E95F7B53BDDD323EF" />
+            <ComponentRef Id="cmpE78757BD03463E74652C32CEEAB79A64" />
+            <ComponentRef Id="cmp5BF82A49794EF8CA80B3603A0E77FC35" />
+            <ComponentRef Id="cmpA748C45814948C0E47F0962CF5A9E2C5" />
+            <ComponentRef Id="cmp627F95934DFE8795F8708045A2120F23" />
+            <ComponentRef Id="cmp602E8F2B93FE6578A846F762EC68A1D9" />
+            <ComponentRef Id="cmp3DA1940FB9C385E5772FD6B27D952566" />
+            <ComponentRef Id="cmp969F6EDF2594F3809D7A716387BF8894" />
+            <ComponentRef Id="cmp1340CAF41213E899D78462CF580BF2AD" />
+            <ComponentRef Id="cmp4CA8A8377EC5F30AF1C8BF2ABE2B916B" />
+            <ComponentRef Id="cmp86FA15ED6758AB64222C7B872722AE2A" />
+            <ComponentRef Id="cmp9556FA278AFE7EC69B499286701C47DD" />
+            <ComponentRef Id="cmp912EE5CA7F0C138422055A3D0C240C38" />
+            <ComponentRef Id="cmp9DD02050EE6C7C34C1B0689DE491114C" />
+            <ComponentRef Id="cmp0E07B6458918A72AFC17E557DDF86BE9" />
+            <ComponentRef Id="cmp9CD588F7BA24625E3D5679886E12AD98" />
+            <ComponentRef Id="cmp89F5F904B3CAF843A281A5A84D668E1E" />
+            <ComponentRef Id="cmpF656F8D927B22EBD6310E5C903B7AD2F" />
+            <ComponentRef Id="cmp1A01EFD00F1DAF10CE06F8196357F24C" />
+            <ComponentRef Id="cmpD30DFAE51C0943BAFB7AC75897513137" />
+            <ComponentRef Id="cmp5C82A05FA23F935F2AF47CD1A8E11EF5" />
+            <ComponentRef Id="cmp5CB380A0CF7ECBE64C12C4F1CBA72184" />
+            <ComponentRef Id="cmp6E52B5B284A5C6D04DFDDC4BC01C9D04" />
+            <ComponentRef Id="cmp7FFA1CFB45EDA1442E42E34E1F3DB27E" />
+            <ComponentRef Id="cmp22B8A868CE2DD329BE70F085D1D45887" />
+            <ComponentRef Id="cmp18D7BFB3BE8790A76D7469ACDB6FF184" />
+            <ComponentRef Id="cmp16EF400B22B4D8375CD56E7168F49BBB" />
+            <ComponentRef Id="cmpE722E076AB8486E4A4F24B01268787A2" />
+            <ComponentRef Id="cmp28DA583D03D243568B9E8D67E28DC03E" />
+            <ComponentRef Id="cmpB9F3CB2FB0B2EEB6AA4160DE09C0BF47" />
+            <ComponentRef Id="cmp7E39F1A13DA5F3678F3102B85106204A" />
+            <ComponentRef Id="cmp28698F3E40E97D0D04ED87AE917B13C7" />
+            <ComponentRef Id="cmpD23621427F9427EADECDFB75824E8F4E" />
+            <ComponentRef Id="cmpB3E27F13800A8FF984F132723F98897C" />
+            <ComponentRef Id="cmp36E12B3A84F72D19A05AB3898848297D" />
+            <ComponentRef Id="cmp167D1C5C6A974604FBBFEDD39E2FDF84" />
+            <ComponentRef Id="cmpBDFBFA929E7957E9AB4B89B1C6BBCD7A" />
+            <ComponentRef Id="cmp804ACD73DC5E4AF51ACF260299491EAE" />
+            <ComponentRef Id="cmpAD5C11A981D4344E85B848FADA08BC7A" />
+            <ComponentRef Id="cmpDF0E8DFC3FD3541C5F2C09C32EB47D43" />
+            <ComponentRef Id="cmp08EBD8C605FF27A4F0FCEC5A1317087B" />
+            <ComponentRef Id="cmp47173B07C3D27FE9CEEE39525BDCF466" />
+            <ComponentRef Id="cmpB2383A108F34A58E0B95F9E4A6C11472" />
+            <ComponentRef Id="cmp08477E3E9CCCB3373C6D6B557560F00D" />
+            <ComponentRef Id="cmpA142100C3F0BB7810ABB24189CCE1D0D" />
+            <ComponentRef Id="cmp3FBAA4F0E15CB461BBF307C1077AE778" />
+            <ComponentRef Id="cmpE3B9CABC29ECC797FC7DFF8F5FC6CCD8" />
+            <ComponentRef Id="cmpF2CFC77F0487C42E6C597124620175D0" />
+            <ComponentRef Id="cmp38992D30F99BD043E10383498A731822" />
+            <ComponentRef Id="cmp2ECBD4EE80FB56B111EAB04A7922F75E" />
+            <ComponentRef Id="cmp5E152418F44B197588C8F9A4DDF04671" />
+            <ComponentRef Id="cmpC8D343DED6ECA227B78780388C7AA77C" />
+            <ComponentRef Id="cmp785C51A2B2F1C4486FAD12D454C0C3B7" />
+            <ComponentRef Id="cmp57F33226B51BF05A1717A63532A95DF9" />
+            <ComponentRef Id="cmpD40621D43FCB57C24FE91D5292CDCA60" />
+            <ComponentRef Id="cmp06E205989506C503C7B11F6FE4B449C6" />
+            <ComponentRef Id="cmp6FB68A3D94F72D93B83F617A34391D43" />
+            <ComponentRef Id="cmp2BF489548413875B5E6C82837FCD954F" />
+            <ComponentRef Id="cmp1AB9ED2F24CD7F4C14BBC93CA838C6B0" />
+            <ComponentRef Id="cmpC96839737F0D0575D352C1AE13A73E26" />
+            <ComponentRef Id="cmp43533F1C6D869598C6A682154C94696E" />
+            <ComponentRef Id="cmpBEA123016451982E36F3B409E9D6426F" />
+            <ComponentRef Id="cmp27E36B7C8DB5461A9579366D20E5DD16" />
+            <ComponentRef Id="cmpC2D1864013DD0BCBA830EE1028C6B904" />
+            <ComponentRef Id="cmp183D1A43C4BEFEBCA439AD7D937EB769" />
+            <ComponentRef Id="cmpB23C66A8B8F46E3F568C19DFB6A6E1A4" />
+            <ComponentRef Id="cmp5338A7F671CC8A6B5D8355578A8A889A" />
+            <ComponentRef Id="cmpC0FA693A1C79F59FC93C10CFD37D42F2" />
+            <ComponentRef Id="cmpE2761380A2AA89636D5B95A135451B7F" />
+            <ComponentRef Id="cmp1C1E90C62AB1B0C4B75A0C8670A93BF5" />
+            <ComponentRef Id="cmpA89B897A857FCF03B6B2373DF3AC3D44" />
+            <ComponentRef Id="cmp642ED5B0D0BD1F16347D1310992C55A0" />
+            <ComponentRef Id="cmp40CE537659009D03264914C9BC03C3C4" />
+            <ComponentRef Id="cmpBA5ABAFBBC1B2CC2232B3287ABE89965" />
+            <ComponentRef Id="cmpB31E9D69845EB98C886823E55EFDA200" />
+            <ComponentRef Id="cmpC782B77AEA5E798D1EE668908BCE5744" />
+            <ComponentRef Id="cmpD4922FF7B4D84282C79B36D11AD019F5" />
+            <ComponentRef Id="cmp8487DBCD10F6EA164525782F92DE4F4F" />
+            <ComponentRef Id="cmpA79F27EC312D0A6A5E914E2D5E6EAAFB" />
+            <ComponentRef Id="cmp8E66472F03923A37D938729AEED0ABF6" />
+            <ComponentRef Id="cmp7F3C257977DAD545E41C24AEEBA5F3D7" />
+            <ComponentRef Id="cmpEF26CE841340E6A3601D4FBE61613420" />
+            <ComponentRef Id="cmp1F98307E0E8546CD03283A275A109E29" />
+            <ComponentRef Id="cmp661DE9832C6188B3A05455224EB65C4A" />
+            <ComponentRef Id="cmp8E3852370BA1AE4CF400F39FCCDA03D6" />
+            <ComponentRef Id="cmp35FB771C91E6D09AC7AD31EA6BD82D48" />
+            <ComponentRef Id="cmp7B9C5D477298F95DFB96DD7F2A003544" />
+            <ComponentRef Id="cmpBD3081A75FFFB18E0F831CA90BB02A51" />
+            <ComponentRef Id="cmp2F42759F8BD7F5B6CDFE79371A61B5DD" />
+            <ComponentRef Id="cmp68954BEF36096052C3124B7F9EF02351" />
+            <ComponentRef Id="cmpA3D72A47568CFB72A8579DA365A9694A" />
+            <ComponentRef Id="cmp1012A53E20F9FB30F60F434224BB9BE9" />
+            <ComponentRef Id="cmp89AE5ECEB789ECF60BE6CC568D60B2F9" />
+            <ComponentRef Id="cmpF02258D9C1CDC79ADE6BED7D7E27B7F8" />
+            <ComponentRef Id="cmp1A53114B13A948D9546767911FF06440" />
+            <ComponentRef Id="cmp2DB01C2F4195AA81E62D885F63BE7641" />
+            <ComponentRef Id="cmp0EDB097376FBE0BE64756815576F1B61" />
+            <ComponentRef Id="cmp1BF66780B6F5DC544844F175D2217D45" />
+            <ComponentRef Id="cmpD2D406D08D2C2D891122355DB33D02D0" />
+            <ComponentRef Id="cmp1333ED3B16D8F8DA45E77A4CE5FCD880" />
+            <ComponentRef Id="cmpD96EF0310A9F4CDC867A29C92627C66F" />
+            <ComponentRef Id="cmpA232CC5CBB9F7FC0C83CBF6E9889AEA2" />
+            <ComponentRef Id="cmpB04DC6BD037C409C2E1ACEF4893EF6E0" />
+            <ComponentRef Id="cmp1BA496B8D1F481E17E4F9777D97E83A3" />
+            <ComponentRef Id="cmpE704E6B7F4208E4FA240D82240CB87CB" />
+            <ComponentRef Id="cmpBBE9705F8359FDCA711FD64D14D92D29" />
+            <ComponentRef Id="cmp2FF83375B57E90E070D5274FE375C377" />
+            <ComponentRef Id="cmp673F5FD19E1447A9E9517732D5099C50" />
+            <ComponentRef Id="cmp3196328A6B461FCF95D6C3A5A44720F2" />
+            <ComponentRef Id="cmp4A8A6A75A7C3928058FB8D71B03DECA5" />
+            <ComponentRef Id="cmp70FC17596CC6D6081664CEA3F1370618" />
+            <ComponentRef Id="cmp0D6DF42F2B6440373438F26D08393D7E" />
+            <ComponentRef Id="cmp9CA91C7958AD8878AF60199DC48CD573" />
+            <ComponentRef Id="cmpAFCF21A15F6EDA45A32D147050609285" />
+            <ComponentRef Id="cmpBC6ED153615307A014F39AD878C11A6F" />
+            <ComponentRef Id="cmp5535623A0957F12A580F2E0AE9AB7F24" />
+            <ComponentRef Id="cmp1F804D02F421408F7E20267C22EA6672" />
+            <ComponentRef Id="cmpC9E0DEEB7CF98154C06B2056C911EFFB" />
+            <ComponentRef Id="cmpDD067213D9C6C74C7DEE2A7AAB0FAEEC" />
+            <ComponentRef Id="cmp228299C8590103276A32562B29AD689C" />
+            <ComponentRef Id="cmp11FDD7837E3686618A8029176A611E38" />
+            <ComponentRef Id="cmp273A336F9060204061CFFE2BC86D0659" />
+            <ComponentRef Id="cmp53E46EBF44AF21F42A968A1F1DDABABF" />
+            <ComponentRef Id="cmpCCD6C0BE895B4EC8ED6FCEECB4A871C3" />
+            <ComponentRef Id="cmp9921162130C9C55FC54CDFEEDAB5C5C4" />
+            <ComponentRef Id="cmp41A90A30E3B6DE65B53B94DD925F5178" />
+            <ComponentRef Id="cmpD90C1CD2102284F981F3D046E35CA13E" />
+            <ComponentRef Id="cmp552DDD4A29039B8C3A99A908722A24F8" />
+            <ComponentRef Id="cmp844E0AB3F4C9BC342C04985D37DDFEB2" />
+            <ComponentRef Id="cmpA79A142FCEA412B1ABBD7BE954692F65" />
+            <ComponentRef Id="cmp184FC0E5FAD15B9D8278A9A58F76ABE4" />
+            <ComponentRef Id="cmpFF30060800C65B79967082C32327291C" />
+            <ComponentRef Id="cmp57EA072774F603C6027C2714CBDD71F1" />
+            <ComponentRef Id="cmp77638A88DFF018673C9539C4C63849F1" />
+            <ComponentRef Id="cmpC849B538754133FD3BF737C296B102F2" />
+            <ComponentRef Id="cmp29603EF04B0BDD3AB6C82CAA97838E8B" />
+            <ComponentRef Id="cmpA9787BFE4425DEDA95F9804E039493C7" />
+            <ComponentRef Id="cmp39CE60B301084AE368282EBF261464F0" />
+            <ComponentRef Id="cmp0136E6693E0DF16DBA25B9082AEA0615" />
+            <ComponentRef Id="cmp9D1519D872AF6E420B3F121C523F1D76" />
+            <ComponentRef Id="cmp5A1F20CF9AD2DA0DF26622F317779E8C" />
+            <ComponentRef Id="cmp95A37E8A028C851830744CDF1819488E" />
+            <ComponentRef Id="cmpDFFE618E8AC344E46858291F305EFC70" />
+            <ComponentRef Id="cmp5CC6136D6E2A90DE115411181360DDDC" />
+            <ComponentRef Id="cmp82F2DB94B35989B5500883F0A3BD8505" />
+            <ComponentRef Id="cmp98A131703008D3AC809721FE16EEAFF8" />
+            <ComponentRef Id="cmp2A096C150C80DB6CCD87D4C38C958489" />
+            <ComponentRef Id="cmp620839BF764CD7009FF89E1B0BD7B196" />
+            <ComponentRef Id="cmp150E466C3DC9FBED2C4CCA56AC064337" />
+            <ComponentRef Id="cmp3111300711520E1E5FE2933E642DA29F" />
+            <ComponentRef Id="cmp06F6E0D21752727B7ACAD0B512A6023D" />
+            <ComponentRef Id="cmp3874A45D344B330AFBCC3A8F554FA9E4" />
+            <ComponentRef Id="cmpB8A7E5BEDFB4B8D0CC7AF759CF02E85C" />
+            <ComponentRef Id="cmpA5817A2BB296EF3C39CAFA8A07CD6B59" />
+            <ComponentRef Id="cmp0B61CF5FB51B4607DDD38343361694DD" />
+            <ComponentRef Id="cmp8E8EA57B48D2BD63C9E8D3EC582861D3" />
+            <ComponentRef Id="cmp0184D18E528218AEE24F1BA5ADE5F6DE" />
+            <ComponentRef Id="cmpC0197A786E74E0C6CC67B1F2BF47A69D" />
+            <ComponentRef Id="cmp1847EF90CD4FF710D3FD7F535A04B4FF" />
+            <ComponentRef Id="cmp398D02F4C589AF2198F8B946CDE5C85B" />
+            <ComponentRef Id="cmp174FEA916F072AFEF2DC68827B08C208" />
+            <ComponentRef Id="cmpB3AE432D48BF3A5AB43C6DAF12AB454A" />
+            <ComponentRef Id="cmp9CBB1F7669BA2F45772EFFAF1C3C270D" />
+            <ComponentRef Id="cmpFB7FE4390A8C062AD58E42F7C37E1CBA" />
+            <ComponentRef Id="cmp152A2FECC9863B1FFDB0C5513DC288DD" />
+            <ComponentRef Id="cmp6677FF43E08DCC24B1D67EBAA25DABE0" />
+            <ComponentRef Id="cmp90147152125E2CB07AF519EFCC6BAF1E" />
+            <ComponentRef Id="cmp4F66696435AF52B4004244E4317C3A36" />
+            <ComponentRef Id="cmp3A99A623A71A716A198559E0C9D59400" />
+            <ComponentRef Id="cmp2C717DE28D044231C380B83FE5AD06E3" />
+            <ComponentRef Id="cmpA5774BD36A00FF5D107F46EB126528A3" />
+            <ComponentRef Id="cmpE63C0A565DB74BE08F23A9D610407413" />
+            <ComponentRef Id="cmpBA305A85CC1FB7CEDA79533FFAD1ABB9" />
+            <ComponentRef Id="cmp7A71D580195DAAACCB57D588C484657A" />
+            <ComponentRef Id="cmpAEC98FB71938FD4364565558EE776BD4" />
+            <ComponentRef Id="cmp2F196B9FB56CA647B83163A117E72477" />
+            <ComponentRef Id="cmpB046E91662B851417BED50DB5519E0D5" />
+            <ComponentRef Id="cmp48002070038C22EBABF3EDBE9ADAE940" />
+            <ComponentRef Id="cmp5FB637BA2371431470E636C06FA97276" />
+            <ComponentRef Id="cmp775F527A83138E850933BC79AFD0B26E" />
+            <ComponentRef Id="cmpD696A85C732F8F7C838398DD674B6BCE" />
+            <ComponentRef Id="cmp9730A019F71491B79BF94DB6F95AC72A" />
+            <ComponentRef Id="cmp6AB96EF9D9C17656DA180708DCCB46FC" />
+            <ComponentRef Id="cmpD98009700F9DCCB585336348A2CEBE64" />
+            <ComponentRef Id="cmp609A8E19837FA6F01FD6E99285544CEC" />
+            <ComponentRef Id="cmp93CA91D57F6251A2235F591E2C255B14" />
+            <ComponentRef Id="cmp381A6662B7BE775E2AD4E35F205D99D1" />
+            <ComponentRef Id="cmp57336CA638C7E423596479419F1908F1" />
+            <ComponentRef Id="cmp8B647EE9E403FBA68E5A3BA65BF324DF" />
+            <ComponentRef Id="cmp74AD17100EF04DA9E0B6DB1AFA6D8D5C" />
+            <ComponentRef Id="cmpAFCEDBC73E9FDA068971A20EDBE65C65" />
+            <ComponentRef Id="cmp0E5552011A4255B38A05F3407AD17D91" />
+            <ComponentRef Id="cmpDDAAD6797413B7B96573B11388F934E8" />
+            <ComponentRef Id="cmp6BA5886C12C916C3F0EF34E00FEEF361" />
+            <ComponentRef Id="cmp1E4357D9F189E6D5B80BEE033AF7F3DB" />
+            <ComponentRef Id="cmp6DD7EE08AAF19696AEF549DF5D491583" />
+            <ComponentRef Id="cmpDAA3391D8641EF11234B08CC2E598C87" />
+            <ComponentRef Id="cmp718BE03668C8935CC5955D24D4A44514" />
+            <ComponentRef Id="cmpF115E4FEBD6E5B33656C807D055137BF" />
+            <ComponentRef Id="cmpF87B9164E20216ADB2E193FDB040BB53" />
+            <ComponentRef Id="cmp269AFD7186FF621014B6CDE1D56B108E" />
+            <ComponentRef Id="cmp11E4F15C3D6F94E4115D85B6CF4FBB42" />
+            <ComponentRef Id="cmp1B0A33D4FA42DCDA9297B9C2B0F8ADC5" />
+            <ComponentRef Id="cmp7B4F3CEB5B186D987471CE031F55251A" />
+            <ComponentRef Id="cmpD8A95CE03AB3DEBC861B6D8D52A0B989" />
+            <ComponentRef Id="cmp42498A151C154FF6844383D76DA07BA5" />
+            <ComponentRef Id="cmpB93B73C13819DFBAB6ECE3413A4F51E8" />
+            <ComponentRef Id="cmpE185E07A33F9D95AF3BA9B3B81139336" />
+            <ComponentRef Id="cmp286C4AF3995EE9873D15766DB63CF002" />
+            <ComponentRef Id="cmp782584B6FE0BDE6C722E5D24AF166E59" />
+            <ComponentRef Id="cmpC750E138F6009DD1C4EBD4C6E8D5DD8A" />
+            <ComponentRef Id="cmp25416240DA66EBCF6D255040BC6C2BC8" />
+            <ComponentRef Id="cmpE9EFC936B5BB3D2C46656D156C24F98F" />
+            <ComponentRef Id="cmp023954657E9AAFFDAE9898467FB94DF0" />
+            <ComponentRef Id="cmp52EFCAA2BEFD514AD2953E58A2B08114" />
+            <ComponentRef Id="cmp700B8B0F769C88668D87F64C1EA09AA2" />
+            <ComponentRef Id="cmpF5B6944E3843414E1A2B379BF5A248F4" />
+            <ComponentRef Id="cmp35B5C53EE701DC9B205123634CD97610" />
+            <ComponentRef Id="cmp0030411F6F51718C6404313BA0B3F0FE" />
+            <ComponentRef Id="cmpBFF625724D48FC51EFADA8745CDDDA09" />
+            <ComponentRef Id="cmp599E6D7957AC5728E57DCFCDD3996110" />
+            <ComponentRef Id="cmp1F1EEF9C903E0C1CB8E3272A97000D6F" />
+            <ComponentRef Id="cmp31CBBE1D3B2602C595EBE0F47E9B2B5F" />
+            <ComponentRef Id="cmp0271C70E92FC0B2E2162A6D358D3ED8C" />
+            <ComponentRef Id="cmp9DA8E0ED89E47816F6610320825E6DC5" />
+            <ComponentRef Id="cmp26E244277430311A593E6AEB1CB6AF4C" />
+            <ComponentRef Id="cmp42E1D650BA53D1764629C435E950748E" />
+            <ComponentRef Id="cmp81C08836411C0064C170EC509D2BB964" />
+            <ComponentRef Id="cmpACFD9E2A532819F8DBA71C1A42152BD0" />
+            <ComponentRef Id="cmp1D5F2CA97AAADC663CD98DEA6AA18C23" />
+            <ComponentRef Id="cmpFA5B449628B7989AB366EBF995AB2CB0" />
+            <ComponentRef Id="cmpDB120789D5CEA228FB38047897DD826B" />
+            <ComponentRef Id="cmp286482AF8EAEB2AE8DB1F200CCE0BAEC" />
+            <ComponentRef Id="cmpA045116704EECAF5410DFFAAEEBC8437" />
+            <ComponentRef Id="cmp9A867E534C754D5E030392C88C6396F0" />
+            <ComponentRef Id="cmp64A02BD3C274EFBBD80447F0EE11442C" />
+            <ComponentRef Id="cmp00B8890CFC553C85157D8183FD87AD36" />
+            <ComponentRef Id="cmp8C44A3A6C34386D0942190E7C0F2F836" />
+            <ComponentRef Id="cmpB0E329BDAC217C2CE46C59415A91D48A" />
+            <ComponentRef Id="cmp667DF909675185C790BD0ADD1D147219" />
+            <ComponentRef Id="cmp722766FE6CA9DAB3640E09533C41F21B" />
+            <ComponentRef Id="cmp831DF690634ECE8136B664E043D6A90E" />
+            <ComponentRef Id="cmp7AA87307C45EC183DB338F8CE3CA3AF7" />
+            <ComponentRef Id="cmp45AFF8937A8C7CE3778179A8974CFF8E" />
+            <ComponentRef Id="cmpEA2C162974DAF1EB9844BE0CD7EC47CD" />
+            <ComponentRef Id="cmpACE3C7A1C1FCF1B0E42093B6E7B73FDF" />
+            <ComponentRef Id="cmp1BDAE695A75B5C2825D56D96666F53DD" />
+            <ComponentRef Id="cmpADC59946D425AF4B27D547425BAD35BF" />
+            <ComponentRef Id="cmp76CD5B6754F84F8AAA14473E275BBE62" />
+            <ComponentRef Id="cmpE1FDCECFF18DA0276B2DACC551CFA524" />
+            <ComponentRef Id="cmp6C04AD2D1DF67739647227063DCA97B4" />
+            <ComponentRef Id="cmp4EE20B538932A57BE938FBA080DEF9AF" />
+            <ComponentRef Id="cmp5D6549F7ED5EB338CA87E0DEEB4BCDBB" />
+            <ComponentRef Id="cmp5DA25A0DB196D4398DE14CF6258648EB" />
+            <ComponentRef Id="cmp5C95710CEE647268ABB4269A7A54BC5D" />
+            <ComponentRef Id="cmp818AF294F69093C56F28C95D82D2E283" />
+            <ComponentRef Id="cmp7A49DDE304FCBCD01A9BF9AB9CA26E47" />
+            <ComponentRef Id="cmpAA3FB9AF29C88D96A8E435827E0A9650" />
+            <ComponentRef Id="cmp549F54D3F11BF1D0116E5C13E55603C7" />
+            <ComponentRef Id="cmpA351E04EE531BD1959FA0471BE7C243B" />
+            <ComponentRef Id="cmp9A66DB22E529BEC169D20349DE320B20" />
+            <ComponentRef Id="cmp42B5EC8ED50A2A53F7C7B797EE52D7CA" />
+            <ComponentRef Id="cmp4E59153DA0E61906FCB46638D68ABD5A" />
+            <ComponentRef Id="cmp35D796EAF197F7C2501B5A4316A7E866" />
+            <ComponentRef Id="cmpB5E45E53CE5A518D83EA102C3D781174" />
+            <ComponentRef Id="cmpA07C559C049054F15D8EF761450630B3" />
+            <ComponentRef Id="cmpDEAB546B706A41D197ED7B2EC3B419D0" />
+            <ComponentRef Id="cmpD489E5333722ABA174D304E676819648" />
+            <ComponentRef Id="cmp8644697FCEC8C3FC7D732657FC68E253" />
+            <ComponentRef Id="cmp119C204E7EE4F6065B8F92039448346B" />
+            <ComponentRef Id="cmp19CEA90C45C7C138F8C7DB39271AAC0E" />
+            <ComponentRef Id="cmp538969F152641064D90222C295A76353" />
+            <ComponentRef Id="cmp2B90DBCAA741A915AE7DC7CD5AD20AC7" />
+            <ComponentRef Id="cmp59621E535F0BF5E51C88F059ADAA17B7" />
+            <ComponentRef Id="cmpCBBACBCD929816582F79BAAB15F7B218" />
+            <ComponentRef Id="cmp9DE608F214A0D6266EB6A100D7C382EE" />
+            <ComponentRef Id="cmp8BBA5EF7D7DA433CCEE89F081D721B28" />
+            <ComponentRef Id="cmpDFBB19E8665D35353EEEB01B18A7B50E" />
+            <ComponentRef Id="cmpF4902CA6627401060018B1B792AF47D2" />
+            <ComponentRef Id="cmp4C89F74001D8F754DF991E26537F854C" />
+            <ComponentRef Id="cmpC98C0B1840FAD5F70CF93DA6FA69B65B" />
+            <ComponentRef Id="cmpE5BF6A751FD36BE83E73AB4AEC8286D6" />
+            <ComponentRef Id="cmpD43D39280F57808610A471DE057305DE" />
+            <ComponentRef Id="cmp56485A8724BC110E2E03BB06E2C98DB4" />
+            <ComponentRef Id="cmp47C738CB872180B6EA1D5EDFE6CFAAB0" />
+            <ComponentRef Id="cmpE1B0B56DD8A04749F3D9A9D667CE1EE0" />
+            <ComponentRef Id="cmpF4AB2164B5CE90AA56D141F40128F821" />
+            <ComponentRef Id="cmp5032C0B020E441D50703FC79A630C0E3" />
+            <ComponentRef Id="cmpC863E39638BA6318B4C277AED37B6B7C" />
+            <ComponentRef Id="cmpFC65E28E30D61CABA424F3543BBB03EF" />
+            <ComponentRef Id="cmpDE73ADA686EE253F910A9EFF76313586" />
+            <ComponentRef Id="cmp3837996C72CD4F9A2A9D6940E2371762" />
+            <ComponentRef Id="cmp1B9C4808E18EAF4588E0B67D6741AA4C" />
+            <ComponentRef Id="cmp05C2E318F04C3F365217EEA0BBA7520A" />
+            <ComponentRef Id="cmpE96D8A759DFB539C3F3715E26881CD1C" />
+            <ComponentRef Id="cmp43BCF03E705C74B1C4B37A1D44418650" />
+            <ComponentRef Id="cmpFEDBC7F7920EF0DDBCD8E74BD9949288" />
+            <ComponentRef Id="cmp8C1EB04C38BD7B71469CA4F0CC683B56" />
+            <ComponentRef Id="cmp66E3BE0625149B1D9714639C967FCAA7" />
+            <ComponentRef Id="cmp7ABFACBE56FF5F7BF60487692656F783" />
+            <ComponentRef Id="cmp0B6A5406A58F22BDA230E3321490EFC7" />
+            <ComponentRef Id="cmp58D63129192CDC963F970E79266B7466" />
+            <ComponentRef Id="cmpF0770AD591D84447D593519D5BE9262A" />
+            <ComponentRef Id="cmpAC7B3A8971A9195DA0415869D3B6576F" />
+            <ComponentRef Id="cmpAC32FA18563B041E9C5BC2B285FE2AE4" />
+            <ComponentRef Id="cmpBD97D783756608DE5E43DC8FEE901193" />
+            <ComponentRef Id="cmp41C3DD8D980B0C8DF7A6147F36E648DE" />
+            <ComponentRef Id="cmpF94E5DC965B3AADD87AF790837EE26B2" />
+            <ComponentRef Id="cmpF1C8219B90DA22A09E6EEFDCE3029DA2" />
+            <ComponentRef Id="cmp7A5B6080839A529F5A5804360AC87E40" />
+            <ComponentRef Id="cmp3CD786B1A02738B7CA9D553787E80405" />
+            <ComponentRef Id="cmpFA5A655414FA2774181BA82E6FEBD549" />
+            <ComponentRef Id="cmpB71FC96DDC4A67F43C16502ED6B31F1E" />
+            <ComponentRef Id="cmp76753DC5D13356CFD0F1A6B7F7D6AAA0" />
+            <ComponentRef Id="cmp1E258230967287891155F17B781E939F" />
+            <ComponentRef Id="cmp022F32A526B7EDBD986B272576393BD8" />
+            <ComponentRef Id="cmpE9012E210B59112504B1B1CA4E0E3494" />
+            <ComponentRef Id="cmpDF14F26F883AD5F59988A4676B23EA34" />
+            <ComponentRef Id="cmpDE049A80027DC2F9632FBA0758B694E8" />
+            <ComponentRef Id="cmp8F5B5C26B6764705EF8AD5732432097F" />
+            <ComponentRef Id="cmpF3796B42A2118A64F4619819C64D4F88" />
+            <ComponentRef Id="cmp0FFFC338CAF2AD85B3DF9A866B5A3AD8" />
+            <ComponentRef Id="cmp1E76B2FE28302D8332289D5E6914A7F7" />
+            <ComponentRef Id="cmp5AE8A9B17FCE38F317901D5BFF3C4B49" />
+            <ComponentRef Id="cmp13E320B8FA40E557E543BA2790CE698C" />
+            <ComponentRef Id="cmp3A6A98A6134228775E71C7FA9F271751" />
+            <ComponentRef Id="cmp9B34DEF73AD23BA502A1465C30F51DE8" />
+            <ComponentRef Id="cmp80C347E6B769C84792798203E9F38A12" />
+            <ComponentRef Id="cmp675C2B53BF7D3313925DB5FD1A51C44D" />
+            <ComponentRef Id="cmp4C4836143E26529EE4E45D720C58C83A" />
+            <ComponentRef Id="cmp42EF03EEFBFBC81036C76A63CAE736B0" />
+            <ComponentRef Id="cmp45EF8E47A9401A6223F3E348BFC0D33E" />
+            <ComponentRef Id="cmp4F66613708C0DD9B360855EB70C7A32B" />
+            <ComponentRef Id="cmpE7B88935D95196C8006E82A51B780AB5" />
+            <ComponentRef Id="cmp9892F9C36F1A4435522B9A751FFCFCAA" />
+            <ComponentRef Id="cmp37830DB725CE8DCC5E8516066239FDBF" />
+            <ComponentRef Id="cmpA56B056AB7FEBDC8D40408E0C9EB2F7F" />
+            <ComponentRef Id="cmpB6CEBD9E7DC5FBA3C204717F046133B0" />
+            <ComponentRef Id="cmp3A92E633EA0433AF6999BA79D6EBA579" />
+            <ComponentRef Id="cmpE7E9A8600A07B465AFFB11EF6C2801D2" />
+            <ComponentRef Id="cmpC3B8D70334D2A8107FC235059F45DE61" />
+            <ComponentRef Id="cmpC3A80BBE7E7C1235AC17D2C3E03261B3" />
+            <ComponentRef Id="cmpFFEBCB5B1E5CAD8A3B49E7D0DBEFACD2" />
+            <ComponentRef Id="cmp5BBA467FED5D473B3B21C7236C4FF026" />
+            <ComponentRef Id="cmpEBFB3DBA6F5125729311935EF280798E" />
+            <ComponentRef Id="cmp231BEE1A27A0EFFF5C0BF0AB439D4C74" />
+            <ComponentRef Id="cmp1E3819796F7178370CE0C07D3AE39D60" />
+            <ComponentRef Id="cmp7B2678DD2FBA2B6B03E8CF635CFC09BA" />
+            <ComponentRef Id="cmp58B9AD00D953C02913B896345FDBB46F" />
+            <ComponentRef Id="cmpB808604C48CD805AC6A9CE67005B50D0" />
+            <ComponentRef Id="cmpD8FAEF89B5B1D52456B2A4775F557AA5" />
+            <ComponentRef Id="cmp2EA6E7A89E84F0D113DFACAF42F66D00" />
+            <ComponentRef Id="cmp844F71745CEE7354AD2F37BB310C48BA" />
+            <ComponentRef Id="cmp66B2F0A8BCE9DDB7BC926AA330B863A5" />
+            <ComponentRef Id="cmp0CB0A4A006A0BF4C5567ED6BDE4DD838" />
+            <ComponentRef Id="cmp824BAA406194A3D2BBCC827F3EE45439" />
+            <ComponentRef Id="cmpB4AC31058362929DA394EB1E9859FB18" />
+            <ComponentRef Id="cmpB6BE24EFCB230E52B71496A0187095CD" />
+            <ComponentRef Id="cmp89DFC776127C16FBBA5B3D600DA4B3EB" />
+            <ComponentRef Id="cmp0AE5A54B61F74C9C300356E4E7A136F6" />
+            <ComponentRef Id="cmp95973A46881470BBC3E950955351A721" />
+            <ComponentRef Id="cmpEEB670A09BFA9C9C7BA41CDBB3A1553F" />
+            <ComponentRef Id="cmpC325E6852CB0A3B4C31CA1A0782ABF27" />
+            <ComponentRef Id="cmpCE83D9B3D4920556D51C965E378B08AA" />
+            <ComponentRef Id="cmpE19341F11A711621D90DE4968CF96CB1" />
+            <ComponentRef Id="cmpC9C5ABFEEF37A4D898C8088F6542EFE8" />
+            <ComponentRef Id="cmpF435EEA682411FC7126471AF573889D6" />
+            <ComponentRef Id="cmp3E144A49F2572A288360E2472DB4D893" />
+            <ComponentRef Id="cmpB63792D3AC850FCB948C8DF67A73F220" />
+            <ComponentRef Id="cmpAA1177B16890BF04C945489DAB0B96FC" />
+            <ComponentRef Id="cmpB9D685AE58FEB3A95799FCF678486AA2" />
+            <ComponentRef Id="cmp4F7DF7219262D6FC5265D99235D5A68A" />
+            <ComponentRef Id="cmpFA2D3F62E7F513071E4E0226D955EAD2" />
+            <ComponentRef Id="cmp901EF65F12318B5FF9D4615652DEBE60" />
+            <ComponentRef Id="cmpB8E31A78FF287E3F97D97C7C9DB84030" />
+            <ComponentRef Id="cmpC83DD667884E482F5FF99A584932470F" />
+            <ComponentRef Id="cmp70770BB916AC24F1E7523E1AAC8CE0EE" />
+            <ComponentRef Id="cmpE71EF3A51D1D56CBB688D5DA11354E68" />
+            <ComponentRef Id="cmp94107F577E9843DA332635FB9CF44E25" />
+            <ComponentRef Id="cmp067B4FE35B7A75681AAFCBD62C317050" />
+            <ComponentRef Id="cmp27BBA57B2C3238D0FB2D96891CDED944" />
+            <ComponentRef Id="cmp63EB9DFC9F886F48D063F19ACEDBC2E2" />
+            <ComponentRef Id="cmpF8AC6355B94F42A30EAC9292C7CD0B13" />
+            <ComponentRef Id="cmp4CAF2319D7E9D1E72F144F233F926FBC" />
+            <ComponentRef Id="cmp476777C3FE6677D6D8C49BDCC385FF85" />
+            <ComponentRef Id="cmp3BEF03A77D612CBE85F0764832654CCE" />
+            <ComponentRef Id="cmp975EA1BDED74235FC6C8E2037986EBC2" />
+            <ComponentRef Id="cmp7D64BCA17E701982E0EF5E056E5E551D" />
+            <ComponentRef Id="cmp491A5B8678D65507096F7C68E6B3EE88" />
+            <ComponentRef Id="cmp2E1F88AF4A933256B7EF1E1DAF108B15" />
+            <ComponentRef Id="cmp665D1E3D70DC1686EC91D7E85578DD6D" />
+            <ComponentRef Id="cmp5A9A82977007A359264F7CE48206C141" />
+
+            <ComponentRef Id="cmp1EB77FF1A36DD11A8734DF0ACAC201CE" />
+            <ComponentRef Id="cmpB462DC79860C0949DAC4A531BA5A688A" />
+            <ComponentRef Id="cmpA31D5FE2F3B997531BF836D3F79B582F" />
+            <ComponentRef Id="cmpC224A7DE7B681B58A73CF6855E233061" />
+            <ComponentRef Id="cmpAE67184FD10CD77E97C5727A0A288158" />
+            <ComponentRef Id="cmpB88E977DF445D7891289F9CC03E3EEBF" />
+            <ComponentRef Id="cmp1E58678498E141F8F4A7E45AC7F70633" />
+            <ComponentRef Id="cmpA1A5EE275FF8D54F75FF0DE81647CAAF" />
+            <ComponentRef Id="cmp9A5FBB295A36F6BA7C259E96388A3AE0" />
+            <ComponentRef Id="cmp3E7F51266CA55E692F93473966534BC6" />
+            <ComponentRef Id="cmp6DDD6AB75A2CDB8B3B32C72AC4F8F4F5" />
+            <ComponentRef Id="cmp2F33F0FB30316D9FFCA7FCD5D947871C" />
+            <ComponentRef Id="cmp3FFB04A4A13302FBE4D146AED52CA575" />
+            <ComponentRef Id="cmp10AC2D927533C7AD0C42DB23DDB796E1" />
+            <ComponentRef Id="cmp90AB0B849FBF6766B7B8EF7E046A4A01" />
+            <ComponentRef Id="cmp968AAF586C237BCBD54447C77696D822" />
+            <ComponentRef Id="cmp0CD41DBB88FA7325E16B8AAF88565777" />
+            <ComponentRef Id="cmp249425C4AEEDC47693AA5390214A03BA" />
+            <ComponentRef Id="cmp9A3A0106F32CEF5956B1966B61E20A43" />
+            <ComponentRef Id="cmp490FE357FE43FD118BC8BA5F43B714C6" />
+            <ComponentRef Id="cmp96A22611074DC804DB12BE620D3574A0" />
+            <ComponentRef Id="cmpD6017C843F8CE9B32DDCFC74702F4D00" />
+            <ComponentRef Id="cmpCFA389B7BF6CB765703F06A5E2AD4A71" />
+            <ComponentRef Id="cmpBA389ADD693BADC083B669D6C519DB46" />
+            <ComponentRef Id="cmpE07270E1670A44FC6DECED60AD66DBC0" />
+            <ComponentRef Id="cmp633C52FCBF76D104F2A893F5AD8B91C1" />
+            <ComponentRef Id="cmp0B0A9CA7795916976A7BE911E2184CF5" />
+            <ComponentRef Id="cmp6EF8E44ACF773462E22082CCD151D8CD" />
+            <ComponentRef Id="cmp1FD59AA796BFAE5BFF7E7B9DA8AB37A1" />
+            <ComponentRef Id="cmp2AB81F64D9BF90EE3B4EC669930FC525" />
+            <ComponentRef Id="cmp303DE0B4250742CF7741C7BB8BBFB954" />
+            <ComponentRef Id="cmpCAA77BE83FC24E81A0B09078EDE005E8" />
+            <ComponentRef Id="cmpC585F79F64D5694F0B580E7E098A64E7" />
+            <ComponentRef Id="cmp9D56BFCA373FBCC67D378ABD9C416734" />
+            <ComponentRef Id="cmpCE6386A65FBEED097DEE52121B0CBE8C" />
+        </ComponentGroup>
+    </Fragment>
+</Wix>

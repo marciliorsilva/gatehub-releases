@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+    <Fragment>
+        <DirectoryRef Id="UIDistFolder">
+            <Component Id="cmpE6CFCEDA28A4606CAAA74E3BF44E685D" Guid="{4112507E-272B-4CD9-BD91-ED565C893ABC}" Win64="yes">
+                <File Id="filDE458652C064FDC40A9EA4647C02B529" KeyPath="yes" Source="SourceFiles\App\ui\dist\icon-comanda.ico" />
+            </Component>
+            <Component Id="cmpEFE77D5824B9C5B457694A61C2540CB6" Guid="{C659629D-E579-4888-A140-B20F814353F1}" Win64="yes">
+                <File Id="fil28E093A8CEA3FC581FD33429D0E501BC" KeyPath="yes" Source="SourceFiles\App\ui\dist\index.html" />
+            </Component>
+            <Directory Id="dir69AB6946D693E2B0FEB93F72CA4529CD" Name="assets">
+                <Component Id="cmpBD35DAF346137017535639FFA39AE819" Guid="{ECB85B4B-D581-49A6-88F9-9DA2D9F76431}" Win64="yes">
+                    <File Id="fil9670DC89DA3E128FFCA3C3C5EC00BB1E" KeyPath="yes" Source="SourceFiles\App\ui\dist\assets\index.css" />
+                </Component>
+                <Component Id="cmpF6C95BD443096D7A8700EEA21BC2F367" Guid="{F762BF84-4DF8-42F9-ACE6-AC6B11672A5F}" Win64="yes">
+                    <File Id="fil9366D353F4FC176674C482140CC55A4C" KeyPath="yes" Source="SourceFiles\App\ui\dist\assets\index.js" />
+                </Component>
+                <Component Id="cmpLabConsolePage" Guid="{A3F1C2D4-5E6B-7890-ABCD-EF1234567890}" Win64="yes">
+                    <File Id="filLabConsolePage" KeyPath="yes" Source="SourceFiles\App\ui\dist\assets\LabConsolePage.js" />
+                </Component>
+            </Directory>
+        </DirectoryRef>
+    </Fragment>
+    <Fragment>
+        <ComponentGroup Id="FrontendFiles">
+            <ComponentRef Id="cmpE6CFCEDA28A4606CAAA74E3BF44E685D" />
+            <ComponentRef Id="cmpEFE77D5824B9C5B457694A61C2540CB6" />
+            <ComponentRef Id="cmpBD35DAF346137017535639FFA39AE819" />
+            <ComponentRef Id="cmpF6C95BD443096D7A8700EEA21BC2F367" />
+            <ComponentRef Id="cmpLabConsolePage" />
+        </ComponentGroup>
+    </Fragment>
+</Wix>

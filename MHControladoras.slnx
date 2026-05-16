@@ -1,0 +1,17 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="deploy/AppComandasBootstrapper/AppComandasBootstrapper.wixproj" Id="4aa1da75-f40f-4928-998c-33da2b2abdcc">
+    <Platform Project="x86" />
+    <Build />
+  </Project>
+  <Project Path="deploy/AppComandasInstaller/AppComandasInstaller.wixproj" Id="7cb0c333-a8b3-47f7-a501-cf98985fd67f">
+    <Platform Project="x86" />
+    <Build />
+  </Project>
+  <Project Path="deploy/AppComandasBootstrapperUI/AppComandasBootstrapperUI.csproj" Id="2e451f96-3598-4de8-8e43-80161575d8d6" />
+  <Project Path="MHControladoras.csproj" />
+  <Project Path="deploy/SetupConfigurator/SetupConfigurator.csproj" />
+</Solution>

@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ============================================================================
+     MH ACESSO - Sistema de Comandas
+     Componentes da Aplicacao - WiX v3
+     
+     Descricao: Definicao de todos os componentes instalaveis
+     Organizacao: Um Component por arquivo/recurso principal
+     ============================================================================ -->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+
+  <!-- ==========================================================================
+       EXECUTAVEL PRINCIPAL
+       
+       Componente que instala o executavel principal da aplicacao
+       GUID: 8A3F2D1C-E4B7-4A96-B2C5-1D7E3F8A9B0C
+       ========================================================================== -->
+  <Fragment>
+    <ComponentGroup Id="AppExecutable" Directory="INSTALLFOLDER">
+      
+      <Component Id="MainExecutable" 
+                 Guid="8A3F2D1C-E4B7-4A96-B2C5-1D7E3F8A9B0C" 
+                 Win64="yes">
+        <File Id="MainExeFile" 
+              Source="SourceFiles\App\comandasXml.exe" 
+              Name="comandasXml.exe"
+              KeyPath="yes" 
+              Checksum="yes"
+              Vital="yes" />
+      </Component>
+      
+    </ComponentGroup>
+  </Fragment>
+
+  <!-- ==========================================================================
+       DEPENDENCIAS - WebView2 DLLs
+       
+       Componentes das DLLs necessarias para o WebView2
+       ========================================================================== -->
+  <Fragment>
+    <ComponentGroup Id="WebView2Dependencies" Directory="INSTALLFOLDER">
+      
+      <!-- Microsoft.Web.WebView2.Core.dll -->
+      <Component Id="WebView2Core" 
+                 Guid="B5C6D7E8-F9A0-4B1C-A3D4-2E5F6A7B8C9D" 
+                 Win64="yes">
+        <File Id="WebView2CoreDll" 
+              Source="SourceFiles\App\Microsoft.Web.WebView2.Core.dll" 
+              KeyPath="yes" 
+              Checksum="yes"
+              Vital="yes" />
+      </Component>
+
+      <!-- Microsoft.Web.WebView2.WinForms.dll -->
+      <Component Id="WebView2WinForms" 
+                 Guid="C6D7E8F9-A0B1-4C2D-B4E5-3F6A7B8C9D0E" 
+                 Win64="yes">
+        <File Id="WebView2WinFormsDll" 
+              Source="SourceFiles\App\Microsoft.Web.WebView2.WinForms.dll" 
+              KeyPath="yes"
+              Checksum="yes" />
+      </Component>
+
+      <!-- Microsoft.Web.WebView2.Wpf.dll -->
+      <Component Id="WebView2Wpf" 
+                 Guid="D7E8F9A0-B1C2-4D3E-C5F6-4A7B8C9D0E1F" 
+                 Win64="yes">
+        <File Id="WebView2WpfDll" 
+              Source="SourceFiles\App\Microsoft.Web.WebView2.Wpf.dll" 
+              KeyPath="yes"
+              Checksum="yes" />
+      </Component>
+      
+    </ComponentGroup>
+  </Fragment>
+
+  <!-- ==========================================================================
+       CONFIGURACAO - Arquivos JSON
+       
+       Arquivos de configuracao da aplicacao
+       ========================================================================== -->
+  <Fragment>
+    <ComponentGroup Id="AppConfiguration" Directory="INSTALLFOLDER">
+      
+      <!-- appsettings.json -->
+      <Component Id="AppSettings" 
+                 Guid="E8F9A0B1-C2D3-4E4F-D6A7-5B8C9D0E1F2A" 
+                 Win64="yes">
+        <File Id="AppSettingsJson" 
+              Source="SourceFiles\App\appsettings.json" 
+              KeyPath="yes"
+              Vital="yes" />
+      </Component>
+
+      <!-- appsettings.example.json (opcional) -->
+      <Component Id="AppSettingsExample" 
+                 Guid="F9A0B1C2-D3E4-4F5A-E7B8-6C9D0E1F2A3B" 
+                 Win64="yes"
+                 Permanent="no">
+        <File Id="AppSettingsExampleJson" 
+              Source="SourceFiles\App\appsettings.example.json"
+              KeyPath="yes" />
+      </Component>
+      
+    </ComponentGroup>
+  </Fragment>
+
+  <!-- ==========================================================================
+       FRONTEND - React (index.html)
+       
+       Arquivo HTML principal do frontend
+       ========================================================================== -->
+  <Fragment>
+    <ComponentGroup Id="FrontendHtml" Directory="UIDistFolder">
+      
+      <!-- index.html -->
+      <Component Id="IndexHtml" 
+                 Guid="A0B1C2D3-E4F5-4A6B-F8C9-7D0E1F2A3B4C" 
+                 Win64="yes">
+        <File Id="IndexHtmlFile" 
+              Source="SourceFiles\App\ui\dist\index.html" 
+              KeyPath="yes"
+              Vital="yes" />
+      </Component>
+      
+    </ComponentGroup>
+  </Fragment>
+
+  <!-- ==========================================================================
+       FRONTEND - Assets (CSS e JS)
+       
+       Arquivos compilados do React (CSS e JavaScript)
+       Nota: Usar Heat.exe para gerar automaticamente todos os arquivos
+       ========================================================================== -->
+  <Fragment>
+    <ComponentGroup Id="FrontendAssets" Directory="UIAssetsFolder">
+      
+      <!-- IMPORTANTE: Esta secao deve ser gerada automaticamente com Heat.exe -->
+      
+    </ComponentGroup>
+  </Fragment>
+
+  <!-- ==========================================================================
+       ATALHOS - Menu Iniciar
+       
+       Cria pasta e atalho no Menu Iniciar
+       ========================================================================== -->
+  <Fragment>
+    <DirectoryRef Id="ApplicationProgramsFolder">
+      <Component Id="ApplicationShortcut" 
+                 Guid="D3E4F5A6-B7C8-4D9E-C1F2-0A3B4C5D6E7F">
+        
+        <!-- Atalho no Menu Iniciar -->
+        <Shortcut Id="ApplicationStartMenuShortcut"
+                  Name="MH Acesso - Sistema de Comandas"
+                  Description="Sistema de Controle de Comandas"
+                  Target="[INSTALLFOLDER]comandasXml.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="AppIcon"
+                  IconIndex="0" />
+        
+        <!-- Remove a pasta ao desinstalar -->
+        <RemoveFolder Id="CleanUpShortCut" 
+                      On="uninstall" />
+        
+        <!-- Entrada no registro (necessaria para KeyPath) -->
+        <RegistryValue Root="HKCU" 
+                       Key="Software\MH ACESSO\Sistema de Comandas" 
+                       Name="installed" 
+                       Type="integer" 
+                       Value="1" 
+                       KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+  </Fragment>
+
+  <!-- ==========================================================================
+       ATALHO - Area de Trabalho (OPCIONAL)
+       
+       Cria atalho na area de trabalho
+       ========================================================================== -->
+  <Fragment>
+    <DirectoryRef Id="DesktopFolder">
+      <Component Id="ApplicationShortcutDesktop" 
+                 Guid="E4F5A6B7-C8D9-4E0F-D2A3-1B4C5D6E7F8A">
+        
+        <!-- Atalho na Area de Trabalho -->
+        <Shortcut Id="ApplicationDesktopShortcut"
+                  Name="MH Acesso - Sistema de Comandas"
+                  Description="Sistema de Controle de Comandas"
+                  Target="[INSTALLFOLDER]comandasXml.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="AppIcon"
+                  IconIndex="0" />
+        
+        <!-- Entrada no registro (necessaria para KeyPath) -->
+        <RegistryValue Root="HKCU" 
+                       Key="Software\MH ACESSO\Sistema de Comandas" 
+                       Name="desktopShortcut" 
+                       Type="integer" 
+                       Value="1" 
+                       KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+  </Fragment>
+
+  <!-- ==========================================================================
+       REGISTRO - Chave de Aplicacao
+       
+       Cria entradas no registro para a aplicacao em HKLM (sistema) e HKCU (usuario)
+       ========================================================================== -->
+  <Fragment>
+    <ComponentGroup Id="AppRegistry" Directory="INSTALLFOLDER">
+      
+      <!-- HKLM - Chaves do Sistema (Todos os Usuarios) -->
+      <Component Id="RegistryEntriesSystem" 
+                 Guid="F5A6B7C8-D9E0-4F1A-E3B4-2C5D6E7F8A9B" 
+                 Win64="yes">
+        
+        <!-- Chave principal da aplicacao -->
+        <RegistryKey Root="HKLM" 
+                     Key="Software\MH ACESSO\Sistema de Comandas"
+                     ForceCreateOnInstall="yes">
+          
+          <!-- Versao instalada -->
+          <RegistryValue Type="string" 
+                         Name="Version" 
+                         Value="[ProductVersion]" />
+          
+          <!-- Pasta de instalacao -->
+          <RegistryValue Type="string" 
+                         Name="InstallPath" 
+                         Value="[INSTALLFOLDER]" 
+                         KeyPath="yes" />
+          
+          <!-- Data de instalacao -->
+          <RegistryValue Type="string" 
+                         Name="InstallDate" 
+                         Value="[Date]" />
+          
+          <!-- Nome do produto -->
+          <RegistryValue Type="string" 
+                         Name="ProductName" 
+                         Value="[ProductName]" />
+          
+          <!-- Fabricante -->
+          <RegistryValue Type="string" 
+                         Name="Manufacturer" 
+                         Value="[Manufacturer]" />
+          
+          <!-- Codigo do produto (GUID) -->
+          <RegistryValue Type="string" 
+                         Name="ProductCode" 
+                         Value="[ProductCode]" />
+          
+          <!-- Codigo de upgrade (GUID fixo) -->
+          <RegistryValue Type="string" 
+                         Name="UpgradeCode" 
+                         Value="[UpgradeCode]" />
+          
+          <!-- Executavel principal -->
+          <RegistryValue Type="string" 
+                         Name="ExecutablePath" 
+                         Value="[INSTALLFOLDER]comandasXml.exe" />
+          
+          <!-- Caminho do frontend -->
+          <RegistryValue Type="string" 
+                         Name="FrontendPath" 
+                         Value="[INSTALLFOLDER]ui\dist\" />
+          
+          <!-- Caminho de configuracao -->
+          <RegistryValue Type="string" 
+                         Name="ConfigPath" 
+                         Value="[INSTALLFOLDER]appsettings.json" />
+          
+        </RegistryKey>
+        
+      </Component>
+      
+      <!-- HKLM - Informacoes de Desinstalacao -->
+      <Component Id="RegistryUninstallInfo" 
+                 Guid="A6B7C8D9-E0F1-4A2B-F3C4-3D5E6F7A8B9C" 
+                 Win64="yes">
+        
+        <RegistryKey Root="HKLM" 
+                     Key="Software\MH ACESSO\Sistema de Comandas\Uninstall"
+                     ForceCreateOnInstall="yes">
+          
+          <RegistryValue Type="integer" 
+                         Name="CanUninstall" 
+                         Value="1" 
+                         KeyPath="yes" />
+          
+          <RegistryValue Type="integer" 
+                         Name="RemoveUserData" 
+                         Value="0" />
+          
+          <RegistryValue Type="integer" 
+                         Name="BackupBeforeUninstall" 
+                         Value="0" />
+          
+        </RegistryKey>
+        
+      </Component>
+      
+      <!-- HKLM - Configuracoes Padrao -->
+      <Component Id="RegistryDefaultSettings" 
+                 Guid="B7C8D9E0-F1A2-4B3C-A4D5-4E6F7A8B9C0D" 
+                 Win64="yes">
+        
+        <RegistryKey Root="HKLM" 
+                     Key="Software\MH ACESSO\Sistema de Comandas\Settings"
+                     ForceCreateOnInstall="yes">
+          
+          <RegistryValue Type="integer" 
+                         Name="DefaultPort" 
+                         Value="5000" 
+                         KeyPath="yes" />
+          
+          <RegistryValue Type="integer" 
+                         Name="StartupMode" 
+                         Value="0" />
+          
+          <RegistryValue Type="integer" 
+                         Name="EnableLogging" 
+                         Value="1" />
+          
+          <RegistryValue Type="integer" 
+                         Name="LogLevel" 
+                         Value="0" />
+          
+          <RegistryValue Type="string" 
+                         Name="LogPath" 
+                         Value="[INSTALLFOLDER]logs\" />
+          
+        </RegistryKey>
+        
+      </Component>
+      
+      <!-- HKCU - Preferencias do Usuario -->
+      <Component Id="RegistryUserPreferences" 
+                 Guid="C8D9E0F1-A2B3-4C4D-B5E6-5F7A8B9C0D1E"
+                 Win64="yes">
+        
+        <RegistryKey Root="HKCU" 
+                     Key="Software\MH ACESSO\Sistema de Comandas\UserPreferences"
+                     ForceCreateOnInstall="yes">
+          
+          <RegistryValue Type="integer" 
+                         Name="Theme" 
+                         Value="2" 
+                         KeyPath="yes" />
+          
+          <RegistryValue Type="string" 
+                         Name="Language" 
+                         Value="pt-BR" />
+          
+          <RegistryValue Type="string" 
+                         Name="LastWindow" 
+                         Value="" />
+          
+          <RegistryValue Type="integer" 
+                         Name="RunAtStartup" 
+                         Value="0" />
+          
+        </RegistryKey>
+        
+      </Component>
+      
+    </ComponentGroup>
+  </Fragment>
+
+
+  <Fragment>
+    <ComponentGroup Id="SetupConfiguratorFiles" Directory="INSTALLFOLDER">
+      <Component Id="SetupConfiguratorExeComponent" Guid="0B0E7D8F-9A52-4374-8FB5-3D6D6F94B0E2" Win64="yes">
+        <File Id="SetupConfiguratorExe" Source="SourceFiles\App\SetupConfigurator.exe" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>
