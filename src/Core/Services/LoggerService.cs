@@ -20,7 +20,7 @@ namespace comandasXml.Services
                 try
                 {
                     string appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-                    string logsPath = Path.Combine(appDataPath, "MHAcesso", "logs");
+                    string logsPath = Path.Combine(appDataPath, "MHControladoras", "logs");
                     if (!Directory.Exists(logsPath)) Directory.CreateDirectory(logsPath);
 
                     // Log de erros — retém 2 dias

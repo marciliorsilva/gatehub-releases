@@ -114,13 +114,13 @@ namespace comandasXml.Services
     /// <summary>
     /// Gerencia ativação, validação e persistência da licença local.
     ///
-    /// Arquivo salvo em: %LocalAppData%\MHAcesso\license.json
+    /// Arquivo salvo em: %LocalAppData%\MHControladoras\license.json
     /// </summary>
     public class LicenseService
     {
         // --- Configuração ---
         private const string ApiBaseUrl = "https://license-gate-api.onrender.com";
-        private const string AppFolderName = "MHAcesso";
+        private const string AppFolderName = "MHControladoras";
         private const string LicenseFileName = "license.json";
         private const string LicenseProtectionMarkerFileName = "license.dpapi";
         private const string LicenseSigningPublicKeyPem = """
@@ -135,7 +135,7 @@ UQIDAQAB
 -----END PUBLIC KEY-----
 """;
         private static readonly byte[] LicenseProtectionEntropy =
-            Encoding.UTF8.GetBytes("MHAcesso.License.v1");
+            Encoding.UTF8.GetBytes("MHControladoras.License.v1");
         private static readonly TimeSpan ApiTimeout = TimeSpan.FromSeconds(15);
 
         // --- Dependências ---

@@ -8,12 +8,12 @@ namespace comandasXml.Services
     /// Gera um identificador estável e único para a máquina atual.
     /// Combina MachineName + MAC address primário e aplica SHA-256.
     ///
-    /// O ID é persistido em %LocalAppData%\MHAcesso\machine.id para garantir
+    /// O ID é persistido em %LocalAppData%\MHControladoras\machine.id para garantir
     /// estabilidade entre execuções mesmo se license.json for excluído.
     /// </summary>
     public class MachineIdService
     {
-        private const string AppFolderName = "MHAcesso";
+        private const string AppFolderName = "MHControladoras";
         private const string MachineIdFileName = "machine.id";
 
         private static string? _cachedId;

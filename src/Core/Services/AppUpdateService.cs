@@ -428,7 +428,7 @@ namespace comandasXml.Services
         {
             return Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "MHAcesso",
+                "MHControladoras",
                 "updates",
                 "update-notice.json");
         }

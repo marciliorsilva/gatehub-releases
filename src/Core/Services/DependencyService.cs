@@ -62,7 +62,7 @@ namespace comandasXml.Services
             }
         }
 
-        public bool IsSqlLocalDbInstalled()
+        public async Task<bool> IsSqlLocalDbInstalledAsync(CancellationToken cancellationToken = default)
         {
             try
             {
@@ -73,10 +73,7 @@ namespace comandasXml.Services
                     return false;
                 }
 
-                var result = RunProcessAsync(executable, "info", TimeSpan.FromSeconds(20), CancellationToken.None)
-                    .GetAwaiter()
-                    .GetResult();
-
+                var result = await RunProcessAsync(executable, "info", TimeSpan.FromSeconds(20), cancellationToken).ConfigureAwait(false);
                 var installed = result.ExitCode == 0;
                 LoggerService.Info($"[Dependencies] SQL LocalDB instalado: {installed}. ExitCode={result.ExitCode}");
                 return installed;
@@ -116,7 +113,7 @@ namespace comandasXml.Services
 
         public async Task InstallSqlLocalDbAsync()
         {
-            if (IsSqlLocalDbInstalled())
+            if (await IsSqlLocalDbInstalledAsync().ConfigureAwait(false))
             {
                 LoggerService.Info("[Dependencies] SQL LocalDB ja instalado. Instalacao ignorada.");
                 await EnsureSqlLocalDbInstanceAsync(CancellationToken.None);
@@ -140,7 +137,7 @@ namespace comandasXml.Services
                 throw new InvalidOperationException($"Instalacao do SQL LocalDB falhou. ExitCode={result.ExitCode}. {result.Error}");
             }
 
-            if (!IsSqlLocalDbInstalled())
+            if (!await IsSqlLocalDbInstalledAsync().ConfigureAwait(false))
             {
                 throw new InvalidOperationException("SQL LocalDB nao foi detectado apos a instalacao.");
             }
@@ -168,7 +165,7 @@ namespace comandasXml.Services
             LoggerService.Info("[Dependencies] Verificacao SQL LocalDB iniciada.");
             cancellationToken.ThrowIfCancellationRequested();
 
-            if (!IsSqlLocalDbInstalled())
+            if (!await IsSqlLocalDbInstalledAsync(cancellationToken).ConfigureAwait(false))
             {
                 await InstallSqlLocalDbAsync();
             }
@@ -180,7 +177,7 @@ namespace comandasXml.Services
             LoggerService.Info("[Dependencies] Verificacao SQL LocalDB concluida.");
         }
 
-        public StartupDependencyResult CheckStartupDependencies()
+        public async Task<StartupDependencyResult> CheckStartupDependenciesAsync(CancellationToken cancellationToken = default)
         {
             var mode = _databaseConfigService.GetDatabaseMode();
             LoggerService.Info($"[Dependencies] Check contextual de startup. DatabaseMode={mode}");
@@ -213,7 +210,7 @@ namespace comandasXml.Services
                 };
             }
 
-            var installed = IsSqlLocalDbInstalled();
+            var installed = await IsSqlLocalDbInstalledAsync(cancellationToken).ConfigureAwait(false);
             return new StartupDependencyResult
             {
                 DatabaseMode = mode,
@@ -260,7 +257,7 @@ namespace comandasXml.Services
                 };
             }
 
-            if (IsSqlLocalDbInstalled())
+            if (await IsSqlLocalDbInstalledAsync(cancellationToken).ConfigureAwait(false))
             {
                 await EnsureSqlLocalDbInstanceAsync(cancellationToken);
                 return new StartupDependencyResult
@@ -323,7 +320,7 @@ namespace comandasXml.Services
 
             cancellationToken.ThrowIfCancellationRequested();
 
-            if (!IsSqlLocalDbInstalled())
+            if (!await IsSqlLocalDbInstalledAsync(cancellationToken).ConfigureAwait(false))
             {
                 progress?.Report(new DependencyProgress("Instalando banco de dados...", 65));
                 await InstallSqlLocalDbAsync();
@@ -389,7 +386,7 @@ namespace comandasXml.Services
 
             var cacheDir = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "MHAcesso",
+                "MHControladoras",
                 "Installers");
             Directory.CreateDirectory(cacheDir);
 

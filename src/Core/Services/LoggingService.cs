@@ -32,9 +32,9 @@ namespace comandasXml.Services
 
         private LoggingService()
         {
-            // Definir diretório de logs em %AppData%\MHAcesso\Logs
+            // Definir diretório de logs em %AppData%\MHControladoras\Logs
             string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-            _logDirectory = Path.Combine(appData, "MHAcesso", "Logs");
+            _logDirectory = Path.Combine(appData, "MHControladoras", "Logs");
 
             // Criar diretório se não existir
             if (!Directory.Exists(_logDirectory))

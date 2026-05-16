@@ -8,7 +8,7 @@ namespace comandasXml.IPC.Handlers.AccessControl
     /// Repositório de configurações de controladoras.
     /// Persiste em arquivo JSON local para esta versão inicial.
     ///
-    /// Caminho padrão: %LOCALAPPDATA%\MHAcesso\access-control-configs.json
+    /// Caminho padrão: %LOCALAPPDATA%\MHControladoras\access-control-configs.json
     ///
     /// FUTURA INTEGRAÇÃO: migrar para banco de dados SQL Server quando
     /// houver integração com o sistema principal de comandas.
@@ -17,7 +17,7 @@ namespace comandasXml.IPC.Handlers.AccessControl
     {
         private static readonly string DefaultFilePath = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "MHAcesso",
+            "MHControladoras",
             "access-control-configs.json");
 
         private readonly string _filePath;

@@ -92,14 +92,14 @@ namespace comandasXml.Services
         /// <summary>
         /// Lê a connection string do arquivo de configuração.
         /// Busca em dois locais em ordem de prioridade:
-        ///   1) %LOCALAPPDATA%\MHAcesso\appsettings.json  (configuração do usuário)
-        ///   2) &lt;exe_dir&gt;\appsettings.json              (fallback dev / CI)
+        ///   1) %LOCALAPPDATA%\MHControladoras\appsettings.json  (configuração do usuário)
+        ///   2) &lt;exe_dir&gt;\appsettings.json                    (fallback dev / CI)
         /// </summary>
         private static string LoadFromDisk()
         {
             string localAppData = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "MHAcesso", "appsettings.json");
+                "MHControladoras", "appsettings.json");
 
             string exeDir = Path.Combine(
                 AppDomain.CurrentDomain.BaseDirectory, "appsettings.json");

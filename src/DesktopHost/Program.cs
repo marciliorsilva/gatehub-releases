@@ -26,7 +26,7 @@ internal static class Program
     private const int DWMWA_CAPTION_COLOR = 35;
     private const int DWMWA_TEXT_COLOR = 36;
 
-    private static readonly string AppTitle = "MH Acesso - Sistema de Comandas";
+    private static readonly string AppTitle = "MH Controladoras";
     private static WebViewHost?       _webViewHost;
     private static NotifyIcon?        _trayIcon;
     private static ContextMenuStrip?  _trayMenu;
@@ -99,10 +99,10 @@ internal static class Program
             .Run();
 
         // Garante que apenas uma instância da aplicação seja aberta
-        using var mutex = new Mutex(true, "Global\\MHAcesso_Comandas_SingleInstance", out bool isNewInstance);
+        using var mutex = new Mutex(true, "Global\\MHControladoras_SingleInstance", out bool isNewInstance);
         if (!isNewInstance)
         {
-            var existingWindow = FindWindow(null, "MH Acesso - Sistema de Comandas");
+            var existingWindow = FindWindow(null, "MH Controladoras");
             if (existingWindow != IntPtr.Zero)
             {
                 ShowWindow(existingWindow, SW_RESTORE);
@@ -418,19 +418,19 @@ internal static class Program
         }
     }
 
-    // Diretório seguro para backup — %AppData%\MHAcesso\backup\
-    // O Velopack gerencia %LocalAppData%\MHAcesso\ e pode apagá-la durante
+    // Diretório seguro para backup — %AppData%\MHControladoras\backup\
+    // O Velopack gerencia %LocalAppData%\MHControladoras\ e pode apagá-la durante
     // repair/reinstall. %AppData% (roaming) nunca é tocado pelo Velopack.
     private static readonly string LicenseBackupDir = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-        "MHAcesso", "backup");
+        "MHControladoras", "backup");
 
     private static readonly string[] LicenseFileNames = ["license.json", "license.dpapi", "machine.id"];
 
     private static void BackupLicenseFiles()
     {
         var appDataDir = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MHAcesso");
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MHControladoras");
         try
         {
             Directory.CreateDirectory(LicenseBackupDir);
@@ -450,7 +450,7 @@ internal static class Program
             return;
 
         var appDataDir = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MHAcesso");
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MHControladoras");
         try
         {
             Directory.CreateDirectory(appDataDir);
@@ -472,21 +472,19 @@ internal static class Program
         var localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
         var appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
 
-        var mhAcessoDir = Path.Combine(localAppData, "MHAcesso");
+        var mhControladorasDir = Path.Combine(localAppData, "MHControladoras");
 
         // Subdiretórios e arquivos que podem ser removidos com segurança
         var itemsToDelete = new[]
         {
-            Path.Combine(mhAcessoDir, "logs"),
-            Path.Combine(mhAcessoDir, "Logs"),
-            Path.Combine(mhAcessoDir, "Installers"),
-            Path.Combine(mhAcessoDir, "WebView2Data"),
-            Path.Combine(mhAcessoDir, "appsettings.json"),
-            Path.Combine(mhAcessoDir, "access-control-configs.json"),
-            // Legacy: diretório antigo ComandasXml (versões anteriores a 3.5.4)
-            Path.Combine(localAppData, "ComandasXml"),
+            Path.Combine(mhControladorasDir, "logs"),
+            Path.Combine(mhControladorasDir, "Logs"),
+            Path.Combine(mhControladorasDir, "Installers"),
+            Path.Combine(mhControladorasDir, "WebView2Data"),
+            Path.Combine(mhControladorasDir, "appsettings.json"),
+            Path.Combine(mhControladorasDir, "access-control-configs.json"),
             // Legacy: logs do LoggingService em %AppData%
-            Path.Combine(appData, "MHAcesso", "Logs"),
+            Path.Combine(appData, "MHControladoras", "Logs"),
         };
 
         foreach (var item in itemsToDelete)
@@ -501,20 +499,20 @@ internal static class Program
             catch { }
         }
 
-        // Remove %AppData%\MHAcesso se ficou vazio
+        // Remove %AppData%\MHControladoras se ficou vazio
         try
         {
-            var appDataMhAcesso = Path.Combine(appData, "MHAcesso");
-            if (Directory.Exists(appDataMhAcesso) && !Directory.EnumerateFileSystemEntries(appDataMhAcesso).Any())
-                Directory.Delete(appDataMhAcesso);
+            var appDataMhControladoras = Path.Combine(appData, "MHControladoras");
+            if (Directory.Exists(appDataMhControladoras) && !Directory.EnumerateFileSystemEntries(appDataMhControladoras).Any())
+                Directory.Delete(appDataMhControladoras);
         }
         catch { }
 
-        // Remove %LocalAppData%\MHAcesso se ficou vazio (license e machine.id foram mantidos → NÃO remove)
+        // Remove %LocalAppData%\MHControladoras se ficou vazio (license e machine.id foram mantidos → NÃO remove)
         try
         {
-            if (Directory.Exists(mhAcessoDir) && !Directory.EnumerateFileSystemEntries(mhAcessoDir).Any())
-                Directory.Delete(mhAcessoDir);
+            if (Directory.Exists(mhControladorasDir) && !Directory.EnumerateFileSystemEntries(mhControladorasDir).Any())
+                Directory.Delete(mhControladorasDir);
         }
         catch { }
     }

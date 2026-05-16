@@ -129,7 +129,7 @@ namespace comandasXml
                 
                 // Usar pasta específica do usurio ao invs de Temp
                 string appData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-                string userDataFolder = Path.Combine(appData, "MHAcesso", "WebView2Data");
+                string userDataFolder = Path.Combine(appData, "MHControladoras", "WebView2Data");
                 
                 // Criar pasta se não existir
                 if (!Directory.Exists(userDataFolder))

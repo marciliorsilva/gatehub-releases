@@ -45,7 +45,7 @@ namespace comandasXml.Models
     }
 
     /// <summary>
-    /// Dados da licença persistidos localmente em %LocalAppData%\MHAcesso\license.json
+    /// Dados da licença persistidos localmente em %LocalAppData%\MHControladoras\license.json
     /// </summary>
     public class LicenseData
     {

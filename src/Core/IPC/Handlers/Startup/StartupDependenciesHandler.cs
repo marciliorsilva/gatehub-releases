@@ -13,10 +13,10 @@ namespace comandasXml.IPC.Handlers.Startup
 
         public string ActionName => IPCActions.CHECK_STARTUP_DEPENDENCIES;
 
-        public Task<IPCResponse> HandleAsync(IPCMessage message)
+        public async Task<IPCResponse> HandleAsync(IPCMessage message)
         {
-            var result = _dependencyService.CheckStartupDependencies();
-            return Task.FromResult(IPCResponse.CreateSuccess(result, message.RequestId));
+            var result = await _dependencyService.CheckStartupDependenciesAsync();
+            return IPCResponse.CreateSuccess(result, message.RequestId);
         }
     }
 
