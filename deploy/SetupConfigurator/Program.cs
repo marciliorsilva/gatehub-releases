@@ -48,7 +48,7 @@ internal static class Program
     private static ParsedOptions ParseArguments(string[] args)
     {
         string? mode = null;
-        string databaseName = "MHAcessoDB";
+        string databaseName = "MHControladorasDB";
         string? server = null;
         string? port = null;
         string? username = null;
@@ -161,7 +161,7 @@ internal static class Program
         return new SetupRequest
         {
             Mode = GetOrDefault(values, "Mode", "local"),
-            DatabaseName = GetOrDefault(values, "DatabaseName", "MHAcessoDB"),
+            DatabaseName = GetOrDefault(values, "DatabaseName", "MHControladorasDB"),
             Server = GetOrNull(values, "Server"),
             Port = GetOrNull(values, "Port"),
             Username = GetOrNull(values, "Username"),

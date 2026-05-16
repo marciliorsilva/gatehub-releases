@@ -26,7 +26,7 @@ public class XmlMonitorServiceTests : IAsyncLifetime
 
     public Task InitializeAsync()
     {
-        _folderPath = Path.Combine(Path.GetTempPath(), "MHAcessoMonitorTests", Guid.NewGuid().ToString("N"));
+        _folderPath = Path.Combine(Path.GetTempPath(), "MHControladorasMonitorTests", Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(_folderPath);
         return Task.CompletedTask;
     }

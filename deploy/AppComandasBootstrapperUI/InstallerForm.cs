@@ -470,7 +470,7 @@ namespace AppComandasBootstrapperUI
             _configurationContentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
             _configurationContentLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 1F));
 
-            var databaseField = BuildTextBoxField("Nome do banco", out _databaseNameTextBox, "MHAcessoDB", false);
+            var databaseField = BuildTextBoxField("Nome do banco", out _databaseNameTextBox, "MHControladorasDB", false);
             var databaseHint = new Label
             {
                 Text = "Ex.: Nome interno do sistema",
@@ -939,7 +939,7 @@ namespace AppComandasBootstrapperUI
             _bootstrapper.BeginInstall(new DatabaseSetupOptions
             {
                 Mode = _localRadioButton.Checked ? "local" : "network",
-                DatabaseName = string.IsNullOrWhiteSpace(_databaseNameTextBox.Text) ? "MHAcessoDB" : _databaseNameTextBox.Text.Trim(),
+                DatabaseName = string.IsNullOrWhiteSpace(_databaseNameTextBox.Text) ? "MHControladorasDB" : _databaseNameTextBox.Text.Trim(),
                 Server = _serverTextBox.Text.Trim(),
                 Port = _portTextBox.Text.Trim(),
                 Username = _userTextBox.Text.Trim(),

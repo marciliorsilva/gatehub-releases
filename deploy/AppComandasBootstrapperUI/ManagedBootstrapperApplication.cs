@@ -304,7 +304,7 @@ namespace AppComandasBootstrapperUI
             {
                 var configPath = Path.Combine(
                     Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                    "MHAcesso",
+                    "MHControladoras",
                     "appsettings.json");
 
                 if (File.Exists(configPath))
@@ -321,7 +321,7 @@ namespace AppComandasBootstrapperUI
         {
             var directory = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "MHACESSO",
+                "MHControladoras",
                 "InstallerState");
 
             Directory.CreateDirectory(directory);
@@ -366,7 +366,7 @@ namespace AppComandasBootstrapperUI
             {
                 var path = Path.Combine(
                     Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                    "MHAcesso",
+                    "MHControladoras",
                     "license.json");
 
                 if (!File.Exists(path))
@@ -385,7 +385,7 @@ namespace AppComandasBootstrapperUI
                 var protectedBytes = Convert.FromBase64String(envelope.Data);
                 var plainBytes = ProtectedData.Unprotect(
                     protectedBytes,
-                    Encoding.UTF8.GetBytes("MHAcesso.License.v1"),
+                    Encoding.UTF8.GetBytes("MHControladoras.License.v1"),
                     DataProtectionScope.CurrentUser);
 
                 var plainJson = Encoding.UTF8.GetString(plainBytes);
@@ -436,7 +436,7 @@ namespace AppComandasBootstrapperUI
     public sealed class DatabaseSetupOptions
     {
         public string Mode { get; set; } = "local";
-        public string DatabaseName { get; set; } = "MHAcessoDB";
+        public string DatabaseName { get; set; } = "MHControladorasDB";
         public string Server { get; set; }
         public string Port { get; set; }
         public string Username { get; set; }

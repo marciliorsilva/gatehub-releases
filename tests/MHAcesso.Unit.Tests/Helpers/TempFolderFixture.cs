@@ -8,7 +8,7 @@ namespace MHControladoras.Unit.Tests.Helpers;
 public sealed class TempFolderFixture : IDisposable
 {
     public string FolderPath { get; } =
-        Path.Combine(Path.GetTempPath(), "MHAcessoTests", Guid.NewGuid().ToString("N"));
+        Path.Combine(Path.GetTempPath(), "MHControladorasTests", Guid.NewGuid().ToString("N"));
 
     public TempFolderFixture()
     {

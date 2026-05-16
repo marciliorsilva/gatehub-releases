@@ -101,7 +101,7 @@ public sealed class SetupWizardForm : Form
         databasePanel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 160));
         databasePanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         databasePanel.Controls.Add(new Label { Text = "Nome do banco", AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(0, 6, 8, 6) }, 0, 0);
-        _databaseNameTextBox = new TextBox { Dock = DockStyle.Fill, Text = string.IsNullOrWhiteSpace(defaults.DatabaseName) ? "MHAcessoDB" : defaults.DatabaseName };
+        _databaseNameTextBox = new TextBox { Dock = DockStyle.Fill, Text = string.IsNullOrWhiteSpace(defaults.DatabaseName) ? "MHControladorasDB" : defaults.DatabaseName };
         databasePanel.Controls.Add(_databaseNameTextBox, 1, 0);
         root.Controls.Add(databasePanel);
 
@@ -257,7 +257,7 @@ public sealed class SetupWizardForm : Form
         var request = new SetupRequest
         {
             Mode = _networkModeRadio.Checked ? "network" : "local",
-            DatabaseName = string.IsNullOrWhiteSpace(_databaseNameTextBox.Text) ? "MHAcessoDB" : _databaseNameTextBox.Text.Trim(),
+            DatabaseName = string.IsNullOrWhiteSpace(_databaseNameTextBox.Text) ? "MHControladorasDB" : _databaseNameTextBox.Text.Trim(),
             Server = string.IsNullOrWhiteSpace(_serverTextBox.Text) ? null : _serverTextBox.Text.Trim(),
             Port = string.IsNullOrWhiteSpace(_portTextBox.Text) ? null : _portTextBox.Text.Trim(),
             Username = string.IsNullOrWhiteSpace(_userTextBox.Text) ? null : _userTextBox.Text.Trim(),

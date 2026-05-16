@@ -84,7 +84,7 @@ public sealed class SetupOrchestrator
         }
 
         var databaseName = string.IsNullOrWhiteSpace(request.DatabaseName)
-            ? "MHAcessoDB"
+            ? "MHControladorasDB"
             : request.DatabaseName.Trim();
 
         var config = new DatabaseConfig
@@ -112,7 +112,7 @@ public sealed class SetupOrchestrator
         }
 
         var databaseName = string.IsNullOrWhiteSpace(request.DatabaseName)
-            ? "MHAcessoDB"
+            ? "MHControladorasDB"
             : request.DatabaseName.Trim();
 
         var (testSuccess, testMessage, testDetails) = await _databaseService.TestNetworkConnectionAsync(
