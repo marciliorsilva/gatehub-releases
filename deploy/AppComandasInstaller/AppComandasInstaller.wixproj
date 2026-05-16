@@ -6,7 +6,7 @@
     <ProductVersion>3.10</ProductVersion>
     <ProjectGuid>7cb0c333-a8b3-47f7-a501-cf98985fd67f</ProjectGuid>
     <SchemaVersion>2.0</SchemaVersion>
-    <OutputName>MH-Acesso-Comandas-3.5.5</OutputName>
+    <OutputName>MH-Controladoras-1.0.0</OutputName>
     <OutputType>Package</OutputType>
     <DefineConstants>SourceDir=SourceFiles\App\;AppSourceDir=SourceFiles\App</DefineConstants>
     <SuppressValidation>true</SuppressValidation>

@@ -7,7 +7,7 @@ param(
 $ErrorActionPreference = "Stop"
 
 Write-Host "`n========================================" -ForegroundColor Cyan
-Write-Host "BUILD DO INSTALADOR MH ACESSO" -ForegroundColor Cyan
+Write-Host "BUILD DO INSTALADOR MH CONTROLADORAS" -ForegroundColor Cyan
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host "Configuracao: $Configuration" -ForegroundColor White
 Write-Host "========================================`n" -ForegroundColor Cyan
@@ -33,17 +33,12 @@ if (-not $SkipAppBuild) {
 
     Push-Location $ProjectRoot
     try {
-        dotnet publish .\comandasXml.csproj -c $Configuration -r win-x64 --self-contained true -p:PublishSingleFile=false
+        dotnet publish .\MHControladoras.csproj -c $Configuration -r win-x64 --self-contained true -p:PublishSingleFile=false
         if ($LASTEXITCODE -ne 0) {
             throw "Erro ao buildar aplicacao"
         }
 
-        dotnet publish .\deploy\SetupConfigurator\SetupConfigurator.csproj -c $Configuration -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true
-        if ($LASTEXITCODE -ne 0) {
-            throw "Erro ao buildar SetupConfigurator"
-        }
-
-        Write-Host "   OK: Aplicacao e SetupConfigurator buildados com sucesso`n" -ForegroundColor Green
+        Write-Host "   OK: Aplicacao buildada com sucesso`n" -ForegroundColor Green
     }
     catch {
         Write-Host "   ERRO: $($_.Exception.Message)" -ForegroundColor Red
@@ -60,7 +55,6 @@ else {
 Write-Host "2. Copiando arquivos para SourceFiles..." -ForegroundColor Yellow
 
 try {
-    # Limpar SourceFiles/App completamente antes de copiar para evitar acúmulo de arquivos stale
     if (Test-Path $SourceAppPath) {
         Remove-Item -Path $SourceAppPath -Recurse -Force
         Write-Host "   OK: SourceFiles\App limpo (removidos arquivos stale)" -ForegroundColor Green
@@ -68,21 +62,14 @@ try {
     New-Item -ItemType Directory -Path $SourceAppPath -Force | Out-Null
 
     $publishPath = Join-Path $ProjectRoot "bin\$Configuration\net8.0-windows\win-x64\publish"
-    $setupConfiguratorPublishPath = Join-Path $ProjectRoot "deploy\SetupConfigurator\bin\$Configuration\net8.0-windows\win-x64\publish"
 
     if (-not (Test-Path $publishPath)) {
         throw "Pasta de publish nao encontrada: $publishPath"
     }
 
-    if (-not (Test-Path $setupConfiguratorPublishPath)) {
-        throw "Pasta de publish do SetupConfigurator nao encontrada: $setupConfiguratorPublishPath"
-    }
-
     Copy-Item (Join-Path $publishPath "*") $SourceAppPath -Recurse -Force
-    Copy-Item (Join-Path $setupConfiguratorPublishPath "SetupConfigurator.exe") $SourceAppPath -Force
 
     Write-Host "   OK: Arquivos copiados de $publishPath" -ForegroundColor Green
-    Write-Host "   OK: SetupConfigurator copiado de $setupConfiguratorPublishPath" -ForegroundColor Green
     Write-Host "   OK: Arquivos copiados com sucesso`n" -ForegroundColor Green
 }
 catch {
@@ -93,39 +80,32 @@ catch {
 Write-Host "3. Criando recursos visuais..." -ForegroundColor Yellow
 
 try {
-    $visualResourcesScript = Join-Path $InstallerRoot "Scripts\CreateVisualResources.ps1"
+    New-Item -ItemType Directory -Path $IconsPath -Force | Out-Null
+    New-Item -ItemType Directory -Path $LicensePath -Force | Out-Null
 
-    if (Test-Path $visualResourcesScript) {
-        Push-Location $InstallerRoot
-        try {
-            & $visualResourcesScript
-        }
-        finally {
-            Pop-Location
+    $iconSource = Join-Path $InstallerRoot "SourceFiles\Icons\app-icon.ico"
+    if (-not (Test-Path $iconSource)) {
+        $iconFallback = Join-Path $ProjectRoot "ui\public\icon-comanda.ico"
+        if (Test-Path $iconFallback) {
+            Copy-Item $iconFallback (Join-Path $IconsPath "app-icon.ico") -Force
         }
     }
-    else {
-        New-Item -ItemType Directory -Path $IconsPath -Force | Out-Null
-        New-Item -ItemType Directory -Path $LicensePath -Force | Out-Null
 
-        $iconSource = Join-Path $ProjectRoot "ui\public\icon-comanda.ico"
-        if (Test-Path $iconSource) {
-            Copy-Item $iconSource (Join-Path $IconsPath "app-icon.ico") -Force
-        }
-
-        $licenseContent = @"
+    $licenseFile = Join-Path $LicensePath "License.rtf"
+    if (-not (Test-Path $licenseFile)) {
+        $licenseContent = @'
 {\rtf1\ansi\deff0
 {\fonttbl{\f0\fnil Arial;}}
 \f0\fs20
 
 CONTRATO DE LICENCA
 
-MH ACESSO - Sistema de Comandas
+MH Controladoras
 
 Copyright (c) 2025 MH ACESSO
 }
-"@
-        Set-Content -Path (Join-Path $LicensePath "License.rtf") -Value $licenseContent -Encoding UTF8
+'@
+        Set-Content -Path $licenseFile -Value $licenseContent -Encoding UTF8
     }
 
     Write-Host "   OK: Recursos visuais prontos`n" -ForegroundColor Green
@@ -140,8 +120,7 @@ $filesOK = $true
 
 if (-not (Test-Path (Join-Path $InstallerRoot "Product.wxs"))) { $filesOK = $false; Write-Host "   ERRO: Product.wxs nao encontrado!" -ForegroundColor Red }
 if (-not (Test-Path (Join-Path $InstallerRoot "AppComponents.wxs"))) { $filesOK = $false; Write-Host "   ERRO: AppComponents.wxs nao encontrado!" -ForegroundColor Red }
-if (-not (Test-Path (Join-Path $InstallerRoot "SourceFiles\App\comandasXml.exe"))) { $filesOK = $false; Write-Host "   ERRO: comandasXml.exe nao encontrado!" -ForegroundColor Red }
-if (-not (Test-Path (Join-Path $InstallerRoot "SourceFiles\App\SetupConfigurator.exe"))) { $filesOK = $false; Write-Host "   ERRO: SetupConfigurator.exe nao encontrado!" -ForegroundColor Red }
+if (-not (Test-Path (Join-Path $InstallerRoot "SourceFiles\App\MHControladoras.exe"))) { $filesOK = $false; Write-Host "   ERRO: MHControladoras.exe nao encontrado!" -ForegroundColor Red }
 if (-not (Test-Path (Join-Path $InstallerRoot "SourceFiles\License\License.rtf"))) { Write-Host "   AVISO: License.rtf nao encontrado" -ForegroundColor Yellow }
 
 if (-not $filesOK) {
@@ -172,7 +151,7 @@ catch {
     exit 1
 }
 
-$msiPath = Join-Path $InstallerRoot "bin\x64\$Configuration\MH-Acesso-Comandas-3.5.5.msi"
+$msiPath = Join-Path $InstallerRoot "bin\x64\$Configuration\MH-Controladoras-1.0.0.msi"
 if (-not (Test-Path $msiPath)) {
     Write-Host "   ERRO: MSI nao foi gerado!" -ForegroundColor Red
     exit 1

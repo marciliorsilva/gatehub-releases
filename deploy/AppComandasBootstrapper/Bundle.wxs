@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- ============================================================================
-     App Comandas - Bootstrapper (Burn)
+     MH Controladoras - Bootstrapper (Burn)
      WiX Toolset v3
-     
-     Descricao: Instalador unificado (EXE) que instala automaticamente:
+
+     Instala automaticamente:
      1. .NET Runtime 8.0 x64
      2. Microsoft Edge WebView2 Runtime
-     3. SQL Server LocalDB (opcional)
+     3. SQL Server LocalDB (obrigatorio — banco local sempre necessario)
      4. Aplicacao principal (MSI)
-     
+
      Modo: Offline - Todos os pacotes incluidos (Compressed=yes)
      Plataforma: x64
      ============================================================================ -->
@@ -16,42 +16,17 @@
      xmlns:bal="http://schemas.microsoft.com/wix/BalExtension"
      xmlns:util="http://schemas.microsoft.com/wix/UtilExtension">
 
-  <!-- ==========================================================================
-       BUNDLE PRINCIPAL
-       
-       Define as propriedades principais do instalador Bundle (EXE)
-       - Name: Nome exibido no instalador e no Painel de Controle
-       - Version: Versao do bundle (incrementar a cada release)
-       - Manufacturer: Nome da empresa/desenvolvedor
-       - UpgradeCode: GUID fixo (NUNCA mudar - identifica familia de versoes)
-       - IconSourceFile: Icone do EXE
-       - DisableModify: Desabilita botao "Modificar" no Painel de Controle
-       - DisableRemove: Permite desinstalacao
-       ========================================================================== -->
-  <Bundle Name="MH Acesso - Sistema de Comandas"
-          Version="3.5.5.0"
+  <Bundle Name="MH Controladoras"
+          Version="1.0.0.0"
           Manufacturer="MH ACESSO"
-          UpgradeCode="4aa1da75-f40f-4928-998c-33da2b2abdcc"
+          UpgradeCode="901A8DA4-5D90-4A88-9CA9-75DDC16E0AFD"
           IconSourceFile="Resources\app-icon.ico"
-          AboutUrl="https://github.com/marciliorsilva/mhacesso-comandas-ui"
-          HelpUrl="https://github.com/marciliorsilva/mhacesso-comandas-ui"
-          UpdateUrl="https://github.com/marciliorsilva/mhacesso-comandas-ui"
+          AboutUrl="https://github.com/marciliorsilva/mh-controladoras-releases"
+          HelpUrl="https://github.com/marciliorsilva/mh-controladoras-releases"
+          UpdateUrl="https://github.com/marciliorsilva/mh-controladoras-releases"
           DisableModify="no"
           DisableRemove="no">
 
-    <!-- ======================================================================
-         BOOTSTRAPPER APPLICATION (UI)
-         
-         WixStandardBootstrapperApplication.RtfLicense:
-         - Interface padrao do WiX com suporte a licenca RTF
-         - Exibe telas: Welcome, License, Install, Progress, Finish
-         - LicenseFile: Arquivo RTF com termos da licenca (OBRIGATORIO)
-         - LogoFile: Logo 500x75 pixels (opcional)
-         - ThemeFile: XML com customizacao de cores/layout (opcional)
-         - LocalizationFile: Arquivo WXL com strings traduzidas (opcional)
-         - ShowVersion: Exibe versao na tela de boas-vindas
-         - SuppressOptionsUI: Oculta tela de opcoes (pasta, componentes)
-         ====================================================================== -->
     <BootstrapperApplicationRef Id="ManagedBootstrapperApplicationHost.RtfLicense.Minimal">
       <Payload SourceFile="$(var.AppComandasBootstrapperUI.TargetPath)" />
       <Payload SourceFile="$(var.AppComandasBootstrapperUI.TargetDir)BootstrapperCore.config" />
@@ -61,70 +36,13 @@
         NetFxPackageId="DotNetRuntime8" />
     </BootstrapperApplicationRef>
 
-    <!-- ======================================================================
-         VARIAVEIS DO BUNDLE
-         
-         Variaveis compartilhadas entre o Bundle e os pacotes MSI:
-         - InstallFolder: Pasta de instalacao da aplicacao
-         - LaunchApplication: Flag para iniciar aplicacao apos instalacao
-         - InstallLocalDB: Flag para instalar SQL LocalDB (opcional)
-         ====================================================================== -->
-    <Variable Name="InstallFolder" Type="string" Value="[ProgramFiles64Folder]MH ACESSO" />
+    <Variable Name="InstallFolder" Type="string" Value="[ProgramFiles64Folder]MH Controladoras" />
     <Variable Name="LaunchApplication" Type="numeric" Value="1" />
-    <Variable Name="InstallLocalDB" Type="numeric" Value="0" />
-    <Variable Name="RunDatabaseSetup" Type="numeric" Value="1" />
-    <Variable Name="DatabaseMode" Type="string" Value="local" />
-    <Variable Name="DatabaseName" Type="string" Value="MHAcessoDB" />
-    <Variable Name="DatabaseServer" Type="string" Value="" />
-    <Variable Name="DatabasePort" Type="string" Value="" />
-    <Variable Name="DatabaseUser" Type="string" Value="" />
-    <Variable Name="DatabaseSetupRequestFile" Type="string" Value="" />
 
-    <!-- ======================================================================
-         CADEIA DE INSTALACAO (CHAIN)
-         
-         Define a ordem de instalacao dos pacotes.
-         Ordem atual:
-         1. .NET Runtime 8.0 x64 (prerequisito - obrigatorio)
-         2. WebView2 Runtime (prerequisito - obrigatorio)
-         3. SQL Server LocalDB (opcional)
-         4. Aplicacao principal MSI (obrigatorio)
-         
-         Cada pacote e instalado em sequencia. Se um pacote Vital falhar,
-         a instalacao e abortada.
-         ====================================================================== -->
     <Chain>
 
-      <!-- ==================================================================
-           PACOTE 1: .NET RUNTIME 8.0 X64
-           
-           Prerequisito obrigatorio para executar aplicacoes .NET 8
-           
-           Propriedades importantes:
-           - SourceFile: Caminho relativo ao instalador EXE
-           - Compressed: yes = Incluir no EXE final (modo offline)
-           - PerMachine: yes = Instalacao para todos os usuarios
-           - Permanent: no = Remove ao desinstalar Bundle
-           - Vital: yes = Instalacao falha se este pacote falhar
-           - Cache: yes = Mantem copia no Package Cache para reparacao
-           - DetectCondition: Condicao para detectar se ja esta instalado
-           - InstallCondition: Condicao para instalar (NOT DetectCondition)
-           
-           Comandos:
-           - InstallCommand: /install /quiet /norestart
-             /install = modo instalacao
-             /quiet = sem UI
-             /norestart = nao reiniciar automaticamente
-           - RepairCommand: /repair /quiet /norestart
-           - UninstallCommand: /uninstall /quiet /norestart
-           
-           Exit Codes:
-           - 0 = sucesso
-           - 1641 = sucesso com reinicializacao forçada
-           - 3010 = sucesso com reinicializacao agendada
-           - Outros = erro
-           ================================================================== -->
-      <ExePackage 
+      <!-- PACOTE 1: .NET RUNTIME 8.0 X64 -->
+      <ExePackage
         Id="DotNetRuntime8"
         DisplayName=".NET Runtime 8.0 x64"
         Description="Microsoft .NET Runtime 8.0 - Necessario para executar a aplicacao"
@@ -137,33 +55,14 @@
         Compressed="yes"
         Vital="yes"
         Cache="yes">
-        
-        <!-- Exit codes do instalador .NET -->
         <ExitCode Value="0" Behavior="success" />
         <ExitCode Value="1641" Behavior="forceReboot" />
         <ExitCode Value="3010" Behavior="scheduleReboot" />
         <ExitCode Behavior="error" />
       </ExePackage>
 
-      <!-- ==================================================================
-           PACOTE 2: MICROSOFT EDGE WEBVIEW2 RUNTIME
-           
-           Prerequisito obrigatorio para interface da aplicacao (WebView2)
-           
-           Instalador standalone evergreen (sempre atualizado)
-           Tamanho: ~1.6 MB
-           
-           Comandos:
-           - /silent /install = instalacao silenciosa
-           - /silent /repair = reparo silencioso
-           - /silent /uninstall = desinstalacao silenciosa
-           
-           Exit Codes:
-           - 0 = sucesso
-           - 3010 = sucesso com reinicializacao agendada
-           - Outros = erro
-           ================================================================== -->
-      <ExePackage 
+      <!-- PACOTE 2: MICROSOFT EDGE WEBVIEW2 RUNTIME -->
+      <ExePackage
         Id="WebView2Runtime"
         DisplayName="Microsoft Edge WebView2 Runtime"
         Description="WebView2 Runtime - Necessario para a interface da aplicacao"
@@ -176,70 +75,34 @@
         Compressed="yes"
         Vital="yes"
         Cache="yes">
-        
-        <!-- Exit codes do instalador WebView2 -->
         <ExitCode Value="0" Behavior="success" />
         <ExitCode Value="3010" Behavior="scheduleReboot" />
         <ExitCode Behavior="error" />
       </ExePackage>
 
-      <!-- ==================================================================
-           PACOTE 3: SQL SERVER LOCALDB (OPCIONAL)
-           
-           Banco de dados local para a aplicacao
-           Tamanho: ~63 MB
-           
-           Instalado apenas se:
-           - Usuario selecionar na UI (InstallLocalDB=1)
-           - OU componente nao estiver instalado E usuario nao desmarcar
-           
-           Propriedades MSI:
-           - IACCEPTSQLLOCALDBLICENSETERMS=YES: Aceita EULA automaticamente
-          - Nao definir INSTALLLEVEL: deixa o MSI selecionar os recursos padrao do LocalDB
-           
-           Vital: no = Instalacao continua se falhar
-           
-           NOTA: MsiPackage nao suporta DetectCondition
-           A deteccao e feita pela propria logica do Windows Installer
-           ================================================================== -->
-      <MsiPackage 
+      <!-- PACOTE 3: SQL SERVER LOCALDB (OBRIGATORIO)
+           O MH Controladoras usa exclusivamente banco local. -->
+      <MsiPackage
         Id="SqlLocalDB"
         DisplayName="SQL Server LocalDB"
-        Description="Banco de dados local (Opcional)"
+        Description="Banco de dados local (obrigatorio para MH Controladoras)"
         SourceFile="Packages\SqlLocalDB.msi"
         DisplayInternalUI="no"
         EnableFeatureSelection="no"
         ForcePerMachine="yes"
         Permanent="yes"
         Compressed="yes"
-        Vital="no"
-        Cache="yes"
-        InstallCondition="InstallLocalDB">
-        
-        <!-- Propriedades do MSI -->
+        Vital="yes"
+        Cache="yes">
         <MsiProperty Name="IACCEPTSQLLOCALDBLICENSETERMS" Value="YES" />
       </MsiPackage>
 
-      <!-- ==================================================================
-           PACOTE 4: APLICACAO PRINCIPAL (MSI)
-           
-           MSI da aplicacao MH Acesso - Sistema de Comandas
-           
-           Sempre instalado (Vital=yes, sem InstallCondition)
-           
-           Propriedades passadas do Bundle para o MSI:
-           - INSTALLFOLDER: Pasta de instalacao escolhida
-           - LAUNCHAPPLICATION: Flag para abrir app apos instalacao
-
-           DisplayInternalUI: no = Usa UI do Bundle, nao do MSI
-           EnableFeatureSelection: yes = Permite escolher componentes
-           ForcePerMachine: yes = Instalacao para todos os usuarios
-           ================================================================== -->
-      <MsiPackage 
+      <!-- PACOTE 4: APLICACAO PRINCIPAL (MSI) -->
+      <MsiPackage
         Id="MainApplication"
-        DisplayName="MH Acesso - Sistema de Comandas"
-        Description="Aplicacao principal do sistema de comandas"
-              SourceFile="..\AppComandasInstaller\bin\x64\Release\MH-Acesso-Comandas-3.5.5.msi"
+        DisplayName="MH Controladoras"
+        Description="Sistema de Controle de Catracas e Controladoras SEC"
+        SourceFile="..\AppComandasInstaller\bin\x64\Release\MH-Controladoras-1.0.0.msi"
         DisplayInternalUI="no"
         EnableFeatureSelection="yes"
         ForcePerMachine="yes"
@@ -247,35 +110,12 @@
         Compressed="yes"
         Vital="yes"
         Cache="yes">
-
-        <!-- Passar variaveis do Bundle para o MSI -->
         <MsiProperty Name="INSTALLFOLDER" Value="[InstallFolder]" />
         <MsiProperty Name="LAUNCHAPPLICATION" Value="[LaunchApplication]" />
       </MsiPackage>
 
-      <ExePackage
-        Id="DatabaseSetupConfigurator"
-        DisplayName="Configuracao inicial do banco de dados"
-        Description="Executa a configuracao inicial do banco de dados local ou em rede"
-        SourceFile="..\SetupConfigurator\bin\Release\net8.0-windows\win-x64\publish\SetupConfigurator.exe"
-        InstallCommand='--request-file "[DatabaseSetupRequestFile]"'
-        PerMachine="no"
-        Permanent="yes"
-        Compressed="yes"
-        Vital="yes"
-        Cache="no"
-        InstallCondition="RunDatabaseSetup">
-
-        <ExitCode Value="0" Behavior="success" />
-        <ExitCode Behavior="error" />
-      </ExePackage>
-
     </Chain>
 
   </Bundle>
-
-  <!-- NOTA: Detecção de componentes removida temporariamente para build inicial -->
-  <!-- A detecção via registro será implementada em versão futura -->
-  <!-- Por ora, os pacotes serão sempre executados (detecção interna dos instaladores) -->
 
 </Wix>

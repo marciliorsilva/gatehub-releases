@@ -176,7 +176,7 @@ if (-not $token) {
 
 $tag = "v$Version"
 if ([string]::IsNullOrWhiteSpace($ReleaseName)) {
-    $ReleaseName = "MH Acesso Comandas $Version"
+    $ReleaseName = "MH Controladoras $Version"
 }
 
 Write-Section "VELOPACK GITHUB RELEASE"

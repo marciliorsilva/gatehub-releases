@@ -6,7 +6,7 @@
     <ProductVersion>3.11</ProductVersion>
     <ProjectGuid>4aa1da75-f40f-4928-998c-33da2b2abdcc</ProjectGuid>
     <SchemaVersion>2.0</SchemaVersion>
-    <OutputName>MH-Acesso-Comandas-3.5.5</OutputName>
+    <OutputName>MH-Controladoras-1.0.0</OutputName>
     <OutputType>Bundle</OutputType>
   </PropertyGroup>
   <!-- Prevent outdated EnsureWixToolsetInstalled target from running by marking targets as imported -->

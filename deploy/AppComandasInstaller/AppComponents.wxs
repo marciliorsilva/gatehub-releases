@@ -17,13 +17,13 @@
   <Fragment>
     <ComponentGroup Id="AppExecutable" Directory="INSTALLFOLDER">
       
-      <Component Id="MainExecutable" 
-                 Guid="8A3F2D1C-E4B7-4A96-B2C5-1D7E3F8A9B0C" 
+      <Component Id="MainExecutable"
+                 Guid="8A3F2D1C-E4B7-4A96-B2C5-1D7E3F8A9B0C"
                  Win64="yes">
-        <File Id="MainExeFile" 
-              Source="SourceFiles\App\comandasXml.exe" 
-              Name="comandasXml.exe"
-              KeyPath="yes" 
+        <File Id="MainExeFile"
+              Source="SourceFiles\App\MHControladoras.exe"
+              Name="MHControladoras.exe"
+              KeyPath="yes"
               Checksum="yes"
               Vital="yes" />
       </Component>
@@ -151,9 +151,9 @@
         
         <!-- Atalho no Menu Iniciar -->
         <Shortcut Id="ApplicationStartMenuShortcut"
-                  Name="MH Acesso - Sistema de Comandas"
-                  Description="Sistema de Controle de Comandas"
-                  Target="[INSTALLFOLDER]comandasXml.exe"
+                  Name="MH Controladoras"
+                  Description="Sistema de Controle de Catracas"
+                  Target="[INSTALLFOLDER]MHControladoras.exe"
                   WorkingDirectory="INSTALLFOLDER"
                   Icon="AppIcon"
                   IconIndex="0" />
@@ -164,7 +164,7 @@
         
         <!-- Entrada no registro (necessaria para KeyPath) -->
         <RegistryValue Root="HKCU" 
-                       Key="Software\MH ACESSO\Sistema de Comandas" 
+                       Key="Software\MH ACESSO\Controladoras" 
                        Name="installed" 
                        Type="integer" 
                        Value="1" 
@@ -185,16 +185,16 @@
         
         <!-- Atalho na Area de Trabalho -->
         <Shortcut Id="ApplicationDesktopShortcut"
-                  Name="MH Acesso - Sistema de Comandas"
-                  Description="Sistema de Controle de Comandas"
-                  Target="[INSTALLFOLDER]comandasXml.exe"
+                  Name="MH Controladoras"
+                  Description="Sistema de Controle de Catracas"
+                  Target="[INSTALLFOLDER]MHControladoras.exe"
                   WorkingDirectory="INSTALLFOLDER"
                   Icon="AppIcon"
                   IconIndex="0" />
         
         <!-- Entrada no registro (necessaria para KeyPath) -->
         <RegistryValue Root="HKCU" 
-                       Key="Software\MH ACESSO\Sistema de Comandas" 
+                       Key="Software\MH ACESSO\Controladoras" 
                        Name="desktopShortcut" 
                        Type="integer" 
                        Value="1" 
@@ -218,7 +218,7 @@
         
         <!-- Chave principal da aplicacao -->
         <RegistryKey Root="HKLM" 
-                     Key="Software\MH ACESSO\Sistema de Comandas"
+                     Key="Software\MH ACESSO\Controladoras"
                      ForceCreateOnInstall="yes">
           
           <!-- Versao instalada -->
@@ -260,7 +260,7 @@
           <!-- Executavel principal -->
           <RegistryValue Type="string" 
                          Name="ExecutablePath" 
-                         Value="[INSTALLFOLDER]comandasXml.exe" />
+                         Value="[INSTALLFOLDER]MHControladoras.exe" />
           
           <!-- Caminho do frontend -->
           <RegistryValue Type="string" 
@@ -282,7 +282,7 @@
                  Win64="yes">
         
         <RegistryKey Root="HKLM" 
-                     Key="Software\MH ACESSO\Sistema de Comandas\Uninstall"
+                     Key="Software\MH ACESSO\Controladoras\Uninstall"
                      ForceCreateOnInstall="yes">
           
           <RegistryValue Type="integer" 
@@ -308,7 +308,7 @@
                  Win64="yes">
         
         <RegistryKey Root="HKLM" 
-                     Key="Software\MH ACESSO\Sistema de Comandas\Settings"
+                     Key="Software\MH ACESSO\Controladoras\Settings"
                      ForceCreateOnInstall="yes">
           
           <RegistryValue Type="integer" 
@@ -342,7 +342,7 @@
                  Win64="yes">
         
         <RegistryKey Root="HKCU" 
-                     Key="Software\MH ACESSO\Sistema de Comandas\UserPreferences"
+                     Key="Software\MH ACESSO\Controladoras\UserPreferences"
                      ForceCreateOnInstall="yes">
           
           <RegistryValue Type="integer" 
@@ -370,11 +370,4 @@
   </Fragment>
 
 
-  <Fragment>
-    <ComponentGroup Id="SetupConfiguratorFiles" Directory="INSTALLFOLDER">
-      <Component Id="SetupConfiguratorExeComponent" Guid="0B0E7D8F-9A52-4374-8FB5-3D6D6F94B0E2" Win64="yes">
-        <File Id="SetupConfiguratorExe" Source="SourceFiles\App\SetupConfigurator.exe" KeyPath="yes" />
-      </Component>
-    </ComponentGroup>
-  </Fragment>
 </Wix>

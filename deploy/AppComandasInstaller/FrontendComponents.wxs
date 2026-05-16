@@ -15,8 +15,20 @@
                 <Component Id="cmpF6C95BD443096D7A8700EEA21BC2F367" Guid="{F762BF84-4DF8-42F9-ACE6-AC6B11672A5F}" Win64="yes">
                     <File Id="fil9366D353F4FC176674C482140CC55A4C" KeyPath="yes" Source="SourceFiles\App\ui\dist\assets\index.js" />
                 </Component>
-                <Component Id="cmpLabConsolePage" Guid="{A3F1C2D4-5E6B-7890-ABCD-EF1234567890}" Win64="yes">
-                    <File Id="filLabConsolePage" KeyPath="yes" Source="SourceFiles\App\ui\dist\assets\LabConsolePage.js" />
+                <Component Id="cmpControladorasApp" Guid="{A3F1C2D4-5E6B-7890-ABCD-EF1234567891}" Win64="yes">
+                    <File Id="filControladorasApp" KeyPath="yes" Source="SourceFiles\App\ui\dist\assets\ControladorasApp.js" />
+                </Component>
+                <Component Id="cmpIndex2Js" Guid="{B4F2C3D5-6E7B-8901-BCDE-F12345678902}" Win64="yes">
+                    <File Id="filIndex2Js" KeyPath="yes" Source="SourceFiles\App\ui\dist\assets\index2.js" />
+                </Component>
+                <Component Id="cmpIndex3Js" Guid="{C5F3D4E6-7F8C-9012-CDEF-012345678903}" Win64="yes">
+                    <File Id="filIndex3Js" KeyPath="yes" Source="SourceFiles\App\ui\dist\assets\index3.js" />
+                </Component>
+                <Component Id="cmpCircleCheckBig" Guid="{D6A4E5F7-8A9D-0123-DEF0-123456789014}" Win64="yes">
+                    <File Id="filCircleCheckBig" KeyPath="yes" Source="SourceFiles\App\ui\dist\assets\circle-check-big.js" />
+                </Component>
+                <Component Id="cmpDownloadJs" Guid="{E7B5F6A8-9B0E-1234-EF01-234567890125}" Win64="yes">
+                    <File Id="filDownloadJs" KeyPath="yes" Source="SourceFiles\App\ui\dist\assets\download.js" />
                 </Component>
             </Directory>
         </DirectoryRef>
@@ -27,7 +39,11 @@
             <ComponentRef Id="cmpEFE77D5824B9C5B457694A61C2540CB6" />
             <ComponentRef Id="cmpBD35DAF346137017535639FFA39AE819" />
             <ComponentRef Id="cmpF6C95BD443096D7A8700EEA21BC2F367" />
-            <ComponentRef Id="cmpLabConsolePage" />
+            <ComponentRef Id="cmpControladorasApp" />
+            <ComponentRef Id="cmpIndex2Js" />
+            <ComponentRef Id="cmpIndex3Js" />
+            <ComponentRef Id="cmpCircleCheckBig" />
+            <ComponentRef Id="cmpDownloadJs" />
         </ComponentGroup>
     </Fragment>
 </Wix>

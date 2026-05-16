@@ -113,8 +113,7 @@
       <!-- Componentes principais da aplicação -->
       <ComponentGroupRef Id="AppFilesGroup" />
       <ComponentGroupRef Id="AppRegistry" />
-      <ComponentGroupRef Id="SetupConfiguratorFiles" />
-      
+
       <!-- Atalhos no sistema (definidos em AppComponents.wxs) -->
       <ComponentRef Id="ApplicationShortcut" />
     </Feature>

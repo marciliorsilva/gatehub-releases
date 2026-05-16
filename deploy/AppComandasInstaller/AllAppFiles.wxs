@@ -18,19 +18,19 @@
                 <File Id="filE90347B97ED4AE7124A57EB903AE43EE" KeyPath="yes" Source="$(var.AppSourceDir)\clrjit.dll" />
             </Component>
             <Component Id="cmp4608A1A7574EB183B0775602A5B64BDD" Guid="{0DAA8581-9060-4625-8938-F08680775F69}">
-                <File Id="filDD4759E1D9DFA96100E77B3154517333" KeyPath="yes" Source="$(var.AppSourceDir)\comandasXml.deps.json" />
+                <File Id="filDD4759E1D9DFA96100E77B3154517333" KeyPath="yes" Source="$(var.AppSourceDir)\MHControladoras.deps.json" />
             </Component>
             <Component Id="cmp365038975CF7ECD389FA3E754ECBC182" Guid="{CD8F7177-3E27-4BA4-998B-7EB6F2AB3E3F}">
-                <File Id="filEF93743C4A96290183A7D07EAB80C8CD" KeyPath="yes" Source="$(var.AppSourceDir)\comandasXml.dll" />
+                <File Id="filEF93743C4A96290183A7D07EAB80C8CD" KeyPath="yes" Source="$(var.AppSourceDir)\MHControladoras.dll" />
             </Component>
             <Component Id="cmp95771AE14D2E59BF0389B12D0CF9A952" Guid="{03F9FA9D-82BF-4AA3-A50A-F566CC3CAFD7}">
-                <File Id="filB9C2D0EBEE44872BB6913607D74F97EE" KeyPath="yes" Source="$(var.AppSourceDir)\comandasXml.exe" />
+                <File Id="filB9C2D0EBEE44872BB6913607D74F97EE" KeyPath="yes" Source="$(var.AppSourceDir)\MHControladoras.exe" />
             </Component>
             <Component Id="cmp170C3E39633B38312FCC8040A359C527" Guid="{2F4CA262-49FE-43BA-A4CD-58E4EFCE7753}">
-                <File Id="fil3697C34977B77B1AB6A2FBF9965500B0" KeyPath="yes" Source="$(var.AppSourceDir)\comandasXml.pdb" />
+                <File Id="fil3697C34977B77B1AB6A2FBF9965500B0" KeyPath="yes" Source="$(var.AppSourceDir)\MHControladoras.pdb" />
             </Component>
             <Component Id="cmp634EA194D09C6AE7A4E227C1151D3AB0" Guid="{204F0D00-36B2-4713-854E-EA9A06BFF869}">
-                <File Id="fil2EE637910A442D469B78158C5456A914" KeyPath="yes" Source="$(var.AppSourceDir)\comandasXml.runtimeconfig.json" />
+                <File Id="fil2EE637910A442D469B78158C5456A914" KeyPath="yes" Source="$(var.AppSourceDir)\MHControladoras.runtimeconfig.json" />
             </Component>
             <Component Id="cmp1FAC008E6AA14459AD5390EB28F23EFE" Guid="{E04BB46F-E827-48ED-8A26-7FCC78846755}">
                 <File Id="filDCDD15F7F6F6F4476AD67EA901580BA2" KeyPath="yes" Source="$(var.AppSourceDir)\coreclr.dll" />

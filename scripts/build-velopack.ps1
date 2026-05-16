@@ -120,7 +120,7 @@ Assert-PathInsideRepo -Path $outputRootPath -Name "OutputRoot"
 Assert-PathInsideRepo -Path $publishDir -Name "PublishDir"
 Assert-PathInsideRepo -Path $packageDir -Name "PackageDir"
 
-Write-Section "VELOPACK PACKAGE - MH ACESSO"
+Write-Section "VELOPACK PACKAGE - MH CONTROLADORAS"
 Write-Host "Versao:       $Version (assembly) / $VpkVersion (vpk)" -ForegroundColor Gray
 Write-Host "PackId:       $PackId" -ForegroundColor Gray
 Write-Host "Runtime:      $Runtime" -ForegroundColor Gray
