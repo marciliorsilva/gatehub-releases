@@ -1,33 +1,17 @@
 import { AlertTriangle, Clock, Download, RefreshCw, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { useAuth } from '../../app/contexts';
-import { appUpdateService, type AppUpdateCheckResult } from '../../features/dashboard/services/appUpdateService';
+import { appUpdateService, type AppUpdateCheckResult } from '../services/appUpdateService';
 
 type NoticeStatus = 'idle' | 'checking' | 'downloading' | 'applying' | 'error';
 
-interface Props {
-  /**
-   * When true (default), the notice is only visible to ADMIN_MASTER.
-   * Set to false to show to all users (terminals, login screen).
-   */
-  restrictToAdminMaster?: boolean;
-}
-
-export function UpdateNotice({ restrictToAdminMaster = true }: Props) {
-  const { user } = useAuth();
+export function UpdateNotice() {
   const [update, setUpdate] = useState<AppUpdateCheckResult | null>(null);
   const [status, setStatus] = useState<NoticeStatus>('idle');
   const [message, setMessage] = useState<string | null>(null);
   const [dismissedVersion, setDismissedVersion] = useState<string | null>(null);
 
-  const role = user?.role || '';
-  const isAdminMaster = role === 'ADMIN_MASTER';
-  const canInstall = isAdminMaster;
-
-  const shouldCheck = !restrictToAdminMaster || isAdminMaster;
-
   const shouldShow = useMemo(() => {
-    if (!shouldCheck || !update?.isInstalled || !update.updateAvailable) {
+    if (!update?.isInstalled || !update.updateAvailable) {
       return false;
     }
     if (update.checkFailed && !update.isMandatory) {
@@ -37,17 +21,15 @@ export function UpdateNotice({ restrictToAdminMaster = true }: Props) {
       return true;
     }
     return update.targetVersion !== dismissedVersion;
-  }, [dismissedVersion, shouldCheck, update]);
+  }, [dismissedVersion, update]);
 
   useEffect(() => {
-    if (!shouldCheck) return;
-
     let cancelled = false;
 
     const checkInBackground = async () => {
       try {
         setStatus('checking');
-        const result = await appUpdateService.checkForUpdates(role);
+        const result = await appUpdateService.checkForUpdates();
         if (!cancelled) {
           setUpdate(result);
           setMessage(result.checkFailed ? result.message : null);
@@ -68,10 +50,10 @@ export function UpdateNotice({ restrictToAdminMaster = true }: Props) {
       cancelled = true;
       window.clearInterval(interval);
     };
-  }, [shouldCheck, role]);
+  }, []);
 
   const installNow = async () => {
-    if (!canInstall || !update?.updateAvailable) return;
+    if (!update?.updateAvailable) return;
 
     const confirmed = window.confirm(
       `Baixar e instalar a atualização ${update.targetVersion || ''}? A aplicação será reiniciada após a preparação.`
@@ -81,7 +63,7 @@ export function UpdateNotice({ restrictToAdminMaster = true }: Props) {
     try {
       setStatus('downloading');
       setMessage('Baixando atualização...');
-      await appUpdateService.downloadUpdate(role);
+      await appUpdateService.downloadUpdate();
 
       const restartConfirmed = window.confirm(
         'A atualização foi baixada. Reiniciar agora para aplicar? Os serviços em segundo plano serão encerrados com segurança.'
@@ -94,7 +76,7 @@ export function UpdateNotice({ restrictToAdminMaster = true }: Props) {
 
       setStatus('applying');
       setMessage('Aplicando atualização e reiniciando...');
-      await appUpdateService.applyUpdate(role);
+      await appUpdateService.applyUpdate();
     } catch (error) {
       setStatus('error');
       setMessage(error instanceof Error ? error.message : 'Não foi possível aplicar a atualização.');
@@ -124,11 +106,6 @@ export function UpdateNotice({ restrictToAdminMaster = true }: Props) {
               <p className="mt-2 text-sm text-dark-600">
                 Para continuar usando o sistema, atualize agora. Versão {version} disponível para instalação.
               </p>
-              {!canInstall && (
-                <p className="mt-2 text-sm text-dark-500">
-                  Informe ao administrador do sistema para realizar a atualização.
-                </p>
-              )}
               {message && <p className="mt-3 rounded-md bg-error-50 p-3 text-sm text-error-700">{message}</p>}
             </div>
           </div>
@@ -141,17 +118,15 @@ export function UpdateNotice({ restrictToAdminMaster = true }: Props) {
             >
               Fechar sistema
             </button>
-            {canInstall && (
-              <button
-                type="button"
-                onClick={installNow}
-                disabled={status === 'downloading' || status === 'applying'}
-                className="inline-flex items-center gap-2 rounded-md bg-primary-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                <RefreshCw className={`h-4 w-4 ${status === 'downloading' || status === 'applying' ? 'animate-spin' : ''}`} />
-                {status === 'downloading' ? 'Baixando...' : status === 'applying' ? 'Aplicando...' : 'Atualizar agora'}
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={installNow}
+              disabled={status === 'downloading' || status === 'applying'}
+              className="inline-flex items-center gap-2 rounded-md bg-primary-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <RefreshCw className={`h-4 w-4 ${status === 'downloading' || status === 'applying' ? 'animate-spin' : ''}`} />
+              {status === 'downloading' ? 'Baixando...' : status === 'applying' ? 'Aplicando...' : 'Atualizar agora'}
+            </button>
           </div>
         </div>
       </div>
@@ -170,7 +145,6 @@ export function UpdateNotice({ restrictToAdminMaster = true }: Props) {
             <p className="text-xs text-primary-700">
               Versão {version} disponível para instalação.
               {daysText ? ` ${daysText}.` : ''}
-              {!canInstall ? ' Informe ao administrador.' : ''}
             </p>
           </div>
         </div>
@@ -182,16 +156,14 @@ export function UpdateNotice({ restrictToAdminMaster = true }: Props) {
               {daysText}
             </span>
           )}
-          {canInstall && (
-            <button
-              type="button"
-              onClick={installNow}
-              disabled={status === 'downloading' || status === 'applying'}
-              className="rounded-md bg-primary-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {status === 'downloading' ? 'Baixando...' : status === 'applying' ? 'Aplicando...' : 'Atualizar agora'}
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={installNow}
+            disabled={status === 'downloading' || status === 'applying'}
+            className="rounded-md bg-primary-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {status === 'downloading' ? 'Baixando...' : status === 'applying' ? 'Aplicando...' : 'Atualizar agora'}
+          </button>
           <button
             type="button"
             onClick={() => setDismissedVersion(update.targetVersion || null)}

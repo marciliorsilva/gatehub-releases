@@ -2,7 +2,6 @@ using System.Data.SqlClient;
 using System.Text.Json;
 using comandasXml.IPC;
 using comandasXml.Services.Base;
-using comandasXml.Services.ComandaServices;
 
 namespace comandasXml.IPC.Handlers.AccessControl
 {
@@ -13,7 +12,7 @@ namespace comandasXml.IPC.Handlers.AccessControl
     /// Casos tratados:
     ///   1. cartao ativo=1 → já existe, retorna alreadyExisted
     ///   2. cartao ativo=0 → reativa cartao + comanda (caso de exclusão prévia)
-    ///   3. cartao não existe → cria par novo via ComandaFisicaService
+    ///   3. cartao não existe → cria par novo (reimplementação na Fase 5)
     ///
     /// Ação: "ac-comanda-auto-register"
     /// Payload: { comanda: number }
@@ -21,15 +20,11 @@ namespace comandasXml.IPC.Handlers.AccessControl
     /// </summary>
     public class ProcessComandaReadHandler : IIPCHandler
     {
-        private readonly ComandaFisicaService _fisicaService;
-        private readonly AutoRegisterService  _autoService = new();
+        private readonly AutoRegisterService _autoService = new();
 
         public string ActionName => "ac-comanda-auto-register";
 
-        public ProcessComandaReadHandler(ComandaFisicaService fisicaService)
-        {
-            _fisicaService = fisicaService;
-        }
+        public ProcessComandaReadHandler() { }
 
         public async Task<IPCResponse> HandleAsync(IPCMessage message)
         {
@@ -62,11 +57,10 @@ namespace comandasXml.IPC.Handlers.AccessControl
                         new { registered = true, alreadyExisted = false, reactivated = true, statusAtual = "LIBERADA" }, message.RequestId);
                 }
 
-                // Caso 3: não existe — criar novo par
-                await _fisicaService.CriarComandaComCartaoAsync(numero, numero, "Auto-cadastro via catraca");
-                Console.WriteLine($"[ProcessComandaReadHandler] Cartão/comanda #{numero:D3} criado.");
+                // Caso 3: não existe — Fase 5 reimplementará criação de par
+                Console.WriteLine($"[ProcessComandaReadHandler] Cartão/comanda #{numero:D3} não encontrado — criação pendente (Fase 5).");
                 return IPCResponse.CreateSuccess(
-                    new { registered = true, alreadyExisted = false, statusAtual = "LIBERADA" }, message.RequestId);
+                    new { registered = false, alreadyExisted = false, pendingPhase5 = true }, message.RequestId);
             }
             catch (Exception ex)
             {

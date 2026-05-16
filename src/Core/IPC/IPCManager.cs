@@ -1,21 +1,16 @@
 using Microsoft.Web.WebView2.Core;
 using comandasXml.IPC.Handlers;
-using comandasXml.IPC.Handlers.Comandas;
 using comandasXml.IPC.Handlers.AppSettings;
-using comandasXml.IPC.Handlers.Monitoramento;
-using comandasXml.IPC.Handlers.Perdas;
-using comandasXml.IPC.Handlers.Admin;
 using comandasXml.IPC.Handlers.License;
 using comandasXml.IPC.Handlers.AccessControl;
 using comandasXml.IPC.Handlers.AccessControl.Lab;
 using comandasXml.IPC.Handlers.Startup;
 using comandasXml.IPC.Handlers.Updates;
-using comandasXml.IPC.Handlers.Realtime;
+using comandasXml.IPC.Handlers.Logs;
 using comandasXml.Services.AccessControl;
 using comandasXml.Services;
 using comandasXml.Services.Exceptions;
 using comandasXml.Services.AccessControl.Lab;
-using comandasXml.Services.Realtime;
 using System.Text.Json;
 
 namespace comandasXml.IPC
@@ -27,19 +22,13 @@ namespace comandasXml.IPC
     {
         private readonly Dictionary<string, IIPCHandler> _handlers;
         private CoreWebView2? _webView;
-        private readonly ComandaMonitoramentoService _monitoramentoService;
-        private readonly NotificacaoRealtimeService _notificacaoService;
-        private readonly PerdaCancelamentoService _perdaService;
         private readonly DatabaseConfigService _configService;
-        private readonly RealtimeCoordinator _realtimeCoordinator;
         private TurnstileSessionManager? _turnstileSessionManager;
         private bool _isPreparingForExit;
         private int _uiThreadId;
 
         // Fila de respostas pendentes para serem enviadas na UI thread
         private readonly System.Collections.Concurrent.ConcurrentQueue<IPCResponse> _pendingResponses = new();
-        // Fila de eventos push do realtime (JSON pré-serializado)
-        private readonly System.Collections.Concurrent.ConcurrentQueue<string> _pendingPushEvents = new();
         private System.Threading.Timer? _responseTimer;
         private readonly object _timerLock = new();
 
@@ -49,20 +38,6 @@ namespace comandasXml.IPC
 
             // Inicializar serviço de configuração de banco de dados
             _configService = new DatabaseConfigService();
-
-            // Inicializar serviço de monitoramento
-            _monitoramentoService = new ComandaMonitoramentoService();
-            _notificacaoService = new NotificacaoRealtimeService(_monitoramentoService);
-
-            // Inicializar serviço de perdas
-            _perdaService = new PerdaCancelamentoService();
-
-            // Inicializar coordenador realtime LAN. Habilitado por padrão (modo auto);
-            // polling continua como fallback quando desconectado.
-            var (rtEnabled, rtMode, rtServerHost) = ReadRealtimeConfig();
-            _realtimeCoordinator = new RealtimeCoordinator(enabled: rtEnabled, startMode: rtMode, preferredServerHost: rtServerHost);
-            _realtimeCoordinator.PushEventCallback = EnqueuePushEvent;
-            _ = _realtimeCoordinator.StartAsync();
 
             RegisterDefaultHandlers();
 
@@ -104,52 +79,6 @@ namespace comandasXml.IPC
             }
         }
 
-        private static (bool Enabled, Services.Realtime.RealtimeStartMode Mode, string? ServerHost) ReadRealtimeConfig()
-        {
-            try
-            {
-                var configPath = Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                    "MHAcesso",
-                    "appsettings.json");
-
-                if (!File.Exists(configPath))
-                    return (true, Services.Realtime.RealtimeStartMode.Auto, null);
-
-                using var document = JsonDocument.Parse(File.ReadAllText(configPath));
-                if (!document.RootElement.TryGetProperty("Realtime", out var rt))
-                    return (true, Services.Realtime.RealtimeStartMode.Auto, null);
-
-                // Default to true when key is absent (new installations and legacy configs)
-                bool enabled = !rt.TryGetProperty("Enabled", out var ev)
-                    || ev.ValueKind == JsonValueKind.True
-                    || (ev.ValueKind != JsonValueKind.False);
-
-                var mode = Services.Realtime.RealtimeStartMode.Auto;
-                if (rt.TryGetProperty("Mode", out var mv) && mv.ValueKind == JsonValueKind.String)
-                {
-                    mode = mv.GetString()?.ToLowerInvariant() switch
-                    {
-                        "server" => Services.Realtime.RealtimeStartMode.Server,
-                        "client" => Services.Realtime.RealtimeStartMode.Client,
-                        _        => Services.Realtime.RealtimeStartMode.Auto,
-                    };
-                }
-
-                string? serverHost = null;
-                if (rt.TryGetProperty("ServerHost", out var sh) && sh.ValueKind == JsonValueKind.String)
-                    serverHost = sh.GetString();
-
-                return (enabled, mode, serverHost);
-            }
-            catch (Exception ex)
-            {
-                LoggerService.Warning($"[Realtime] Erro ao ler configuração. Mantendo desabilitado: {ex.Message}");
-            }
-
-            return (false, Services.Realtime.RealtimeStartMode.Auto, null);
-        }
-
         /// <summary>
         /// Registra os handlers padrão da aplicação
         /// </summary>
@@ -184,65 +113,12 @@ namespace comandasXml.IPC
             RegisterHandler(new InstallLocalDbInteractiveHandler());
             RegisterHandler(new CreateLocalDatabaseHandler());
             RegisterHandler(new ProvisionLocalDatabaseHandler());
-            RegisterHandler(new TestNetworkConnectionHandler());
-            RegisterHandler(new CreateNetworkDatabaseHandler());
-
-            // Handlers de autenticação (passando configService para acesso à connection string)
-            RegisterHandler(new LoginHandler(_configService));
-
-            // Handlers de gerenciamento de usuários
-            RegisterHandler(new CreateUserHandler(_configService));
-            RegisterHandler(new ListUsersHandler(_configService));
-            RegisterHandler(new ToggleUserStatusHandler(_configService));
-            RegisterHandler(new UpdateUserHandler(_configService));
-            RegisterHandler(new ResetUserPasswordHandler(_configService));
-            RegisterHandler(new ChangePasswordHandler(_configService));
-
-            // Handlers de comandas
-            var appSettingsService = new Services.AppSettingsService();
-            var xmlGeneratorService = new Services.XmlGeneratorService();
-            var comandaEventoService = new Services.ComandaEventoService();
-            var comandaUsoService = new Services.ComandaUsoService();
-            var comandaService = new Services.ComandaService(appSettingsService, xmlGeneratorService, comandaEventoService, comandaUsoService);
-            
-            // Serviços para terminais
-            var comandaCoreService = new Services.ComandaServices.ComandaCoreService(comandaEventoService, comandaUsoService);
-            var comandaFisicaService = new Services.ComandaServices.ComandaFisicaService(comandaCoreService);
-            var comandaMesaService = new Services.ComandaServices.ComandaMesaService(comandaCoreService);
-            var comandaQrCodeService = new Services.ComandaServices.ComandaQrCodeService(comandaCoreService);
-            
-            RegisterHandler(new Handlers.Comandas.ListComandasHandler(comandaService));
-            RegisterHandler(new Handlers.Comandas.CreateComandaHandler(comandaService));
-            RegisterHandler(new Handlers.Comandas.CreateComandaRangeHandler(comandaService));
-            RegisterHandler(new Handlers.Comandas.UpdateComandaHandler(comandaService));
-            RegisterHandler(new Handlers.Comandas.DeleteComandaHandler(comandaService));
-            RegisterHandler(new Handlers.Comandas.SaveComandaXmlHandler(xmlGeneratorService, appSettingsService, comandaFisicaService));
-
-            // Handlers de Terminal de Entrada
-            RegisterHandler(new Handlers.Comandas.AbrirComandaCartaoHandler(comandaFisicaService, appSettingsService, _realtimeCoordinator));
-            RegisterHandler(new Handlers.Comandas.AbrirComandaMesaHandler(comandaMesaService));
-            RegisterHandler(new Handlers.Comandas.AbrirComandaQrCodeHandler(comandaQrCodeService));
-            RegisterHandler(new Handlers.Comandas.ListarCartoesDisponiveisHandler(comandaFisicaService));
-            RegisterHandler(new Handlers.Comandas.ListarCartoesEmUsoHandler(comandaFisicaService));
-            RegisterHandler(new Handlers.Comandas.ListarTodasComandasHandler(comandaFisicaService));
-            RegisterHandler(new Handlers.Comandas.ListarMesasDisponiveisHandler(comandaMesaService));
-
-            // Handlers de Terminal de Saída
-            RegisterHandler(new Handlers.Comandas.FecharComandaHandler(comandaCoreService, comandaFisicaService, comandaMesaService, comandaQrCodeService, _realtimeCoordinator));
-            RegisterHandler(new Handlers.Comandas.ConsultarComandaNumeroHandler(comandaCoreService));
-            RegisterHandler(new Handlers.Comandas.ConsultarComandaCartaoHandler(comandaFisicaService, comandaCoreService));
-            RegisterHandler(new Handlers.Comandas.ConsultarComandaMesaHandler(comandaMesaService, comandaCoreService));
-            RegisterHandler(new Handlers.Comandas.ConsultarComandaQrCodeHandler(comandaQrCodeService, comandaCoreService));
 
             // Handlers de configurações (AppSettings)
+            var appSettingsService = new Services.AppSettingsService();
             RegisterHandler(new Handlers.AppSettings.GetAppSettingHandler(appSettingsService));
             RegisterHandler(new Handlers.AppSettings.UpdateAppSettingHandler(appSettingsService));
             RegisterHandler(new Handlers.AppSettings.SelectFolderHandler());
-
-            // Handlers de dashboard
-            var dashboardService = new Services.DashboardService();
-            RegisterHandler(new Handlers.Dashboard.GetDashboardMetricsHandler(dashboardService));
-            RegisterHandler(new Handlers.Dashboard.GetDashboardHeatmapHandler(dashboardService));
 
             // Handlers de configuração de banco de dados
             RegisterHandler(new Handlers.Database.GetDatabaseConfigHandler(databaseConfigService));
@@ -258,54 +134,9 @@ namespace comandasXml.IPC
             RegisterHandler(new Handlers.Config.ResetConfigurationsHandler(configResetService));
             RegisterHandler(new Handlers.Config.ResetForNewSetupHandler(configResetService));
 
-            // Handlers de monitoramento
-            RegisterHandler(new GetAlertasAtivosHandler(_monitoramentoService));
-            RegisterHandler(new GetEstatisticasMonitoramentoHandler(_monitoramentoService));
-            RegisterHandler(new MarcarAlertaVisualizadoHandler(_monitoramentoService));
-            RegisterHandler(new MarcarAlertaResolvidoHandler(_monitoramentoService));
-            RegisterHandler(new AtualizarConfigMonitoramentoHandler(_monitoramentoService));
-
-            // Handlers de perdas e cancelamentos
-            RegisterHandler(new RegistrarPerdaHandler(_perdaService));
-            RegisterHandler(new ListarPerdasHandler(_perdaService));
-            RegisterHandler(new ProcessarPerdaHandler(_perdaService));
-            RegisterHandler(new GetMetricasPerdasHandler(_perdaService));
-            RegisterHandler(new GetTiposPerdasHandler());
-
-            // Handlers de administracao - Cartoes
-            RegisterHandler(new AdminCartoesHandler());
-            RegisterHandler(new AdminCriarCartaoHandler(databaseConfigService));
-            RegisterHandler(new AdminCriarCartoesLoteHandler(databaseConfigService));
-            RegisterHandler(new AdminAlternarCartaoHandler());
-            RegisterHandler(new AdminDeletarCartaoHandler());
-            RegisterHandler(new AdminDeletarTodosCartoesHandler());
-
-            // Handlers de administracao - Mesas
-            RegisterHandler(new AdminMesasHandler());
-            RegisterHandler(new AdminCriarMesaHandler());
-            RegisterHandler(new AdminAtualizarMesaHandler());
-            RegisterHandler(new AdminReservarMesaHandler());
-            RegisterHandler(new AdminCancelarReservaMesaHandler());
-            RegisterHandler(new AdminAlternarMesaHandler());
-            RegisterHandler(new AdminDeletarMesaHandler());
-            RegisterHandler(new AdminListarSetoresHandler());
-
-            // Handlers de administracao - QR Codes
-            RegisterHandler(new AdminQrCodesHandler());
-            RegisterHandler(new AdminCriarQrCodeHandler());
-            RegisterHandler(new AdminAlternarQrCodeHandler());
-            RegisterHandler(new AdminDeletarQrCodeHandler());
-            RegisterHandler(new AdminGerarQrCodeLoteHandler());
-            RegisterHandler(new Handlers.Admin.GetSystemLogsHandler());
-            RegisterHandler(new Handlers.Admin.ClearSystemLogsHandler());
-
-            // Handlers Realtime LAN (experimental)
-            RegisterHandler(new GetRealtimeStatusHandler(_realtimeCoordinator));
-            RegisterHandler(new StartRealtimeHandler(_realtimeCoordinator));
-            RegisterHandler(new StopRealtimeHandler(_realtimeCoordinator));
-
-            // Diagnóstico operacional (ADMIN_MASTER)
-            RegisterHandler(new Handlers.Admin.GetDiagnosticInfoHandler(databaseConfigService, _realtimeCoordinator));
+            // Handlers de logs do sistema
+            RegisterHandler(new Handlers.Logs.GetSystemLogsHandler());
+            RegisterHandler(new Handlers.Logs.ClearSystemLogsHandler());
 
             // ---------------------------------------------------------------
             // Módulo AccessControl — Comunicação com Controladora/Catraca SEC
@@ -374,16 +205,7 @@ namespace comandasXml.IPC
                 RegisterHandler(new UpdateControladoraHandler(controladoraService, sessionManager));
                 RegisterHandler(new DeleteControladoraHandler(controladoraService, sessionManager));
 
-                // Integração de negócio: auto-registro e atualização de status via XML
-                // Cria instâncias próprias para o módulo AccessControl (independentes das do fluxo principal)
-                var acComandaEventoService = new Services.ComandaEventoService();
-                var acComandaUsoService    = new Services.ComandaUsoService();
-                var acComandaCoreService   = new Services.ComandaServices.ComandaCoreService(acComandaEventoService, acComandaUsoService);
-                var acComandaFisicaService = new Services.ComandaServices.ComandaFisicaService(acComandaCoreService);
-                RegisterHandler(new ProcessComandaReadHandler(acComandaFisicaService));
-                RegisterHandler(new UpdateXmlComandaStatusHandler());
-
-                LoggerService.Info("[AccessControl] 24 handlers registrados (6 funcionais + 5 Lab + 4 Servidor + 1 Diagnóstico + 2 XML + 4 CRUD + 2 negócio) — multi-sessão.");
+                LoggerService.Info("[AccessControl] 22 handlers registrados (6 funcionais + 5 Lab + 4 Servidor + 1 Diagnóstico + 2 XML + 4 CRUD) — multi-sessão.");
             }
             catch (Exception ex)
             {
@@ -417,12 +239,6 @@ namespace comandasXml.IPC
             // Registrar evento de recebimento de mensagens
             _webView.WebMessageReceived += OnWebMessageReceived;
 
-            // Conectar serviço de notificações em tempo real
-            _notificacaoService.Conectar(webView);
-
-            // Iniciar monitoramento em background
-            _monitoramentoService.Iniciar();
-
             // Iniciar timer para processar respostas pendentes na UI thread
             // O timer usa callback que será chamado em thread pool, mas verificamos e usamos PostMessage
             StartResponseProcessor();
@@ -432,7 +248,6 @@ namespace comandasXml.IPC
             Console.WriteLine("===========================================");
             Console.WriteLine($"IPC Manager inicializado com {_handlers.Count} handlers");
             Console.WriteLine($"Event WebMessageReceived conectado com sucesso");
-            Console.WriteLine($"Serviço de monitoramento iniciado");
             Console.WriteLine("\nHandlers Registrados:");
             foreach (var handler in _handlers)
             {
@@ -467,9 +282,9 @@ namespace comandasXml.IPC
         {
             // Timer que verifica a fila periodicamente (10ms)
             _responseTimer = new System.Threading.Timer(
-                ProcessPendingResponsesCallback, 
-                null, 
-                TimeSpan.FromMilliseconds(10), 
+                ProcessPendingResponsesCallback,
+                null,
+                TimeSpan.FromMilliseconds(10),
                 TimeSpan.FromMilliseconds(10)
             );
             LoggerService.Debug("[IPC] Timer de processamento de respostas iniciado");
@@ -490,18 +305,7 @@ namespace comandasXml.IPC
         }
 
         /// <summary>
-        /// Enfileira um evento push do realtime para ser enviado ao frontend na UI thread.
-        /// Thread-safe — pode ser chamado de qualquer thread.
-        /// </summary>
-        private void EnqueuePushEvent(string eventJson)
-        {
-            _pendingPushEvents.Enqueue(eventJson);
-            if (_mainWindowHandle != IntPtr.Zero)
-                PostMessage(_mainWindowHandle, WM_PROCESS_IPC_RESPONSE, IntPtr.Zero, IntPtr.Zero);
-        }
-
-        /// <summary>
-        /// Processa respostas e eventos push pendentes - DEVE ser chamado da UI thread
+        /// Processa respostas pendentes - DEVE ser chamado da UI thread
         /// </summary>
         public void ProcessPendingResponses()
         {
@@ -521,17 +325,6 @@ namespace comandasXml.IPC
                 {
                     LoggerService.Error(ex, $"[IPC] Erro ao processar resposta pendente: {response.RequestId}");
                 }
-            }
-
-            while (_pendingPushEvents.TryDequeue(out var pushJson))
-            {
-                try
-                {
-                    if (_webView == null) break;
-                    var escaped = pushJson.Replace("\\", "\\\\").Replace("\"", "\\\"");
-                    _webView.ExecuteScriptAsync($"window.handleRealtimePush(\"{escaped}\")");
-                }
-                catch { }
             }
         }
 
@@ -906,36 +699,6 @@ namespace comandasXml.IPC
 
             try
             {
-                try
-                {
-                    _monitoramentoService.Parar();
-                    LoggerService.Info("[IPC] Monitoramento de comandas parado.");
-                }
-                catch (Exception ex)
-                {
-                    LoggerService.Error(ex, "[IPC] Erro ao parar monitoramento de comandas.");
-                }
-
-                try
-                {
-                    _notificacaoService.Desconectar();
-                    LoggerService.Info("[IPC] Notificacoes realtime desconectadas.");
-                }
-                catch (Exception ex)
-                {
-                    LoggerService.Error(ex, "[IPC] Erro ao desconectar notificacoes realtime.");
-                }
-
-                try
-                {
-                    await _realtimeCoordinator.StopAsync();
-                    LoggerService.Info("[IPC] Realtime coordinator parado.");
-                }
-                catch (Exception ex)
-                {
-                    LoggerService.Error(ex, "[IPC] Erro ao parar realtime coordinator.");
-                }
-
                 if (_turnstileSessionManager != null)
                 {
                     await _turnstileSessionManager.StopAllAsync();
@@ -961,33 +724,6 @@ namespace comandasXml.IPC
             // Parar timer
             _responseTimer?.Dispose();
             _responseTimer = null;
-
-            try
-            {
-                _monitoramentoService.Parar();
-            }
-            catch (Exception ex)
-            {
-                LoggerService.Error(ex, "[IPC] Erro ao parar monitoramento durante Dispose.");
-            }
-
-            try
-            {
-                _notificacaoService.Dispose();
-            }
-            catch (Exception ex)
-            {
-                LoggerService.Error(ex, "[IPC] Erro ao descartar notificacoes durante Dispose.");
-            }
-
-            try
-            {
-                _realtimeCoordinator.Dispose();
-            }
-            catch (Exception ex)
-            {
-                LoggerService.Error(ex, "[IPC] Erro ao descartar realtime coordinator durante Dispose.");
-            }
 
             if (_webView != null)
             {

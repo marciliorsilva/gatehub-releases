@@ -1,4 +1,4 @@
-import { ipcService } from '../../../shared/services/ipc.service';
+import { ipcService } from './ipc.service';
 
 export interface AppUpdateCheckResult {
   isInstalled: boolean;
@@ -18,8 +18,8 @@ export interface AppUpdateCheckResult {
 }
 
 export const appUpdateService = {
-  async checkForUpdates(role: string): Promise<AppUpdateCheckResult> {
-    const response = await ipcService.send<AppUpdateCheckResult>('checkAppUpdate', { role }, 120000);
+  async checkForUpdates(): Promise<AppUpdateCheckResult> {
+    const response = await ipcService.send<AppUpdateCheckResult>('checkAppUpdate', {}, 120000);
     if (!response.success || !response.data) {
       throw new Error(response.error || 'Erro ao verificar atualização');
     }
@@ -27,15 +27,15 @@ export const appUpdateService = {
     return response.data;
   },
 
-  async downloadUpdate(role: string): Promise<void> {
-    const response = await ipcService.send('downloadAppUpdate', { role }, 10 * 60 * 1000);
+  async downloadUpdate(): Promise<void> {
+    const response = await ipcService.send('downloadAppUpdate', {}, 10 * 60 * 1000);
     if (!response.success) {
       throw new Error(response.error || 'Erro ao baixar atualização');
     }
   },
 
-  async applyUpdate(role: string): Promise<void> {
-    const response = await ipcService.send('applyAppUpdate', { role }, 10 * 60 * 1000);
+  async applyUpdate(): Promise<void> {
+    const response = await ipcService.send('applyAppUpdate', {}, 10 * 60 * 1000);
     if (!response.success) {
       throw new Error(response.error || 'Erro ao aplicar atualização');
     }

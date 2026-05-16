@@ -4,7 +4,6 @@ import { LabConsoleTab } from './LabConsoleTab';
 import { EventosTab } from './EventosTab';
 import { XmlServidorTab } from './XmlServidorTab';
 import { BoardStatusModal } from './BoardStatusModal';
-import { useAuth } from '../../../../app/contexts/AuthContext';
 import { labService } from '../services/labService';
 
 type TabId = 'eventos' | 'xml' | 'logs';
@@ -39,8 +38,7 @@ export function ControladoraDetails({
   onEdit,
   onDelete,
 }: ControladoraDetailsProps) {
-  const { user } = useAuth();
-  const canViewLogs = user?.role === 'ADMIN_MASTER';
+  const canViewLogs = true;
   const [activeTab,         setActiveTab]         = useState<TabId>('eventos');
   const [showDeleteModal,   setShowDeleteModal]   = useState(false);
   const [boardStatusResult, setBoardStatusResult] = useState<BoardStatusResult | null>(null);
