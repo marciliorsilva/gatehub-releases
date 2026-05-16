@@ -1,6 +1,6 @@
 # CLAUDE.md — MH Controladoras
 
-Contexto completo do projeto para uso em novas conversas. Versao atual: **1.0.0**.
+Contexto completo do projeto para uso em novas conversas. Versao atual: **1.0.1**.
 
 Fork standalone do MH Acesso focado exclusivamente no modulo de controladoras SEC (catracas).
 Sem autenticacao, sem comandas, sem realtime — apenas controle de acesso via protocolo SEC.
@@ -158,6 +158,7 @@ Sem tabelas de: `comanda`, `comanda_uso`, `comanda_evento`, `cartao_fisico`, `Us
 - `TurnstileSessionManager` — multi-sessao paralela (uma por controladora)
 - `TurnstileServerSession` — sessao isolada com trace proprio
 - Tabela: `controladora_acesso` (soft-delete com `ativo=0`)
+- **IP unico por controladora** — `ControladoraAcessoService.CreateAsync` e `UpdateAsync` verificam via `IsIpInUseAsync` se o IP ja esta em uso por outra controladora ativa antes de persistir. No update, o proprio ID e excluido da busca para nao gerar falso positivo. Erro retornado: `"O IP X.X.X.X ja esta associado a outra controladora."` — formulario permanece aberto para correcao.
 - **Integracao XML**: `XmlMonitorService` monitora pasta, `XmlEventParser` parseia XML Delphi (BOM FF FE, UTF-16/UTF-8), `XmlComandaStatusService` insere em `xml_eventos_log`
 - `UpdateXmlComandaStatusHandler` (action: `ac-xml-update-status`): insere evento manual em `xml_eventos_log`
 - `ProcessComandaReadHandler` (action: `ac-comanda-auto-register`): insere `status_recebido="LIDA"` em `xml_eventos_log`

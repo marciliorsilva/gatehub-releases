@@ -1,14 +1,9 @@
-# AGENTS.md — MH Acesso
+# AGENTS.md — MH Controladoras
 
 Sempre considere estes arquivos como contexto principal antes de alterar código:
 
 - CLAUDE.md
-- ai-context.md
-- docs/INDEX.md
-- docs/01-system-flows/
-- docs/02-features/
-- docs/03-technical/
-- docs/04-diagrams/
+- CHANGELOG.md
 
 ## Regras principais
 
@@ -16,30 +11,19 @@ Sempre considere estes arquivos como contexto principal antes de alterar código
 - Não inventar protocolo de hardware.
 - Não quebrar fluxos existentes.
 - Priorizar mudanças pequenas, seguras e testáveis.
-- Respeitar a arquitetura atual: C#/.NET 8, WebView2, React, SQL Server e IPC.
-- Antes de reorganizar docs, analisar a estrutura existente.
+- Respeitar a arquitetura atual: C#/.NET 8, WebView2, React, SQL Server LocalDB e IPC.
+- Tabelas válidas: `Config`, `AppSettings`, `controladora_acesso`, `xml_eventos_log` — não referenciar `Users`, `comanda`, `comanda_uso` nem outras tabelas do MH Acesso.
+- Handlers AccessControl usam prefixo `"ac-"` definido inline — não em `IPCActions.cs`.
+- Sem autenticação/sessão — todos os IPC calls são públicos.
 
-## Ultimo trabalho da claude:
-28 arquivos, estrutura limpa. Resumo do que foi feito:
+## Ultimo trabalho da claude (2026-05-16):
 
-Estrutura:
+### Limpeza de referências MHAcesso → MHControladoras
+- Todos os paths `%LocalAppData%\MHAcesso`, `%AppData%\MHAcesso` e strings `MHAcessoDB` renomeados para `MHControladoras` / `MHControladorasDB` em src/, deploy/ e tests/
+- DPAPI entropy atualizada para `MHControladoras.License.v1`
+- Fix de deadlock no startup: `IsSqlLocalDbInstalled()` convertido para async com `ConfigureAwait(false)`
 
-INDEX.md → renomeado para MHAcesso Comandas.md
-docs/backlog.md (vazio) → deletado
-Pasta archive/ já havia sido removida pelo usuário
-MHAcesso Comandas.md (hub):
-
-Removida seção Archive (pasta não existe mais)
-Removido link [[product/backlog]]
-Atualizadas descrições dos módulos AccessControl e Authorization para refletir estado atual
-architecture/authorization.md:
-
-Adicionada tabela de Navegação por Role com mapeamento real do MainLayout.tsx — inclui AcessosEstabelecimentoContent (página "Acessos" de cartões/mesas/QR que estava completamente ausente da doc)
-Tabela de permissões atualizada com todas as páginas reais
-architecture/ipc-reference.md:
-
-Adicionado UpdateXmlComandaStatusHandler que estava registrado no IPCManager mas não documentado
-Contagem atualizada para 106
-product/roadmap.md:
-
-Removida referência morta a backlog.md
+### Validação de IP único por controladora (v1.0.1)
+- `ControladoraAcessoService.IsIpInUseAsync` verifica duplicidade antes de CREATE e UPDATE
+- Frontend (`LabConsolePage`): formulário permanece aberto quando o backend retorna erro de IP duplicado
+- Documentado em CLAUDE.md, README.md e CHANGELOG.md

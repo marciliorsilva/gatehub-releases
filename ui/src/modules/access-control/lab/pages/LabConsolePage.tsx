@@ -118,11 +118,11 @@ export function LabConsolePage() {
         setControladoras(prev => [...prev, created]);
         if (!selectedId) setSelectedId(created.id);
       }
+      setFormOpen(false);
+      setEditingId(null);
     } catch (e) {
       setSessionError(e instanceof Error ? e.message : String(e));
     }
-    setFormOpen(false);
-    setEditingId(null);
   }
 
   function handleCancelForm() {

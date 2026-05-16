@@ -4,6 +4,14 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 
 ---
 
+## [1.0.1] — 2026-05-16
+
+### Adicionado
+
+- **Validação de IP único por controladora** — ao criar ou editar uma controladora, o backend verifica se o IP informado já está associado a outra controladora ativa. Se houver conflito, retorna erro com a mensagem `"O IP X.X.X.X já está associado a outra controladora."` e o formulário permanece aberto para correção. A verificação é feita via query SQL com exclusão do próprio ID no caso de edição, prevenindo falso positivo quando o usuário salva sem alterar o IP.
+
+---
+
 ## [1.0.0] — 2026-05-16
 
 ### Inicial

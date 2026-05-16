@@ -50,6 +50,9 @@ namespace comandasXml.Services.AccessControl
             if (string.IsNullOrWhiteSpace(c.Id))
                 c.Id = Guid.NewGuid().ToString("N")[..8];
 
+            if (await IsIpInUseAsync(c.Ip))
+                throw new InvalidOperationException($"O IP {c.Ip} já está associado a outra controladora.");
+
             const string sql = @"
                 INSERT INTO controladora_acesso
                     (id, descricao, ip, porta_udp, porta_tcp1, porta_tcp2,
@@ -81,6 +84,9 @@ namespace comandasXml.Services.AccessControl
         {
             if (string.IsNullOrWhiteSpace(c.Id)) return false;
 
+            if (await IsIpInUseAsync(c.Ip, excludeId: c.Id))
+                throw new InvalidOperationException($"O IP {c.Ip} já está associado a outra controladora.");
+
             const string sql = @"
                 UPDATE controladora_acesso SET
                     descricao = @descricao, ip = @ip,
@@ -111,6 +117,19 @@ namespace comandasXml.Services.AccessControl
             const string sql = "UPDATE controladora_acesso SET ativo = 0, atualizado_em = GETDATE() WHERE id = @id";
             var rows = await ExecuteNonQueryAsync(sql, new SqlParameter("@id", id));
             return rows > 0;
+        }
+
+        private async Task<bool> IsIpInUseAsync(string ip, string? excludeId = null)
+        {
+            using var connection = await CreateConnectionAsync();
+            const string sql = @"
+                SELECT COUNT(1) FROM controladora_acesso
+                WHERE ip = @ip AND ativo = 1 AND (@excludeId IS NULL OR id != @excludeId)";
+            using var cmd = new SqlCommand(sql, connection);
+            cmd.Parameters.AddWithValue("@ip", ip);
+            cmd.Parameters.AddWithValue("@excludeId", (object?)excludeId ?? DBNull.Value);
+            var count = Convert.ToInt32(await cmd.ExecuteScalarAsync());
+            return count > 0;
         }
 
         private static ControladoraAcesso MapFromReader(SqlDataReader r) => new()
