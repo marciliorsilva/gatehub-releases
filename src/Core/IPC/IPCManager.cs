@@ -198,6 +198,10 @@ namespace comandasXml.IPC
                 RegisterHandler(new GetXmlServerEventsHandler(sessionManager));
                 RegisterHandler(new ClearXmlServerEventsHandler(sessionManager));
 
+                // Integração XML — log em xml_eventos_log (sem tabelas de comanda)
+                RegisterHandler(new ProcessComandaReadHandler());
+                RegisterHandler(new UpdateXmlComandaStatusHandler());
+
                 // CRUD de controladoras (persistência em banco)
                 var controladoraService = new ControladoraAcessoService();
                 RegisterHandler(new ListControladorasHandler(controladoraService));
@@ -205,7 +209,7 @@ namespace comandasXml.IPC
                 RegisterHandler(new UpdateControladoraHandler(controladoraService, sessionManager));
                 RegisterHandler(new DeleteControladoraHandler(controladoraService, sessionManager));
 
-                LoggerService.Info("[AccessControl] 22 handlers registrados (6 funcionais + 5 Lab + 4 Servidor + 1 Diagnóstico + 2 XML + 4 CRUD) — multi-sessão.");
+                LoggerService.Info("[AccessControl] 24 handlers registrados (6 funcionais + 6 Lab + 4 Servidor + 1 Diagnóstico + 2 XML monitor + 2 XML log + 4 CRUD) — multi-sessão.");
             }
             catch (Exception ex)
             {

@@ -6,165 +6,63 @@ using comandasXml.Services.Base;
 namespace comandasXml.IPC.Handlers.AccessControl
 {
     /// <summary>
-    /// Ao detectar uma leitura de comanda pela catraca, garante que o par
-    /// comanda + cartao_fisico existe e está ativo no banco.
-    ///
-    /// Casos tratados:
-    ///   1. cartao ativo=1 → já existe, retorna alreadyExisted
-    ///   2. cartao ativo=0 → reativa cartao + comanda (caso de exclusão prévia)
-    ///   3. cartao não existe → cria par novo (reimplementação na Fase 5)
+    /// Registra em xml_eventos_log quando uma leitura de comanda é detectada pela catraca.
     ///
     /// Ação: "ac-comanda-auto-register"
-    /// Payload: { comanda: number }
-    /// Resposta: { registered, alreadyExisted, reactivated? }
+    /// Payload: { comanda: number, controladoraId?: string }
+    /// Resposta: { registered: bool, alreadyExisted: bool }
     /// </summary>
     public class ProcessComandaReadHandler : IIPCHandler
     {
-        private readonly AutoRegisterService _autoService = new();
+        private readonly XmlEventLogService _logService = new();
 
         public string ActionName => "ac-comanda-auto-register";
-
-        public ProcessComandaReadHandler() { }
 
         public async Task<IPCResponse> HandleAsync(IPCMessage message)
         {
             try
             {
-                int numero = -1;
+                int    numero        = -1;
+                string? controladoraId = null;
+
                 if (message.Data is JsonElement el && el.ValueKind == JsonValueKind.Object)
+                {
                     if (el.TryGetProperty("comanda", out var numProp) && numProp.ValueKind == JsonValueKind.Number)
                         numero = numProp.GetInt32();
+                    if (el.TryGetProperty("controladoraId", out var cp) && cp.ValueKind == JsonValueKind.String)
+                        controladoraId = cp.GetString();
+                }
 
-                if (numero < 0 || numero > 999)
+                if (numero < 0 || numero > 9999)
                     return IPCResponse.CreateError("Número de comanda inválido.", message.RequestId);
 
-                var check = await _autoService.CheckAsync(numero);
+                await _logService.RegistrarEventoAsync(numero.ToString("D3"), "LIDA", controladoraId, false, null);
 
-                // Caso 1: par já existe e está totalmente ativo
-                if (check.AtivoExists)
-                {
-                    var st = await _autoService.GetStatusAtualAsync(numero);
-                    return IPCResponse.CreateSuccess(
-                        new { registered = false, alreadyExisted = true, statusAtual = st }, message.RequestId);
-                }
-
-                // Caso 2: par existe mas foi excluído ou tem colunas zeradas — reativar
-                if (check.InativoCartaoId != null)
-                {
-                    await _autoService.ReativarAsync(check.InativoCartaoId.Value, check.InativoComandaId, check.HasDisponivel);
-                    Console.WriteLine($"[ProcessComandaReadHandler] Cartão/comanda #{numero:D3} reativado.");
-                    return IPCResponse.CreateSuccess(
-                        new { registered = true, alreadyExisted = false, reactivated = true, statusAtual = "LIBERADA" }, message.RequestId);
-                }
-
-                // Caso 3: não existe — Fase 5 reimplementará criação de par
-                Console.WriteLine($"[ProcessComandaReadHandler] Cartão/comanda #{numero:D3} não encontrado — criação pendente (Fase 5).");
                 return IPCResponse.CreateSuccess(
-                    new { registered = false, alreadyExisted = false, pendingPhase5 = true }, message.RequestId);
+                    new { registered = true, alreadyExisted = false }, message.RequestId);
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"[ProcessComandaReadHandler] Erro ao auto-registrar comanda: {ex.Message}");
+                Console.WriteLine($"[ProcessComandaReadHandler] Erro: {ex.Message}");
                 return IPCResponse.CreateSuccess(
                     new { registered = false, alreadyExisted = false, error = ex.Message }, message.RequestId);
             }
         }
 
-        // ── Serviço interno: queries com controle explícito de ativo + disponivel ──
-
-        private sealed class AutoRegisterService : BaseService
+        private sealed class XmlEventLogService : BaseService
         {
-            // (ativoExists, inativoCartaoId, inativoComandaId, hasDisponivel)
-            public async Task<(bool AtivoExists, int? InativoCartaoId, int? InativoComandaId, bool HasDisponivel)> CheckAsync(int numero)
-            {
-                using var conn = await CreateConnectionAsync();
-
-                // Verifica quais colunas de controle existem em cartao_fisico
-                bool hasAtivo = false, hasDisponivel = false;
-                using (var cmd = new SqlCommand(
-                    "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS " +
-                    "WHERE TABLE_NAME='cartao_fisico' AND COLUMN_NAME IN ('ativo','disponivel')", conn))
-                using (var r = await cmd.ExecuteReaderAsync())
-                    while (await r.ReadAsync())
-                    {
-                        var col = r.GetString(0);
-                        if (col == "ativo")      hasAtivo      = true;
-                        if (col == "disponivel") hasDisponivel = true;
-                    }
-
-                if (!hasAtivo && !hasDisponivel)
-                {
-                    // Tabela sem colunas de controle → trata todos como ativos
-                    using var cmd = new SqlCommand(
-                        "SELECT id, comanda_id FROM cartao_fisico WHERE numero_cartao = @n", conn);
-                    cmd.Parameters.AddWithValue("@n", numero);
-                    using var r = await cmd.ExecuteReaderAsync();
-                    return (await r.ReadAsync(), null, null, false);
-                }
-
-                // Condição "totalmente ativo": todas as colunas existentes = 1
-                var conds = new System.Collections.Generic.List<string>();
-                if (hasAtivo)      conds.Add("ativo = 1");
-                if (hasDisponivel) conds.Add("disponivel = 1");
-                var activeWhere = string.Join(" AND ", conds);
-
-                // Verifica registro totalmente ativo
-                using (var cmd = new SqlCommand(
-                    $"SELECT id, comanda_id FROM cartao_fisico WHERE numero_cartao = @n AND {activeWhere}", conn))
-                {
-                    cmd.Parameters.AddWithValue("@n", numero);
-                    using var r = await cmd.ExecuteReaderAsync();
-                    if (await r.ReadAsync()) return (true, null, null, hasDisponivel);
-                }
-
-                // Existe mas não está totalmente ativo → reativar
-                using (var cmd = new SqlCommand(
-                    "SELECT id, comanda_id FROM cartao_fisico WHERE numero_cartao = @n", conn))
-                {
-                    cmd.Parameters.AddWithValue("@n", numero);
-                    using var r = await cmd.ExecuteReaderAsync();
-                    if (await r.ReadAsync())
-                    {
-                        int cartaoId   = r.GetInt32(0);
-                        int? comandaId = r.IsDBNull(1) ? null : r.GetInt32(1);
-                        return (false, cartaoId, comandaId, hasDisponivel);
-                    }
-                }
-
-                return (false, null, null, hasDisponivel);
-            }
-
-            public async Task<string?> GetStatusAtualAsync(int numero)
+            public async Task RegistrarEventoAsync(string numeroComanda, string statusRecebido, string? controladoraId, bool relayAcionado, string? rawXml)
             {
                 using var conn = await CreateConnectionAsync();
                 using var cmd = new SqlCommand(
-                    "SELECT TOP 1 status_atual FROM comanda WHERE numero = @n AND ativo = 1", conn);
-                cmd.Parameters.AddWithValue("@n", numero);
-                var result = await cmd.ExecuteScalarAsync();
-                return result == DBNull.Value || result == null ? null : result.ToString();
-            }
-
-            public async Task ReativarAsync(int cartaoId, int? comandaId, bool hasDisponivel)
-            {
-                using var conn = await CreateConnectionAsync();
-
-                var cartaoSql = hasDisponivel
-                    ? "UPDATE cartao_fisico SET ativo=1, disponivel=1, atualizado_em=GETDATE() WHERE id=@id"
-                    : "UPDATE cartao_fisico SET ativo=1, atualizado_em=GETDATE() WHERE id=@id";
-
-                using (var cmd = new SqlCommand(cartaoSql, conn))
-                {
-                    cmd.Parameters.AddWithValue("@id", cartaoId);
-                    await cmd.ExecuteNonQueryAsync();
-                }
-
-                if (comandaId.HasValue)
-                {
-                    using var cmd = new SqlCommand(
-                        "UPDATE comanda SET ativo=1, status_atual='LIBERADA', atualizado_em=GETDATE() WHERE id=@id", conn);
-                    cmd.Parameters.AddWithValue("@id", comandaId.Value);
-                    await cmd.ExecuteNonQueryAsync();
-                }
+                    "INSERT INTO xml_eventos_log (numero_comanda, status_recebido, controladora_id, relay_acionado, raw_xml) " +
+                    "VALUES (@numero, @status, @ctrlId, @relay, @xml)", conn);
+                cmd.Parameters.AddWithValue("@numero", numeroComanda);
+                cmd.Parameters.AddWithValue("@status", statusRecebido);
+                cmd.Parameters.AddWithValue("@ctrlId", (object?)controladoraId ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@relay", relayAcionado);
+                cmd.Parameters.AddWithValue("@xml", (object?)rawXml ?? DBNull.Value);
+                await cmd.ExecuteNonQueryAsync();
             }
         }
     }
