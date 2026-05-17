@@ -1,6 +1,6 @@
 # MH Controladoras
 
-Versão atual: `1.0.1`
+Versão atual: `1.0.2`
 
 Aplicação desktop Windows para configuração, monitoramento e controle de catracas/controladoras SEC via protocolo UDP/TCP binário (55 AA) e integração com PDV externo via pasta XML.
 
@@ -9,7 +9,9 @@ Fork do projeto MH Acesso, com foco exclusivo no módulo de controladoras — se
 ## Visão geral
 
 - Cadastro e configuração de controladoras (IP, portas UDP/TCP, relay, leitora) — IP único por controladora validado no backend
-- Teste de conexão e diagnóstico da placa
+- Formulário de cadastro e edição em modal centralizado
+- Configuração de pasta XML via ícone de engrenagem na sidebar
+- Teste de conexão e diagnóstico da placa (aba Diagnóstico)
 - Envio de comandos de relay (liberar/bloquear)
 - Sessões persistentes TCP com keep-alive
 - Monitor de pasta XML do PDV externo

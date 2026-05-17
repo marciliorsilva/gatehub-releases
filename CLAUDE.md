@@ -1,6 +1,6 @@
 # CLAUDE.md — MH Controladoras
 
-Contexto completo do projeto para uso em novas conversas. Versao atual: **1.0.1**.
+Contexto completo do projeto para uso em novas conversas. Versao atual: **1.0.2**.
 
 Fork standalone do MH Acesso focado exclusivamente no modulo de controladoras SEC (catracas).
 Sem autenticacao, sem comandas, sem realtime — apenas controle de acesso via protocolo SEC.
@@ -13,10 +13,12 @@ Aplicacao desktop Windows para gerenciamento de controladoras de acesso (catraca
 Frontend React hospedado em WebView2, backend .NET 8, banco SQL Server LocalDB local.
 
 Funcionalidades principais:
-- Cadastro e gerenciamento de controladoras SEC (CRUD)
+- Cadastro e gerenciamento de controladoras SEC (CRUD) com validacao de IP unico
+- Formulario de cadastro/edicao em modal centralizado
+- Configuracao da pasta XML via modal de configuracoes (icone ⚙ na sidebar)
 - Controle de reles (acionamento manual e automatico)
 - Monitoramento multi-sessao paralela via protocolo SEC (55 AA) sobre UDP e TCP
-- Integracao XML: monitora pasta local, processa comandas LIBERADA/BLOQUEADA em tempo real
+- Integracao XML: monitora pasta configuravel, processa comandas LIBERADA/BLOQUEADA em tempo real
 - Log de eventos XML em `xml_eventos_log`
 - Atualizacoes online via Velopack (GitHub Releases)
 - Sem login/autenticacao — app abre diretamente na tela de controladoras
@@ -35,9 +37,12 @@ Funcionalidades principais:
 
 ### Frontend
 - React 18 + TypeScript + Vite + Tailwind CSS + Lucide React
-- Paleta: azul escuro `dark-800` (#1E293B) / `dark-900` (#0F172A) + amarelo `primary-500` (#FACC15)
+- Paleta: sidebar dark navy `#0f1b2d` / fundo principal `#f6f8fb` / cards `#ffffff` / amarelo `#f6c400`
 - HashRouter — rota inicial: `/controladoras`
 - Sem auth, sem MainLayout com sidebar de usuario — apenas ControladorasApp
+- Layout: sidebar escura fixa (248px) + area principal flex-1
+- Componentes principais: `LabConsolePage`, `ControladoraList`, `ControladoraDetails`,
+  `NovaControladoraModal`, `XmlConfigModal`, `LabConsoleTab`, `EventosTab`, `XmlServidorTab`
 
 ### Instaladores
 - WiX Toolset v3 — MSI em `deploy/AppComandasInstaller/`
@@ -159,7 +164,8 @@ Sem tabelas de: `comanda`, `comanda_uso`, `comanda_evento`, `cartao_fisico`, `Us
 - `TurnstileServerSession` — sessao isolada com trace proprio
 - Tabela: `controladora_acesso` (soft-delete com `ativo=0`)
 - **IP unico por controladora** — `ControladoraAcessoService.CreateAsync` e `UpdateAsync` verificam via `IsIpInUseAsync` se o IP ja esta em uso por outra controladora ativa antes de persistir. No update, o proprio ID e excluido da busca para nao gerar falso positivo. Erro retornado: `"O IP X.X.X.X ja esta associado a outra controladora."` — formulario permanece aberto para correcao.
-- **Integracao XML**: `XmlMonitorService` monitora pasta, `XmlEventParser` parseia XML Delphi (BOM FF FE, UTF-16/UTF-8), `XmlComandaStatusService` insere em `xml_eventos_log`
+- **Integracao XML**: `XmlMonitorService` monitora pasta configurada em `CAMINHO_PASTA_XML` (AppSettings), `XmlEventParser` parseia XML Delphi (BOM FF FE, UTF-16/UTF-8), `XmlComandaStatusService` insere em `xml_eventos_log`
+- **Configuracao da pasta XML**: usuario define `CAMINHO_PASTA_XML` pelo modal `XmlConfigModal` (icone ⚙ na sidebar). Backend valida permissao de escrita antes de salvar. IPC: `get-app-setting` / `update-app-setting` / `select-folder`.
 - `UpdateXmlComandaStatusHandler` (action: `ac-xml-update-status`): insere evento manual em `xml_eventos_log`
 - `ProcessComandaReadHandler` (action: `ac-comanda-auto-register`): insere `status_recebido="LIDA"` em `xml_eventos_log`
 
@@ -218,6 +224,9 @@ powershell -ExecutionPolicy Bypass -File .\scripts\publish-velopack-github.ps1 -
 | `deploy/AppComandasBootstrapper/AppComandasBootstrapper.wixproj` | `<OutputName>` |
 | `deploy/AppComandasInstaller/BuildInstaller.ps1` | `$msiPath` |
 | `CHANGELOG.md` | nova secao |
+| `README.md` | versao no topo |
+| `CLAUDE.md` | campo `Versao atual` no topo |
+| `AGENTS.md` | secao "Ultimo trabalho" |
 
 ---
 

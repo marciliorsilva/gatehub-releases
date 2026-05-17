@@ -4,6 +4,28 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 
 ---
 
+## [1.0.2] — 2026-05-16
+
+### Adicionado
+
+- **Configuração de pasta XML via interface** — ícone de engrenagem (⚙) na sidebar abre o modal `XmlConfigModal`, que permite ao usuário selecionar ou digitar o caminho da pasta onde os XMLs de comando são gerados pelo PDV externo. O caminho é lido e salvo na chave `CAMINHO_PASTA_XML` da tabela `AppSettings` via IPC (`get-app-setting` / `update-app-setting`). O botão "Selecionar" aciona o diálogo nativo de pasta via `select-folder` IPC. Validação de permissão de escrita feita pelo backend.
+
+- **Modal de cadastro e edição de controladora** — formulário movido de painel colapsável inline para modal centralizado com overlay (`NovaControladoraModal`). Erros de validação (ex: IP já em uso) exibidos dentro do modal sem fechá-lo, evitando perda de dados preenchidos.
+
+- **Aba Visão Geral** — nova aba padrão em `ControladoraDetails` com 4 cards informativos: Conexão (IP + portas), Operação (leitora + acesso), Relés (relay acesso, retrocesso e tempo) e Sessão (status, uptime, keep-alives, último erro). O summary strip (IP | Leitora | Acesso | Tempo relay) fica oculto nessa aba para evitar duplicidade de informação.
+
+- **labService**: adicionadas funções `getAppSetting`, `updateAppSetting` e `selectFolder` que expõem os IPC actions `get-app-setting`, `update-app-setting` e `select-folder` ao frontend.
+
+### Alterado
+
+- **Layout da tela principal** — sidebar esquerda com fundo dark navy (`#0f1b2d`), campo de busca por nome/IP, botão `+ Nova Controladora` em amarelo e footer com contador de conexões ativas. Top bar duplicado removido.
+
+- **Ações reorganizadas no header** — botão "Verificar placa" removido do header (funcionalidade mantida na aba Diagnóstico). Botão "Excluir" movido para menu dropdown `⋯`, reduzindo poluição visual. Breadcrumb `Controladoras › Nome` removido.
+
+- **ControladoraList** — estilos atualizados para fundo dark: hover suave (`rgba(255,255,255,0.05)`), seleção com borda amarela e fundo translúcido (`rgba(246,196,0,0.12)`), badge "Conectada" com visual discreto em verde escuro.
+
+---
+
 ## [1.0.1] — 2026-05-16
 
 ### Adicionado
